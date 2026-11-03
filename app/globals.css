@@ -121,11 +121,11 @@ nav.site-nav {
   z-index: 50;
   backdrop-filter: blur(8px);
 }
-/* Meme gabarit que le footer : contenu de 1200px max, gouttiere
-   clamp(24px, 5vw, 64px). Le max-width inclut les gouttieres (border-box),
-   donc la boite de contenu tombe exactement sur celle de .site-footer-inner. */
+/* Meme gabarit que les sections : contenu de 1320px max (.profile-inner-wide),
+   gouttiere clamp(24px, 5vw, 64px). Le max-width inclut les gouttieres
+   (border-box), donc la boite de contenu tombe sur celle des sections. */
 .nav-inner {
-  max-width: calc(1200px + 2 * clamp(24px, 5vw, 64px));
+  max-width: calc(1320px + 2 * clamp(24px, 5vw, 64px));
   margin: 0 auto;
   padding: 14px clamp(24px, 5vw, 64px);
   display: flex;

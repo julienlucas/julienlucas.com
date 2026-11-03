@@ -24,16 +24,17 @@ export default function SiteFooter() {
             <h5>À propos</h5>
             <p>
               Basé à Avignon. Cinq ans à coder pour des startups et des
-              scale-ups, bascule vers l'AI Engineering début 2025. Trois
+              scale-ups, bascule vers l'AI Engineering début 2025. Quatre
               produits IA en production, construits seul, de bout en bout.
             </p>
           </div>
 
           <div className="footer-col">
             <h5>Produits</h5>
+            <a href="#produit-prospable">Prospable.com</a>
+            <a href="#produit-agentic-search">Agentic-search.cc</a>
             <a href="#produit-shootingpro">Shootingpro.co</a>
             <a href="#produit-closechat">Closechat.co</a>
-            <a href="#produit-prospable">Prospable.com</a>
           </div>
 
           <div className="footer-col">

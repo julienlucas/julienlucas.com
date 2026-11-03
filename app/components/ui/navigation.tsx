@@ -15,7 +15,7 @@ const items: NavItem[] = [
   { href: "#cover", label: "Accueil" },
   { href: "#mes-produits", label: "Produits IA" },
   { href: "#parcours", label: "Parcours" },
-  { href: "#pocs", label: "Études de cas" },
+  { href: "#pocs", label: "POC" },
   { href: "https://github.com/julienlucas", label: "GitHub", external: true },
   { href: "#contact", label: "Contact" },
 ];

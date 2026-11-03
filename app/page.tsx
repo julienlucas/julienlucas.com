@@ -64,8 +64,7 @@ export default function Home() {
       {/* ─────────────────────  COVER  ───────────────────── */}
       <section className="profile-cover" id="cover">
         <div className="profile-cover-head">
-          <span>Développeur 5 ans d'expérience</span>
-          <span>Applied AI Engineer</span>
+          <span>Fullstack / AI Engineer / Forward Deployed Engineer</span>
           <span>Avignon, France</span>
         </div>
 
@@ -78,19 +77,17 @@ export default function Home() {
               </h1>
               <ul className="profile-cover-pills">
                 <li className="profile-cover-pill">Ingénierie IA appliquée</li>
-                <li className="profile-cover-pill">
-                  Développeur front/fullstack 5 ans en startups et scaleups
-                </li>
+                <li className="profile-cover-pill">Fullstack</li>
                 <li className="profile-cover-pill">Produits IA</li>
               </ul>
               <p className="profile-tagline">
-                Cinq ans à coder pour des startups et scaleups. Aujourd'hui je
+                Cinq ans d&apos;ingénierie front/fullstack en startups/scaleups.Aujourd&apos;hui je
                 construis des{" "}
                 <strong>
-                  systèmes IA de bout en bout en production (agents IA, RAG
-                  agentique, LLM)
+                  systèmes IA, de la R&amp;D jusqu&apos;à la prod, à
+                  l&apos;échelle
                 </strong>
-                , trois produits IA en prod.
+                . Quatre produits IA en production déjà.
               </p>
               <a href="#contact" className="cover-cta">
                 <span>Discuter d&apos;un projet</span>
@@ -147,47 +144,18 @@ export default function Home() {
             </div>
             <div>
               <p className="intro-lede">
-                Trois produits IA en production construits de bout en bout seul,
-                plus une étude de cas benchmarkée sur FinanceBench. À côté,
+                Quatre produits IA en production construits de bout en bout
+                seul. À côté,
                 j'accompagne en freelance des équipes qui veulent construire un
-                système IA en prod : agents, RAG, fine-tuning. Le tout depuis un
-                petit appart à Avignon.
+                système IA en prod : agents, RAG, fine-tuning.
               </p>
             </div>
           </div>
 
           <div className="chapter-index">
             <div className="chapter-group-label">Mes produits en prod</div>
-            <a href="#produit-shootingpro" className="chapter-row">
-              <span className="chapter-num">01</span>
-              <span className="chapter-title">
-                Shootingpro.co
-                <span className="chapter-sub" data-state="live">
-                  SaaS · Fine-tuning LoRA Flux 1
-                </span>
-              </span>
-              <span className="chapter-tag">Portraits IA</span>
-              <span className="chapter-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </a>
-            <a href="#produit-closechat" className="chapter-row">
-              <span className="chapter-num">02</span>
-              <span className="chapter-title">
-                Closechat.co
-                <span className="chapter-sub" data-state="paused">
-                  SaaS · En pause
-                </span>
-              </span>
-              <span className="chapter-tag">
-                Agent de qualification commerciale WhatsApp
-              </span>
-              <span className="chapter-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </a>
             <a href="#produit-prospable" className="chapter-row">
-              <span className="chapter-num">03</span>
+              <span className="chapter-num">01</span>
               <span className="chapter-title">
                 Prospable.com
                 <span className="chapter-sub" data-state="live">
@@ -201,6 +169,49 @@ export default function Home() {
                 ↗
               </span>
             </a>
+            <a href="#produit-agentic-search" className="chapter-row">
+              <span className="chapter-num">02</span>
+              <span className="chapter-title">
+                Agentic-search.cc
+                <span className="chapter-sub" data-state="live">
+                  SaaS · MCP et API REST
+                </span>
+              </span>
+              <span className="chapter-tag">
+                RAG agentique sur vos documents
+              </span>
+              <span className="chapter-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+            <a href="#produit-shootingpro" className="chapter-row">
+              <span className="chapter-num">03</span>
+              <span className="chapter-title">
+                Shootingpro.co
+                <span className="chapter-sub" data-state="live">
+                  SaaS · Fine-tuning LoRA Flux 1
+                </span>
+              </span>
+              <span className="chapter-tag">Portraits IA</span>
+              <span className="chapter-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+            <a href="#produit-closechat" className="chapter-row">
+              <span className="chapter-num">04</span>
+              <span className="chapter-title">
+                Closechat.co
+                <span className="chapter-sub" data-state="paused">
+                  SaaS · En pause
+                </span>
+              </span>
+              <span className="chapter-tag">
+                Agent de qualification commerciale WhatsApp
+              </span>
+              <span className="chapter-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
 
             <div className="chapter-group-label">Le reste du temps</div>
             <a
@@ -209,7 +220,7 @@ export default function Home() {
               rel="noopener noreferrer"
               className="chapter-row"
             >
-              <span className="chapter-num">04</span>
+              <span className="chapter-num">05</span>
               <span className="chapter-title">Missions freelance</span>
               <span className="chapter-tag">Agents · RAG · Fine-tuning</span>
               <span className="chapter-arrow" aria-hidden="true">
@@ -217,7 +228,7 @@ export default function Home() {
               </span>
             </a>
             <a href="#youtube" className="chapter-row">
-              <span className="chapter-num">05</span>
+              <span className="chapter-num">06</span>
               <span className="chapter-title">Chaîne YouTube</span>
               <span className="chapter-tag">Vulgarisation</span>
               <span className="chapter-arrow" aria-hidden="true">
@@ -239,7 +250,7 @@ export default function Home() {
               <span>Mes produits</span>
             </div>
             <h2 className="cluster-h2">
-              Trois produits IA en prod
+              Quatre produits IA développés
               <span className="accent">.</span>
             </h2>
             <p className="cluster-lede">
@@ -249,7 +260,7 @@ export default function Home() {
             </p>
           </div>
 
-          <section className="product-section" id="produit-shootingpro">
+          <section className="product-section" id="produit-prospable">
             <span className="product-watermark" aria-hidden="true">
               01
             </span>
@@ -257,120 +268,6 @@ export default function Home() {
               <div className="product-meta">
                 <span className="product-eyebrow">
                   <span className="count">01</span>
-                  <span className="tag">Portraits IA</span>
-                </span>
-                <h3 className="product-name">
-                  Génération de portraits pro avec modèles Flux
-                </h3>
-                <p className="product-tagline">
-                  Quelques selfies en entrée, une série de portraits
-                  professionnels en sortie — LinkedIn, CV, presse. Modèles Flux
-                  fine-tunés en LoRA, sur un pipeline d'inférence GPU.
-                </p>
-                <dl className="product-audience">
-                  <dt>Pour qui</dt>
-                  <dd>
-                    Les personnes à la recherche d&apos;un shooting
-                    professionnel
-                  </dd>
-                </dl>
-                <div className="product-stats">
-                  <div>
-                    <div className="product-stat-value">Flux 1</div>
-                    <div className="product-stat-label">
-                      Fine-tuné en LoRA, un modèle par client
-                    </div>
-                  </div>
-                  <div>
-                    <div className="product-stat-value">2025</div>
-                    <div className="product-stat-label">
-                      Mon premier produit IA
-                    </div>
-                  </div>
-                </div>
-                <div className="product-btns">
-                  <a
-                    href="https://shootingpro.co"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="product-btn"
-                  >
-                    Visiter le site <span aria-hidden="true">→</span>
-                  </a>
-                  <span className="product-btn product-btn-ghost product-btn-label">
-                    shootingpro.co
-                  </span>
-                </div>
-              </div>
-              <div className="product-visual product-live">
-                <ShootingproShowcase />
-              </div>
-            </div>
-          </section>
-
-          <section className="product-section" id="produit-closechat">
-            <span className="product-watermark" aria-hidden="true">
-              02
-            </span>
-            <div className="product-grid product-grid-reversed">
-              <div className="product-meta">
-                <span className="product-eyebrow">
-                  <span className="count">02</span>
-                  <span className="tag">Agent LangGraph</span>
-                </span>
-                <h3 className="product-name">
-                  Agent de qualification commercial WhatsApp
-                </h3>
-                <p className="product-tagline">
-                  Un agent LangGraph/LangChain branché sur l'API Meta WhatsApp
-                  qui qualifie des leads dormants, encaisse les objections et
-                  pose le RDV directement dans le calendrier du commercial.
-                  Uniquement quand l'intérêt est réellement établi.
-                </p>
-                <dl className="product-audience">
-                  <dt>Pour qui</dt>
-                  <dd>Les entrepreneurs ayant une audience</dd>
-                </dl>
-                <div className="product-stats">
-                  <div>
-                    <div className="product-stat-value">BANT</div>
-                    <div className="product-stat-label">
-                      Scoring et gates avant toute prise de RDV
-                    </div>
-                  </div>
-                </div>
-                <div className="product-btns">
-                  <a
-                    href="https://closechat.co"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="product-btn"
-                  >
-                    Visiter le site <span aria-hidden="true">→</span>
-                  </a>
-                  <span className="product-btn product-btn-ghost product-btn-label">
-                    closechat.co
-                  </span>
-                </div>
-              </div>
-              <div className="product-visual pv-1">
-                <div className="pv-num">Produit 02 · 2026</div>
-                <div className="pv-name">Closechat.co</div>
-                <div className="pv-foot">
-                  <span>En prod</span>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="product-section" id="produit-prospable">
-            <span className="product-watermark" aria-hidden="true">
-              03
-            </span>
-            <div className="product-grid">
-              <div className="product-meta">
-                <span className="product-eyebrow">
-                  <span className="count">03</span>
                   <span className="tag">Prospection IA et automatisée</span>
                 </span>
                 <h3 className="product-name">
@@ -428,6 +325,197 @@ export default function Home() {
                     height={1158}
                     loading="lazy"
                   />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="product-section" id="produit-agentic-search">
+            <span className="product-watermark" aria-hidden="true">
+              02
+            </span>
+            <div className="product-grid product-grid-reversed">
+              <div className="product-meta">
+                <span className="product-eyebrow">
+                  <span className="count">02</span>
+                  <span className="tag">RAG agentique</span>
+                </span>
+                <h3 className="product-name">
+                  La recherche agentique sur vos données
+                </h3>
+                <p className="product-tagline">
+                  Un agent qui répond sur vos documents (PDF, rapports, contrats,
+                  Drive, Notion, Slack) en citant la page exacte. Plutôt que de
+                  lui servir des extraits découpés à l&apos;avance,{" "}
+                  <strong>
+                    j&apos;ai développé des outils de navigation que l&apos;agent
+                    utilise lui-même
+                  </strong>{" "}
+                  : relancer la recherche, ouvrir un document, lire la page
+                  entière, regarder le contexte autour. Serveur MCP et API REST.
+                </p>
+                <dl className="product-audience">
+                  <dt>Pour qui</dt>
+                  <dd>
+                    Les équipes qui cherchent des réponses fiables dans leurs
+                    documents
+                  </dd>
+                </dl>
+                <div className="product-stats">
+                  <div>
+                    <div className="product-stat-value">88,1 %</div>
+                    <div className="product-stat-label">
+                      De bonnes réponses sur FinanceBench, contre 46 % pour un
+                      RAG classique
+                    </div>
+                  </div>
+                  <div>
+                    <div className="product-stat-value">12 000 pages</div>
+                    <div className="product-stat-label">
+                      84 rapports SEC indexés ensemble, 135 questions
+                      d&apos;analystes
+                    </div>
+                  </div>
+                </div>
+                <div className="product-btns">
+                  <a
+                    href="https://agentic-search.cc"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="product-btn"
+                  >
+                    Essayer gratuitement <span aria-hidden="true">→</span>
+                  </a>
+                  <span className="product-btn product-btn-ghost product-btn-label">
+                    agentic-search.cc
+                  </span>
+                </div>
+              </div>
+              <div className="product-visual product-live">
+                <div className="product-frame">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/agentic-search.png"
+                    alt="Chat Agentic Search avec réponse sourcée"
+                    className="product-shot"
+                    width={2039}
+                    height={1238}
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="product-section" id="produit-shootingpro">
+            <span className="product-watermark" aria-hidden="true">
+              03
+            </span>
+            <div className="product-grid">
+              <div className="product-meta">
+                <span className="product-eyebrow">
+                  <span className="count">03</span>
+                  <span className="tag">Portraits IA</span>
+                </span>
+                <h3 className="product-name">
+                  Génération de portraits pro avec modèles Flux
+                </h3>
+                <p className="product-tagline">
+                  Quelques selfies en entrée, une série de portraits
+                  professionnels en sortie — LinkedIn, CV, presse. Modèles Flux
+                  fine-tunés en LoRA, sur un pipeline d'inférence GPU.
+                </p>
+                <dl className="product-audience">
+                  <dt>Pour qui</dt>
+                  <dd>
+                    Les personnes à la recherche d&apos;un shooting
+                    professionnel
+                  </dd>
+                </dl>
+                <div className="product-stats">
+                  <div>
+                    <div className="product-stat-value">Flux 1</div>
+                    <div className="product-stat-label">
+                      Fine-tuné en LoRA, un modèle par client
+                    </div>
+                  </div>
+                  <div>
+                    <div className="product-stat-value">2025</div>
+                    <div className="product-stat-label">
+                      Mon premier produit IA
+                    </div>
+                  </div>
+                </div>
+                <div className="product-btns">
+                  <a
+                    href="https://shootingpro.co"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="product-btn"
+                  >
+                    Visiter le site <span aria-hidden="true">→</span>
+                  </a>
+                  <span className="product-btn product-btn-ghost product-btn-label">
+                    shootingpro.co
+                  </span>
+                </div>
+              </div>
+              <div className="product-visual product-live">
+                <ShootingproShowcase />
+              </div>
+            </div>
+          </section>
+
+          <section className="product-section" id="produit-closechat">
+            <span className="product-watermark" aria-hidden="true">
+              04
+            </span>
+            <div className="product-grid product-grid-reversed">
+              <div className="product-meta">
+                <span className="product-eyebrow">
+                  <span className="count">04</span>
+                  <span className="tag">Agent LangGraph</span>
+                </span>
+                <h3 className="product-name">
+                  Agent de qualification commercial WhatsApp
+                </h3>
+                <p className="product-tagline">
+                  Un agent LangGraph/LangChain branché sur l'API Meta WhatsApp
+                  qui qualifie des leads dormants, encaisse les objections et
+                  pose le RDV directement dans le calendrier du commercial.
+                  Uniquement quand l'intérêt est réellement établi.
+                </p>
+                <dl className="product-audience">
+                  <dt>Pour qui</dt>
+                  <dd>Les entrepreneurs ayant une audience</dd>
+                </dl>
+                <div className="product-stats">
+                  <div>
+                    <div className="product-stat-value">BANT</div>
+                    <div className="product-stat-label">
+                      Scoring et gates avant toute prise de RDV
+                    </div>
+                  </div>
+                </div>
+                <div className="product-btns">
+                  <a
+                    href="https://closechat.co"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="product-btn"
+                  >
+                    Visiter le site <span aria-hidden="true">→</span>
+                  </a>
+                  <span className="product-btn product-btn-ghost product-btn-label">
+                    closechat.co
+                  </span>
+                </div>
+              </div>
+              <div className="product-visual pv-1">
+                <div className="pv-num">Produit 04 · 2026</div>
+                <div className="pv-name">Closechat.co</div>
+                <div className="pv-foot">
+                  <span>En prod</span>
                 </div>
               </div>
             </div>
@@ -623,100 +711,11 @@ export default function Home() {
           <div className="profile-meta">
             <span>Partie V</span>
             <span>/</span>
-            <span>Études de cas</span>
+            <span>POC</span>
           </div>
           <h2 className="profile-h2 profile-h2-sm">
-            Études de cas.
-            <br />
-            <span className="profile-em">Preuves de pratique</span>
+            Proof of Concept
           </h2>
-
-          {/* Etude de cas : pas un produit commercialise, donc traite a part —
-              badge « recherche appliquee », resultats benchmarkes en tete et
-              demo publique plutot qu'un lien « visiter le site ». */}
-          <section
-            className="product-section product-section-case"
-            id="etude-agentic-rag"
-          >
-            <span className="product-watermark" aria-hidden="true">
-              01
-            </span>
-            <div className="product-grid product-grid-reversed">
-              <div className="product-meta">
-                <span className="product-eyebrow">
-                  <span className="count">01</span>
-                  <span className="tag">RAG sur documents</span>
-                </span>
-                <span className="case-badge">Étude de cas</span>
-                <h3 className="product-name">RAG Agentique</h3>
-                <p className="product-tagline">
-                  Un multi-agent LangGraph qui répond sur des PDF longs —
-                  rapports financiers, documentation technique. Plutôt que de
-                  lui servir des extraits découpés à l'avance,{" "}
-                  <strong>
-                    j'ai développé outils de navigation que l'agent utilise
-                    lui-même{" "}
-                  </strong>
-                  pour se déplacer dans les documents : aller à une section,
-                  ouvrir un tableau, revenir en arrière. C'est ce choix qui fait
-                  les trois chiffres ci-dessous.
-                </p>
-                <p className="case-bench">
-                  Benchmarké sur <strong>un échantillon du FinanceBench</strong>{" "}
-                  (échantillon seulement), un jeu de données relevé de documents
-                  financiers AMD, Boeing, Intel
-                </p>
-                <div className="product-stats">
-                  <div>
-                    <div className="product-stat-value">81 %</div>
-                    <div className="product-stat-label">
-                      De réponses correctes
-                    </div>
-                  </div>
-                  <div>
-                    <div className="product-stat-value">&minus;40 %</div>
-                    <div className="product-stat-label">
-                      De tokens consommés par question
-                    </div>
-                  </div>
-                  <div>
-                    <div className="product-stat-value">÷ 2</div>
-                    <div className="product-stat-label">De latence</div>
-                  </div>
-                </div>
-                <div className="product-btns">
-                  <a
-                    href="https://docchat-agentic-rag.up.railway.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="product-btn"
-                  >
-                    Essayer la démo publique <span aria-hidden="true">→</span>
-                  </a>
-                  <a
-                    href="https://github.com/julienlucas/agentic-rag-with-tools"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="product-btn product-btn-ghost"
-                  >
-                    Voir sur GitHub
-                  </a>
-                </div>
-              </div>
-              <div className="product-visual pv-2 pv-photo">
-                <div className="pv-num">Étude de cas 01 · 2026</div>
-                <div className="pv-name">
-                  RAG
-                  <br />
-                  Agentique
-                  <span style={{ color: "var(--accent-light)" }}>.</span>
-                </div>
-                <div className="pv-foot">
-                  <span>Évalué sur FinanceBench</span>
-                </div>
-              </div>
-            </div>
-          </section>
 
           <div className="poc-layout">
             <div className="poc-layout-main">
@@ -728,7 +727,7 @@ export default function Home() {
                     rel="noopener noreferrer"
                     className="poc-list-item"
                   >
-                    <span className="poc-list-num">N° 02 · RAG Multimodal</span>
+                    <span className="poc-list-num">N° 01 · RAG Multimodal</span>
                     <div className="poc-list-body">
                       <h3 className="poc-list-title">
                         Recommandation de tenues par image
@@ -756,7 +755,7 @@ export default function Home() {
                     rel="noopener noreferrer"
                     className="poc-list-item"
                   >
-                    <span className="poc-list-num">N° 03 · DeepLearning</span>
+                    <span className="poc-list-num">N° 02 · DeepLearning</span>
                     <div className="poc-list-body">
                       <h3 className="poc-list-title">
                         Diagnostic de pneumonies depuis une radio
@@ -786,7 +785,7 @@ export default function Home() {
                     rel="noopener noreferrer"
                     className="poc-list-item"
                   >
-                    <span className="poc-list-num">N° 04 · DeepLearning</span>
+                    <span className="poc-list-num">N° 03 · DeepLearning</span>
                     <div className="poc-list-body">
                       <h3 className="poc-list-title">
                         Différenciateur images réelles vs IA (NanoBananaPro,
