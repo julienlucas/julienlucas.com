@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# julienlucas.com
 
-## Getting Started
+Site personnel de Julien Lucas, ingénieur IA. Next.js 16 (App Router), React 19, Tailwind 4.
 
-First, run the development server:
+## Installation
+
+Prérequis : Node.js 20+ et pnpm.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Lancement
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm dev      # serveur de dev sur http://localhost:3002
+pnpm build    # build de production
+pnpm start    # sert le build de production
+pnpm lint     # ESLint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Variables d'environnement
 
-## Learn More
+Créez un fichier `.env.local` à la racine. Sans ces variables, le site démarre quand même : les blocs concernés se rabattent sur des valeurs par défaut ou affichent une erreur.
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+# Formulaire de contact (app/api/contact)
+RESEND_API_KEY=            # clé API Resend (obligatoire pour envoyer les messages)
+CONTACT_FROM="Site <contact@julienlucas.com>"  # expéditeur, domaine vérifié dans Resend
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Vidéos et abonnés YouTube (app/api/youtube-videos, app/api/social-stats)
+YOUTUBE_API_KEY=
+YOUTUBE_CHANNEL_ID=
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Nombre d'abonnés des réseaux (app/api/social-stats)
+INSTAGRAM_ACCESS_TOKEN=
+TIKTOK_ACCESS_TOKEN=
+LINKEDIN_ACCESS_TOKEN=
+```
 
-## Deploy on Vercel
+| Variable | Rôle | Si absente |
+| --- | --- | --- |
+| `RESEND_API_KEY` | Envoi des emails du formulaire de contact | Le formulaire affiche une erreur |
+| `CONTACT_FROM` | Adresse d'expédition | `onboarding@resend.dev` (adresse de test Resend) |
+| `YOUTUBE_API_KEY`, `YOUTUBE_CHANNEL_ID` | Dernières vidéos et nombre d'abonnés YouTube | Pas de vidéos, abonnés : valeur par défaut codée en dur |
+| `INSTAGRAM_ACCESS_TOKEN` | Abonnés Instagram | Valeur par défaut codée en dur |
+| `TIKTOK_ACCESS_TOKEN` | Abonnés TikTok | Valeur par défaut codée en dur |
+| `LINKEDIN_ACCESS_TOKEN` | Abonnés LinkedIn | Valeur par défaut codée en dur |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Sur l'hébergeur (Vercel par exemple), ajoutez les mêmes variables dans les réglages du projet.

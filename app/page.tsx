@@ -1,4 +1,5 @@
-import { CalendarDays, Linkedin, Mail } from "lucide-react";
+import { CalendarDays, Linkedin, Mail, Phone } from "lucide-react";
+import ContactForm from "./components/ui/contact-form";
 import ShootingproShowcase from "./components/ui/shootingpro-showcase";
 import SectionWatermark from "./components/ui/section-watermark";
 import YoutubeFeed from "./components/ui/youtube-feed";
@@ -81,7 +82,7 @@ export default function Home() {
                 <li className="profile-cover-pill">Produits IA</li>
               </ul>
               <p className="profile-tagline">
-                Cinq ans d&apos;ingénierie front/fullstack en startups/scaleups.Aujourd&apos;hui je
+                Cinq ans d&apos;ingénierie front/fullstack en startups/scaleups. Aujourd&apos;hui je
                 construis des{" "}
                 <strong>
                   systèmes IA, de la R&amp;D jusqu&apos;à la prod, à
@@ -154,87 +155,69 @@ export default function Home() {
 
           <div className="chapter-index">
             <div className="chapter-group-label">Mes produits en prod</div>
-            <a href="#produit-prospable" className="chapter-row">
-              <span className="chapter-num">01</span>
-              <span className="chapter-title">
-                Prospable.com
-                <span className="chapter-sub" data-state="live">
-                  SaaS · Fondateurs et petites équipes B2B
-                </span>
-              </span>
-              <span className="chapter-tag">
-                Cold email IA sur signaux d'achat
-              </span>
-              <span className="chapter-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </a>
-            <a href="#produit-agentic-search" className="chapter-row">
-              <span className="chapter-num">02</span>
-              <span className="chapter-title">
-                Agentic-search.cc
-                <span className="chapter-sub" data-state="live">
-                  SaaS · MCP et API REST
-                </span>
-              </span>
-              <span className="chapter-tag">
-                RAG agentique sur vos documents
-              </span>
-              <span className="chapter-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </a>
-            <a href="#produit-shootingpro" className="chapter-row">
-              <span className="chapter-num">03</span>
-              <span className="chapter-title">
-                Shootingpro.co
-                <span className="chapter-sub" data-state="live">
-                  SaaS · Fine-tuning LoRA Flux 1
-                </span>
-              </span>
-              <span className="chapter-tag">Portraits IA</span>
-              <span className="chapter-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </a>
-            <a href="#produit-closechat" className="chapter-row">
-              <span className="chapter-num">04</span>
-              <span className="chapter-title">
-                Closechat.co
-                <span className="chapter-sub" data-state="paused">
-                  SaaS · En pause
-                </span>
-              </span>
-              <span className="chapter-tag">
-                Agent de qualification commerciale WhatsApp
-              </span>
-              <span className="chapter-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </a>
-
-            <div className="chapter-group-label">Le reste du temps</div>
-            <a
-              href="https://www.linkedin.com/in/julien-lucas-jl/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="chapter-row"
-            >
-              <span className="chapter-num">05</span>
-              <span className="chapter-title">Missions freelance</span>
-              <span className="chapter-tag">Agents · RAG · Fine-tuning</span>
-              <span className="chapter-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </a>
-            <a href="#youtube" className="chapter-row">
-              <span className="chapter-num">06</span>
-              <span className="chapter-title">Chaîne YouTube</span>
-              <span className="chapter-tag">Vulgarisation</span>
-              <span className="chapter-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </a>
+            <div className="project-row">
+              {[
+                {
+                  href: "#produit-prospable",
+                  logo: "/logos/prospable.png",
+                  name: "Prospable.com",
+                  state: "live",
+                  sub: "SaaS · Fondateurs et petites équipes B2B",
+                  desc: "Cold email IA sur signaux d'achat",
+                },
+                {
+                  href: "#produit-agentic-search",
+                  logo: "/logos/agentic-search.png",
+                  name: "Agentic-search.cc",
+                  state: "live",
+                  sub: "SaaS · MCP et API REST",
+                  desc: "RAG agentique sur vos documents",
+                },
+                {
+                  href: "#produit-shootingpro",
+                  monogram: "Sp",
+                  name: "Shootingpro.co",
+                  state: "live",
+                  sub: "SaaS · Fine-tuning LoRA Flux 1",
+                  desc: "Portraits IA",
+                },
+                {
+                  href: "#produit-closechat",
+                  monogram: "Cc",
+                  name: "Closechat.co",
+                  state: "paused",
+                  sub: "SaaS · En pause",
+                  desc: "Agent de qualification commerciale WhatsApp",
+                },
+              ].map((p) => (
+                <a key={p.href} href={p.href} className="project-card">
+                  <span className="project-card-top">
+                    {p.logo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={p.logo}
+                        alt=""
+                        className="project-logo"
+                        width={48}
+                        height={48}
+                      />
+                    ) : (
+                      <span className="project-logo project-logo-mono" aria-hidden="true">
+                        {p.monogram}
+                      </span>
+                    )}
+                    <span className="chapter-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </span>
+                  <span className="project-name">{p.name}</span>
+                  <span className="chapter-sub" data-state={p.state}>
+                    {p.sub}
+                  </span>
+                  <span className="project-desc">{p.desc}</span>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -269,6 +252,11 @@ export default function Home() {
                 <span className="product-eyebrow">
                   <span className="count">01</span>
                   <span className="tag">Prospection IA et automatisée</span>
+                </span>
+                <span className="brand-logo brand-logo-prospable">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/logos/prospable-mark.png" alt="" aria-hidden="true" />
+                  Prospable
                 </span>
                 <h3 className="product-name">
                   Cold email et LinkedIn en autopilote
@@ -339,6 +327,14 @@ export default function Home() {
                 <span className="product-eyebrow">
                   <span className="count">02</span>
                   <span className="tag">RAG agentique</span>
+                </span>
+                <span className="brand-logo brand-logo-agentic">
+                  <span className="brand-logo-mark" aria-hidden="true">
+                    <span>As</span>
+                  </span>
+                  <span>
+                    Agentic <span className="brand-logo-serif">Search</span>
+                  </span>
                 </span>
                 <h3 className="product-name">
                   La recherche agentique sur vos données
@@ -417,6 +413,14 @@ export default function Home() {
                   <span className="count">03</span>
                   <span className="tag">Portraits IA</span>
                 </span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/logos/shootingpro.png"
+                  alt="Shootingpro"
+                  className="brand-logo brand-logo-shootingpro"
+                  width={1282}
+                  height={184}
+                />
                 <h3 className="product-name">
                   Génération de portraits pro avec modèles Flux
                 </h3>
@@ -531,11 +535,11 @@ export default function Home() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/jaimebien/IMG_7128.jpg" alt="Julien, hiver" />
             <div className="profile-bleed-cap">
-              2026 · entre deux séssions de Claude
+              2025 · entre deux séssions de Claude
             </div>
           </div>
           <div className="profile-bleed-txt">
-            <div className="profile-eb">Partie III / Mon CV de développeur</div>
+            <div className="profile-eb">Partie III / Mon parcours</div>
             <h3 className="profile-h3">
               <span>Cinq startups et scaleups.</span>{" "}
               <span className="profile-em">
@@ -543,7 +547,7 @@ export default function Home() {
               </span>
             </h3>
             <p>
-              Avant de passer à l&apos;IA, j&apos;ai été développeur
+              Avant de passer à l&apos;IA j&apos;ai été développeur
               front/fullstack dont cinq ans en startups et scaleups.
             </p>
             <div className="bleed-cv" id="scale-ups">
@@ -588,12 +592,16 @@ export default function Home() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Formateur Clean Architecture
+                      Formateur architecture logicielle
                       <span className="cv-ext" aria-hidden="true">
                         ↗
                       </span>
                     </a>
-                    <span className="cv-note">40 développeurs formés</span>
+                    <span className="cv-desc">
+                      40 développeurs formés à l&apos;architecture hexagonale :
+                      formation-cleanarchitecture.com. Formation à l&apos;event
+                      driven architecture et à la stratégie de test en diamant.
+                    </span>
                   </dt>
                   <dd>2023 — 2025</dd>
                 </dl>
@@ -620,17 +628,21 @@ export default function Home() {
           </figure>
           <div className="profile-funfact-content">
             <div className="profile-funfact-label">
-              Partie IV / Les certifications
+              Partie IV / Mes certifications
             </div>
-            <h3 className="profile-funfact-title">Deux certifications IA</h3>
+            <h3 className="profile-funfact-title">Certifications IA</h3>
             <p className="profile-funfact-body">
-              J'ai eu envie d'aller plus loin que l'ingénierie logicielle. Je
-              voulais comprendre les architectures d'agents, les modèles depuis
-              la backprop jusqu'au RAG agentique, parce qu'on ne construit pas
-              en confiance ce qu'on ne comprend pas.
+              J'ai eu envie d'aller plus loin que l'ingénierie logicielle. Parce
+              qu'on ne construit pas en confiance en IA ce qu'on ne comprend pas.
             </p>
             <div className="cert-list">
               <article className="cert-item">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/deeplearning.png"
+                  alt="DeepLearning.AI"
+                  className="cert-logo cert-logo-dl"
+                />
                 <div className="cert-item-head">
                   <span className="cert-item-org">
                     Coursera × DeepLearning.AI
@@ -656,6 +668,12 @@ export default function Home() {
                 </p>
               </article>
               <article className="cert-item">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/ibm.svg"
+                  alt="IBM"
+                  className="cert-logo cert-logo-ibm"
+                />
                 <div className="cert-item-head">
                   <span className="cert-item-org">Coursera × IBM</span>
                   <span className="cert-item-date">juin 2025 — sept. 2025</span>
@@ -679,23 +697,6 @@ export default function Home() {
                   avec Hugging Face.
                 </p>
               </article>
-            </div>
-            <div className="cert-logos">
-              <span className="cert-logos-label">Certifié par</span>
-              <div className="cert-logos-row">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/ibm.svg"
-                  alt="IBM"
-                  className="cert-logo cert-logo-ibm"
-                />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/deeplearning.png"
-                  alt="DeepLearning.AI"
-                  className="cert-logo cert-logo-dl"
-                />
-              </div>
             </div>
           </div>
         </div>
@@ -876,22 +877,19 @@ export default function Home() {
             <span className="profile-em">Parlons-en.</span>
           </h2>
 
-          <div className="li-bill">
-            <div className="li-bill-num">
-              13K<sup>+ abonnés sur Linkedin</sup>
-            </div>
+          {/* Sur le modele de gaetanwittebolle.com : le texte et les canaux
+              de contact a gauche, le formulaire a droite. */}
+          <div className="ct-layout">
             <div className="li-bill-right">
               <span className="li-bill-eyebrow">
                 Ingénieur IA · Freelance ou CDI · Disponible
               </span>
-              <p className="li-bill-avail">
-                Basé à Avignon, sur site 2-3 jours par semaine à
-                Aix-en-Provence, Marseille, Montpellier, Lyon et Paris. Ou full
-                remote.
+              <p className="li-bill-body">
+                Donnez-moi votre contexte ou votre prototype à industrialiser,
+                je gère toute la chaîne (R&amp;D et cadrage, prototypage,
+                industrialisation, évaluation et mesure des coûts de l&apos;IA,
+                et scaling).
               </p>
-              <h3 className="li-bill-h">
-                Agents, RAG, fine-tuning. <em>Dites-moi ce qui bloque.</em>
-              </h3>
 
               <ul className="ct-list">
                 <li>
@@ -908,7 +906,8 @@ export default function Home() {
                       <span className="ct-chan">LinkedIn</span>
                       <span className="ct-val">in/julien-lucas-jl</span>
                       <span className="ct-note">
-                        Le plus simple pour engager la conversation.
+                        13K+ abonnés. Le plus simple pour engager la
+                        conversation.
                       </span>
                     </span>
                     <span className="ct-arrow" aria-hidden="true">
@@ -927,6 +926,20 @@ export default function Home() {
                       <span className="ct-note">
                         Pour un contexte détaillé, un cahier des charges.
                       </span>
+                    </span>
+                    <span className="ct-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="tel:+33676095805" className="ct-item">
+                    <span className="ct-ico">
+                      <Phone size={17} strokeWidth={1.9} />
+                    </span>
+                    <span className="ct-body">
+                      <span className="ct-chan">Téléphone pro</span>
+                      <span className="ct-val">06 76 09 58 05</span>
                     </span>
                     <span className="ct-arrow" aria-hidden="true">
                       ↗
@@ -958,6 +971,10 @@ export default function Home() {
                   </a>
                 </li>
               </ul>
+            </div>
+            <div className="ct-form-wrap">
+              <span className="ct-form-title">Ou écrivez-moi ici</span>
+              <ContactForm />
             </div>
           </div>
         </div>

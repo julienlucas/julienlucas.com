@@ -1209,6 +1209,84 @@ nav.site-nav {
   transform: translate(3px, -3px);
 }
 
+/* Produits : rangee horizontale de cartes (logo, nom, etat, description). */
+.project-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 22px 0 6px;
+}
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 20px 20px 22px;
+  border: 1px solid var(--p-g-2);
+  border-radius: 14px;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .2s ease, box-shadow .35s ease, transform .35s cubic-bezier(.22, .61, .36, 1);
+}
+.project-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--lift-1);
+  transform: translateY(-3px);
+}
+.project-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 22px;
+}
+.project-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.project-logo-mono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--p-ink);
+  color: var(--p-paper);
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 22px;
+}
+.project-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.15;
+  letter-spacing: -.022em;
+  color: var(--p-ink);
+  transition: color .2s ease;
+}
+.project-card:hover .project-name { color: var(--accent); }
+.project-card:hover .chapter-arrow { color: var(--accent); transform: translate(3px, -3px); }
+.project-card:hover .chapter-sub { color: var(--p-ink-2); }
+.project-desc {
+  margin-top: auto;
+  padding-top: 18px;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--p-g-4);
+}
+.project-card .chapter-sub::before { display: none; }
+.project-card .chapter-sub { color: var(--p-g-4); }
+@media (max-width: 1024px) {
+  .project-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .project-row { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 760px) {
   .intro-head {
     grid-template-columns: 1fr;
@@ -1313,6 +1391,65 @@ nav.site-nav {
   padding-left: 14px;
   border-left: 1px solid var(--p-g-3);
 }
+/* Vrais logos des produits, recrees a l'identique de leurs sites
+   (Prospable : pastille bleue + Instrument Serif italique ; Agentic Search :
+   carre « As » orange + Geist / Instrument Serif). */
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-bottom: 18px;
+  line-height: 1;
+}
+.brand-logo-prospable {
+  gap: 7px;
+  padding: 4px 13px;
+  background: #0033ff;
+  color: #fff;
+  font-family: var(--font-instrument), "Instrument Serif", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 30px;
+}
+.brand-logo-prospable img { height: 24px; width: auto; }
+/* Logo Shootingpro : PNG blanc, inverse en noir comme sur leur en-tete. */
+.brand-logo-shootingpro {
+  display: block;
+  height: 30px;
+  width: auto;
+  filter: invert(1);
+}
+.brand-logo-agentic {
+  gap: .35em;
+  font-family: var(--font-geist), "Geist", sans-serif;
+  font-weight: 600;
+  font-size: 27px;
+  letter-spacing: -.035em;
+  color: #2b303c;
+  white-space: nowrap;
+}
+.brand-logo-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.12em;
+  height: 1.12em;
+  border-radius: 2px;
+  background: #ed3109;
+  color: #fff;
+}
+.brand-logo-mark span,
+.brand-logo-serif {
+  font-family: var(--font-instrument), "Instrument Serif", serif;
+  font-style: italic;
+  font-weight: 400;
+}
+.brand-logo-mark span { font-size: .78em; letter-spacing: -.04em; }
+.brand-logo-serif {
+  font-size: 1.14em;
+  letter-spacing: -.012em;
+  color: #b93a06;
+}
+
 .product-name {
   font-family: var(--font-display);
   font-weight: 800;
@@ -1320,6 +1457,10 @@ nav.site-nav {
   line-height: 1;
   letter-spacing: -.04em;
   color: var(--p-ink);
+  /* Mesure en Geist 800 : « La recherche agentique » = 11,1em et
+     « Cold email et LinkedIn » = 10,4em tiennent, le mot suivant passe
+     a la ligne (« …LinkedIn en » = 11,7em). */
+  max-width: 11.4em;
 }
 .product-meta .product-tagline {
   font-family: var(--font-body);
@@ -1755,6 +1896,7 @@ nav.site-nav {
   transition: filter .3s ease, opacity .3s ease;
 }
 .cert-logo:hover { filter: grayscale(0); opacity: 1; }
+.cert-item > .cert-logo { margin-bottom: 14px; }
 .cert-logo-ibm { height: 32px; }
 .cert-logo-dl { height: auto; width: 180px; }
 @media (max-width: 600px) {
@@ -2125,6 +2267,88 @@ nav.site-nav {
 @container (max-width: 380px) {
   .sp-thumbs img { width: 42px; height: 56px; }
   .sp-gen { gap: 6px; }
+}
+
+/* ─── Contact : texte + canaux a gauche, formulaire a droite ─── */
+.ct-layout {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+.ct-form-wrap {
+  border: 1px solid rgba(255, 255, 255, .16);
+  padding: clamp(22px, 3vw, 34px);
+  background: rgba(255, 255, 255, .03);
+}
+.ct-form-title {
+  display: block;
+  margin-bottom: 22px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+}
+.ct-form { display: flex; flex-direction: column; gap: 18px; }
+.ct-field { display: flex; flex-direction: column; gap: 8px; }
+.ct-field label {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .6);
+}
+.ct-field input,
+.ct-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 0;
+  background: rgba(255, 255, 255, .04);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.ct-field textarea { resize: vertical; min-height: 140px; }
+.ct-field input:focus,
+.ct-field textarea:focus {
+  outline: none;
+  border-color: var(--accent-light);
+  background: rgba(255, 255, 255, .07);
+}
+.ct-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.ct-submit {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border: 0;
+  background: var(--accent-light);
+  color: var(--p-ink);
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform .25s ease, opacity .2s ease;
+}
+.ct-submit:hover { transform: translateX(4px); }
+.ct-submit:disabled { opacity: .6; cursor: wait; transform: none; }
+.ct-status {
+  min-height: 1.4em;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, .75);
+}
+@media (max-width: 860px) {
+  .ct-layout { grid-template-columns: 1fr; }
 }
 
 /* ─── Canaux de contact (section finale, fond sombre) ─── */
@@ -3496,6 +3720,21 @@ footer.site-footer {
   color: var(--p-g-4);
 }
 .profile-bleed-dark .cv-note { color: rgba(255, 255, 255, .5); }
+/* Description longue sous une ligne du CV : texte courant, qui passe a la ligne. */
+.cv-desc {
+  display: block;
+  max-width: 52ch;
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+  color: var(--p-g-4);
+}
+.profile-bleed-dark .cv-desc { color: rgba(255, 255, 255, .6); }
 .profile-bleed-dark .profile-tick dt a { color: #fff; }
 .profile-bleed-dark .profile-tick dt a:hover { color: var(--accent-light); }
 .cv-ext { margin-left: 6px; font-size: .85em; opacity: .7; }
