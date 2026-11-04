@@ -85,7 +85,7 @@ export default function Home() {
                 Cinq ans d&apos;ingénierie front/fullstack en startups/scaleups. Aujourd&apos;hui je
                 construis des{" "}
                 <strong>
-                  systèmes IA, de la R&amp;D jusqu&apos;à la prod, à
+                  systèmes IA, de la R&amp;D jusqu&apos;à la prod et à
                   l&apos;échelle
                 </strong>
                 . Quatre produits IA en production déjà.
