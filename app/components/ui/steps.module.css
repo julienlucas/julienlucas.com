@@ -1,0 +1,77 @@
+/* Ordre complet des calques, repete en tete de chaque fichier : le premier
+   fichier lu (variable selon le bundler, dev ou prod) impose cet ordre. */
+@layer properties, theme, base, components, utilities, site-base, kit;
+
+/* Calque « kit » : les modules de page (hors calque) gagnent toujours,
+   quel que soit l'ordre de chargement du CSS. */
+@layer kit {
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: var(--sp-6) clamp(24px, 3vw, 48px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .step { position: relative; display: flex; flex-direction: column; gap: var(--sp-3); }
+  /* Filet qui relie les numeros, de l'etape a la suivante. */
+  .marker { position: relative; display: flex; align-items: center; margin-bottom: var(--sp-3); }
+  .step:not(:last-child) .marker::after {
+    content: "";
+    position: absolute;
+    left: 56px;
+    right: calc(-1 * clamp(24px, 3vw, 48px));
+    top: 50%;
+    height: 1px;
+    background: var(--line-strong);
+  }
+  .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--link);
+    border-radius: var(--r-full);
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    font-weight: var(--fw-bold);
+    color: var(--link);
+  }
+  .label {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-label);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--tr-label-wide);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .title {
+    margin: 0;
+    font-family: var(--ff-display);
+    font-size: var(--fs-h4);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-snug);
+    letter-spacing: var(--tr-tight);
+    color: var(--fg);
+  }
+  .body { margin: 0; font-family: var(--ff-sans); font-size: var(--fs-small); line-height: 1.6; color: var(--fg-2); }
+  .extra { margin-top: var(--sp-2); }
+
+  @media (max-width: 880px) {
+    .steps { grid-template-columns: 1fr; gap: 0; }
+    .step { padding: 0 0 var(--sp-6) 64px; }
+    .marker { position: absolute; left: 0; top: 0; margin: 0; }
+    /* En colonne, le filet descend le long des numeros. */
+    .step:not(:last-child) .marker::after { display: none; }
+    .step:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      left: 22px;
+      top: 44px;
+      bottom: 0;
+      width: 1px;
+      background: var(--line-strong);
+    }
+  }
+}

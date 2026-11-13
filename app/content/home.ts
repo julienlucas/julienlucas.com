@@ -1,0 +1,166 @@
+/* Contenu de l'accueil. La page compose ces donnees avec le UI kit. */
+import type { TimelineItem } from "@/app/components/ui/kit";
+
+import type { Brand } from "@/app/components/brand-logo";
+
+export interface Product {
+  id: string;
+  /** Logo de marque affiche dans le bloc produit (absent pour Closechat). */
+  brand?: Brand;
+  tag: string;
+  name: string;
+  tile: { src?: string; text?: string; bg: string; fill?: number; invert?: boolean };
+  title: string;
+  /** Peut contenir du gras : voir `taglineStrong`. */
+  tagline: string;
+  taglineStrong?: [string, string, string];
+  audience: string;
+  stats: { value: string; label: string }[];
+  site: { label: string; href: string };
+  caseStudy?: string;
+  visual:
+    | { kind: "shot"; src: string; alt: string; width: number; height: number }
+    | { kind: "showcase" }
+    | { kind: "panel"; year: string };
+  card: { sub: string; desc: string; status: "live" | "beta" | "paused" };
+}
+
+export const products: Product[] = [
+  {
+    id: "produit-prospable",
+    brand: "prospable",
+    tag: "Prospection IA et automatisée",
+    name: "Prospable",
+    tile: { src: "/prospable.png", bg: "#1F21D5" },
+    title: "Votre prospection email et LinkedIn en autopilote sur signaux d'intentions",
+    tagline:
+      "La prospection automatisée sur signaux d'intention et ICP détectés sur LinkedIn, prospects enrichis, cold emails et MP LinkedIn écrits selon le signal. Chauffe des boîtes en continu. Achat de boîtes Google à 4,5€, domaines. Tout est là.",
+    audience: "Les fondateurs, équipes B2B et indépendants",
+    stats: [
+      { value: "300 / jour", label: "Emails ciblés envoyés en autopilote" },
+      { value: "Signaux d'achat", label: "Offres d'emploi, nouveaux recrutements et autres signaux" },
+    ],
+    site: { label: "Réserver une démo", href: "https://prospable.com" },
+    caseStudy: "/etudes-de-cas/prospable",
+    visual: { kind: "shot", src: "/prospable-c.jpg", alt: "Tableau de bord Prospable", width: 2013, height: 1158 },
+    card: { sub: "SaaS · Fondateurs et petites équipes B2B", desc: "Cold email IA", status: "live" },
+  },
+  {
+    id: "produit-agentic-search",
+    brand: "agentic-search",
+    tag: "RAG agentique",
+    name: "Agentic Search",
+    tile: { src: "/logos/agentic-search.png", bg: "#ED3108" },
+    title: "La recherche agentique sur vos données",
+    tagline: "",
+    taglineStrong: [
+      "Un agent qui répond sur vos documents (PDF, rapports, contrats, Drive, Notion, Slack) en citant la page exacte. Plutôt que de lui servir des extraits découpés à l'avance, ",
+      "j'ai développé des outils de navigation que l'agent utilise lui-même",
+      " : relancer la recherche, ouvrir un document, lire la page entière, regarder le contexte autour. Serveur MCP et API REST.",
+    ],
+    audience: "Les équipes qui cherchent des réponses fiables dans leurs documents",
+    stats: [
+      { value: "88,1 %", label: "De bonnes réponses sur FinanceBench, contre 46 % pour un RAG classique" },
+      { value: "12 000 pages", label: "84 rapports SEC indexés ensemble, 135 questions d'analystes" },
+    ],
+    site: { label: "Essayer gratuitement", href: "https://agentic-search.cc" },
+    caseStudy: "/etudes-de-cas/agentic-search",
+    visual: { kind: "shot", src: "/agentic-search.png", alt: "Chat Agentic Search avec réponse sourcée", width: 2039, height: 1238 },
+    card: { sub: "SaaS · MCP et API REST", desc: "RAG agentique", status: "beta" },
+  },
+  {
+    id: "produit-shootingpro",
+    brand: "shootingpro",
+    tag: "Portraits IA",
+    name: "Shootingpro",
+    tile: { src: "/shootingpro.png", bg: "var(--c-ink)", fill: 0.875, invert: true },
+    title: "Générez vos portraits pro avec les modèles Flux",
+    tagline:
+      "Quelques selfies en entrée, une série de portraits professionnels en sortie — LinkedIn, CV, presse. Modèles Flux fine-tunés en LoRA, sur un pipeline d'inférence GPU.",
+    audience: "Les personnes à la recherche d'un shooting professionnel",
+    stats: [
+      { value: "Flux 1", label: "Fine-tuné en LoRA, un modèle par client" },
+      { value: "2025", label: "Mon premier produit IA" },
+    ],
+    site: { label: "Visiter le site", href: "https://shootingpro.co" },
+    visual: { kind: "showcase" },
+    card: { sub: "SaaS · Fine-tuning LoRA Flux 1", desc: "Portraits IA", status: "live" },
+  },
+  {
+    id: "produit-closechat",
+    tag: "Agent LangGraph",
+    name: "Closechat",
+    tile: { text: "Cc", bg: "var(--c-ink)" },
+    title: "Votre agent de qualification commerciale sur WhatsApp",
+    tagline:
+      "Un agent LangGraph/LangChain branché sur l'API Meta WhatsApp qui qualifie des leads dormants, encaisse les objections et pose le RDV directement dans le calendrier du commercial. Uniquement quand l'intérêt est réellement établi.",
+    audience: "Les entrepreneurs ayant une audience",
+    stats: [{ value: "BANT", label: "Scoring et gates avant toute prise de RDV" }],
+    site: { label: "Visiter le site", href: "https://closechat.co" },
+    caseStudy: "/etudes-de-cas/closechat",
+    visual: { kind: "panel", year: "2026" },
+    card: { sub: "SaaS · En pause", desc: "Agent commercial", status: "paused" },
+  },
+];
+
+export const careerTimeline: TimelineItem[][] = [
+  [
+    { label: "iziwork", logo: { src: "/iziwork.jpg" }, period: "2020 — 2021" },
+    { label: "Reezocar", logo: { src: "/reezocar.png", tile: true }, period: "2021" },
+    { label: "Sewan Groupe", logo: { src: "/sewan.png", tile: true }, period: "2021" },
+    { label: "Corum l'Épargne", logo: { src: "/corum.svg", tile: true }, period: "2022" },
+    { label: "Smartch (Lead front-end)", logo: { src: "/smartch.jpeg" }, period: "2022 — 2023" },
+    { label: "Total", period: "5 ans", total: true },
+  ],
+  [
+    {
+      label: "Formateur",
+      desc: "40 développeurs formés à l'architecture hexagonale et stratégie de testing : formation-cleanarchitecture.com",
+      period: "2023 — 2025",
+    },
+    { label: "IA appliquée", period: "2025" },
+  ],
+];
+
+export const certifications = [
+  {
+    logo: { src: "/deeplearning.png", alt: "DeepLearning.AI", width: 180 },
+    org: "Coursera × DeepLearning.AI",
+    date: "nov. 2025 — janv. 2026",
+    title: "Spécialisation PyTorch pour le Deep Learning",
+    href: "https://www.coursera.org/account/accomplishments/professional-cert/KMOYDJ75NIVJ",
+    body: "Vision par ordinateur et architectures CNN, NLP, fine-tuning, optimisation de modèles, PyTorch Lightning et Optuna, déploiements ONNX et MLflow.",
+  },
+  {
+    logo: { src: "/ibm.svg", alt: "IBM", height: 32 },
+    org: "Coursera × IBM",
+    date: "juin 2025 — sept. 2025",
+    title: "AI Engineering Professional Certificate — RAG et IA agentique",
+    href: "https://www.coursera.org/account/accomplishments/specialization/YHXXPPZ0KKZM",
+    body: "Agents IA, RAG, MM-RAG, RAG agentique, et fine-tuning de modèles en DPO, PPO, LoRA, QLoRA, instruction-tuning et PEFT avec Hugging Face.",
+  },
+];
+
+export const pocs = [
+  {
+    href: "https://mm-rag-styleanalyzer.up.railway.app",
+    label: "N° 01 · RAG Multimodal",
+    title: "Recommandation de tenues par image",
+    meta: "MM-RAG + ConvNext",
+    github: "https://github.com/julienlucas/mm-rag-fashionstyle-analyzer",
+  },
+  {
+    href: "https://pneumodiag.up.railway.app",
+    label: "N° 02 · DeepLearning",
+    title: "Diagnostic de pneumonies depuis une radio",
+    meta: "Fine-tuning PyTorch",
+    github: "https://github.com/julienlucas/pneumonia-diagnostic-assistant",
+  },
+  {
+    href: "https://fakefinder-nanobananapro.up.railway.app",
+    label: "N° 03 · DeepLearning",
+    title: "Différenciateur images réelles vs IA (NanoBananaPro, Flux, Midjourney, SD)",
+    meta: "Fine-tuning PyTorch",
+    github: "https://github.com/julienlucas/fake-detector-nanobananapro",
+  },
+];

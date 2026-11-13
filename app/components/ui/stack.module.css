@@ -1,0 +1,16 @@
+/* Ordre complet des calques, repete en tete de chaque fichier : le premier
+   fichier lu (variable selon le bundler, dev ou prod) impose cet ordre. */
+@layer properties, theme, base, components, utilities, site-base, kit;
+
+/* Calque « kit » : les modules de page (hors calque) gagnent toujours,
+   quel que soit l'ordre de chargement du CSS. */
+@layer kit {
+  .root { display: flex; }
+  .column { flex-direction: column; }
+  .row { flex-direction: row; }
+  .wrap { flex-wrap: wrap; }
+  .align-start { align-items: flex-start; }
+  .align-center { align-items: center; }
+  .align-baseline { align-items: baseline; }
+  .align-stretch { align-items: stretch; }
+}

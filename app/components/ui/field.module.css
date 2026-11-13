@@ -1,0 +1,31 @@
+/* Ordre complet des calques, repete en tete de chaque fichier : le premier
+   fichier lu (variable selon le bundler, dev ou prod) impose cet ordre. */
+@layer properties, theme, base, components, utilities, site-base, kit;
+
+/* Calque « kit » : les modules de page (hors calque) gagnent toujours,
+   quel que soit l'ordre de chargement du CSS. */
+@layer kit {
+  .field { display: flex; flex-direction: column; gap: var(--sp-2); }
+  .label {
+    font-family: var(--ff-mono);
+    font-size: 10px;
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--tr-label-wide);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .control {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-ui);
+    background: var(--surface);
+    color: var(--fg);
+    font-family: var(--ff-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    transition: border-color .2s ease, background-color .2s ease;
+  }
+  textarea.control { resize: vertical; min-height: 140px; }
+  .control:focus { outline: none; border-color: var(--link); }
+}

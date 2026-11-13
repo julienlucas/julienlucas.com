@@ -1,4 +1,5 @@
 import { ArrowDown } from "lucide-react";
+import s from "./shootingpro-showcase.module.css";
 
 /**
  * Avant / après Shootingpro : les selfies amateur fournis en entrée, puis les
@@ -11,27 +12,27 @@ const rendus = ["/shootingpro/gen-01.jpg", "/shootingpro/gen-02.jpg", "/shooting
 
 export default function ShootingproShowcase() {
   return (
-    <div className="sp">
-      <div className="sp-avant">
-        <span className="sp-lab">
+    <div className={s.sp}>
+      <div className={s.avant}>
+        <span className={s.lab}>
           Avant<i>quelques selfies</i>
         </span>
-        <span className="sp-thumbs">
+        <span className={s.thumbs}>
           {sources.map((src) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img key={src} src={src} alt="" aria-hidden="true" />
           ))}
         </span>
-        <span className="sp-arrow" aria-hidden="true">
+        <span className={s.arrow} aria-hidden="true">
           <ArrowDown size={13} strokeWidth={2.2} />
         </span>
       </div>
 
-      <span className="sp-lab sp-lab-apres">
+      <span className={`${s.lab} ${s.labApres}`}>
         Après<i>portraits générés</i>
       </span>
 
-      <div className="sp-gen">
+      <div className={s.gen}>
         {rendus.map((src, i) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img

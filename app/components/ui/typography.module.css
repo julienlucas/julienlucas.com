@@ -1,0 +1,106 @@
+/* Ordre complet des calques, repete en tete de chaque fichier : le premier
+   fichier lu (variable selon le bundler, dev ou prod) impose cet ordre. */
+@layer properties, theme, base, components, utilities, site-base, kit;
+
+/* Calque « kit » : les modules de page (hors calque) gagnent toujours,
+   quel que soit l'ordre de chargement du CSS. */
+@layer kit {
+  /* ─── Eyebrow ─── */
+  .eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--sp-4);
+    margin: 0 0 var(--sp-7);
+    font-family: var(--ff-mono);
+    font-size: 12px;
+    letter-spacing: var(--tr-label-wide);
+    text-transform: uppercase;
+    color: var(--fg-2);
+  }
+  .eyebrow > span:first-child { color: var(--link); font-weight: var(--fw-bold); }
+  .eyebrowSep { margin-right: var(--sp-4); color: var(--fg-2); font-weight: var(--fw-regular); }
+
+  /* ─── Heading ───
+     Sora 800 a toutes les tailles. La largeur max (--measure-*) et
+     text-wrap: pretty decident des retours a la ligne. */
+  .heading {
+    margin: 0;
+    font-family: var(--ff-display);
+    font-weight: var(--fw-black);
+    color: var(--fg);
+    text-wrap: pretty;
+  }
+  .hero { font-size: var(--fs-hero); line-height: var(--lh-hero); letter-spacing: var(--tr-hero); }
+  .display { max-width: var(--measure-display); font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--tr-display); }
+  .h2 { max-width: var(--measure-h2); font-size: var(--fs-h2); line-height: var(--lh-heading); letter-spacing: var(--tr-heading); }
+  .h3 { max-width: var(--measure-h3); font-size: var(--fs-h3); line-height: 1.04; letter-spacing: var(--tr-heading); }
+  .h4 { font-size: var(--fs-h4); font-weight: var(--fw-bold); line-height: var(--lh-snug); letter-spacing: -.02em; }
+  .dot { color: var(--link); }
+  .muted { color: var(--fg-muted); font-weight: var(--fw-regular); }
+
+  /* ─── Text ─── */
+  .text { margin: 0; text-wrap: pretty; }
+  /* lead : accroche en Sora light, comme les sous-titres de jasondoesstuff. */
+  .text-lead {
+    max-width: var(--measure-lead);
+    font-family: var(--ff-display);
+    font-size: var(--fs-lead);
+    font-weight: 300;
+    line-height: var(--lh-snug);
+    letter-spacing: -.015em;
+  }
+  .text-body {
+    font-family: var(--ff-sans);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    letter-spacing: -.003em;
+  }
+  .text-small { font-family: var(--ff-sans); font-size: var(--fs-small); line-height: 1.6; }
+  .tone-default { color: var(--fg-body); }
+  .tone-secondary { color: var(--fg-2); }
+  .tone-muted { color: var(--fg-muted); }
+  .text strong { color: var(--fg); font-weight: var(--fw-bold); }
+  /* Lettrine : premiere lettre en Sora 800, sur ~3 lignes. */
+  .dropcap::first-letter {
+    float: left;
+    padding: .08em .14em 0 0;
+    font-family: var(--ff-display);
+    font-size: 5em;
+    font-weight: var(--fw-black);
+    line-height: .85;
+    color: var(--fg);
+  }
+
+  /* ─── Label ─── */
+  .label {
+    display: block;
+    font-family: var(--ff-mono);
+    font-size: var(--fs-label);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--tr-label-wide);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+
+  /* ─── Num ─── */
+  .num { font-family: var(--ff-mono); font-weight: var(--fw-bold); color: var(--link); line-height: 1; }
+  .num-sm { font-size: 12px; letter-spacing: .1em; }
+  .num-lg { font-size: 26px; }
+  @media (max-width: 680px) { .num-lg { font-size: 20px; } }
+
+  /* ─── MetaBar ─── */
+  .metaBar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--sp-3) var(--sp-6);
+    font-family: var(--ff-mono);
+    font-size: 11.5px;
+    letter-spacing: var(--tr-label-wide);
+    text-transform: uppercase;
+    color: var(--fg-2);
+  }
+  .metaBarBottom { padding-bottom: var(--sp-4); border-bottom: 1px solid var(--fg); }
+  .metaBarTop { padding-top: var(--sp-4); border-top: 1px solid var(--fg); }
+  @media (max-width: 880px) { .metaBar { font-size: 10px; letter-spacing: .18em; } }
+}

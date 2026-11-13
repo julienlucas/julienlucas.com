@@ -1,5 +1,16 @@
 import { NextResponse } from "next/server";
 
+/* Champs lus dans la reponse de l'API YouTube search. */
+interface YoutubeSearchItem {
+  id: { videoId: string };
+  snippet: {
+    title: string;
+    description: string;
+    publishedAt: string;
+    thumbnails: { medium: { url: string } };
+  };
+}
+
 export async function GET() {
   try {
     const videos = await getYouTubeVideos();
@@ -29,7 +40,7 @@ async function getYouTubeVideos() {
     if (response.ok) {
       const data = await response.json();
       return (
-        data.items?.map((item: any) => ({
+        data.items?.map((item: YoutubeSearchItem) => ({
           id: item.id.videoId,
           title: item.snippet.title,
           description: item.snippet.description,

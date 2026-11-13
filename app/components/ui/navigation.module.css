@@ -1,0 +1,122 @@
+/* Ordre complet des calques, repete en tete de chaque fichier : le premier
+   fichier lu (variable selon le bundler, dev ou prod) impose cet ordre. */
+@layer properties, theme, base, components, utilities, site-base, kit;
+
+/* Calque « kit » : les modules de page (hors calque) gagnent toujours,
+   quel que soit l'ordre de chargement du CSS. */
+@layer kit {
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--line);
+    background: var(--c-white);
+    backdrop-filter: blur(8px);
+  }
+  .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-6);
+    max-width: calc(var(--w-wide) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: 14px var(--gutter);
+  }
+  .logo, .logo:visited {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--ff-display);
+    font-size: 15px;
+    font-weight: var(--fw-bold);
+    letter-spacing: -.03em;
+    color: var(--fg);
+  }
+  .logo::before { display: none; }
+  .avatar { width: 28px; height: 28px; border-radius: var(--r-full); object-fit: cover; }
+  .dot { color: var(--link); }
+
+  .links { display: flex; align-items: center; gap: 2px; }
+  .slash { padding: 0 2px; font-family: var(--ff-mono); font-size: 11px; color: var(--fg-muted); opacity: .5; user-select: none; }
+  .link, .link:visited {
+    padding: 6px 8px;
+    font-family: var(--ff-mono);
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .link::before { display: none; }
+  .link:hover, .active, .active:visited { background: var(--c-paper-2); color: var(--fg); }
+
+  .burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 40px;
+    height: 40px;
+    margin-right: -8px;
+    border: 0;
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .burger span { display: block; width: 20px; height: 1.5px; background: currentColor; transition: transform .3s var(--ease); }
+  .burgerOpen span:first-child { transform: translateY(3.75px) rotate(45deg); }
+  .burgerOpen span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+
+  .mobile {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    height: calc(100vh - 100% - 1px);
+    height: calc(100dvh - 100% - 1px);
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    padding: var(--sp-5) var(--sp-5) calc(32px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--c-white);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+  }
+  .mobileOpen { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .25s ease, visibility 0s linear 0s; }
+  .mobile a::before { display: none; }
+  .sections { margin: 0; padding: 0; list-style: none; }
+  .sections li { border-bottom: 1px solid var(--line); }
+  .sections a, .sections a:visited {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-4);
+    padding: 18px 0;
+    font-family: var(--ff-display);
+    font-size: 30px;
+    font-weight: var(--fw-bold);
+    line-height: 1.1;
+    letter-spacing: -.03em;
+    color: var(--fg);
+  }
+  .sections a:hover { color: var(--link); }
+  .num { font-family: var(--ff-mono); font-size: 11px; font-weight: var(--fw-regular); letter-spacing: .14em; color: var(--link); }
+  .socials { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); }
+  .socials a, .socials a:visited { font-family: var(--ff-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-2); }
+  .socials a:hover { color: var(--fg); }
+
+  /* Doit correspondre a MOBILE_QUERY dans navigation.tsx. */
+  @media (max-width: 880px) {
+    .links { display: none; }
+    .burger, .mobile { display: flex; }
+  }
+  @media (max-width: 480px) {
+    .inner { padding-block: 12px; }
+    .mobile { padding-inline: var(--sp-4); }
+  }
+}

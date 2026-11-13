@@ -2,6 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import clsx from "clsx";
+import s from "./side-nav.module.css";
 
 interface Item {
   id: string;
@@ -20,16 +22,8 @@ const items: Item[] = [
   { id: "contact",        label: "VII. Contact",       tone: "light" },
 ];
 
-const DARK_TONE_CLASSES = [
-  "profile-tone-black",
-  "profile-tone-deep",
-  "profile-bleed-dark",
-];
-
-function isDarkSection(el: Element): boolean {
-  return DARK_TONE_CLASSES.some((c) => el.classList.contains(c));
-}
-
+/* Fonds sombres du kit (attribut data-tone pose par <Section> et <Panel>). */
+const DARK_TONES = new Set(["deep", "black", "accent"]);
 export default function SideNav() {
   const pathname = usePathname();
   const [activeId, setActiveId] = useState<string>(items[0].id);
@@ -62,19 +56,9 @@ export default function SideNav() {
       const probeX = Math.max(0, window.innerWidth - 100);
       const probeY = window.innerHeight / 2;
       const hit = document.elementFromPoint(probeX, probeY);
-      let bgTone: "light" | "dark" = "light";
-      let cursor: Element | null = hit;
-      while (cursor && cursor !== document.body) {
-        if (
-          cursor.classList?.contains("profile-bleed-img") ||
-          isDarkSection(cursor)
-        ) {
-          bgTone = "dark";
-          break;
-        }
-        if (cursor.tagName === "SECTION" || cursor.tagName === "HEADER") break;
-        cursor = cursor.parentElement;
-      }
+      const toned = hit?.closest("[data-tone]");
+      const bgTone: "light" | "dark" =
+        toned && DARK_TONES.has(toned.getAttribute("data-tone") ?? "") ? "dark" : "light";
       setTone(bgTone);
 
       // Hide while still in the cover/first section, and near the very
@@ -112,18 +96,17 @@ export default function SideNav() {
 
   return (
     <nav
-      className={`profile-sidenav${hidden ? " is-hidden" : ""}`}
-      data-tone={tone}
+      className={clsx(s.root, hidden && s.hidden, tone === "dark" && s.dark)}
       aria-label="Sections"
     >
       {items.map((it) => (
         <a
           key={it.id}
           href={`#${it.id}`}
-          className={it.id === activeId ? "is-active" : ""}
+          className={it.id === activeId ? s.active : undefined}
         >
-          <span className="profile-sn-label">{it.label}</span>
-          <span className="profile-sn-bar" aria-hidden="true" />
+          <span className={s.label}>{it.label}</span>
+          <span className={s.bar} aria-hidden="true" />
         </a>
       ))}
     </nav>

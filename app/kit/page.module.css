@@ -1,0 +1,24 @@
+.cols2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-5);
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--sp-4);
+}
+.swatch { display: flex; flex-direction: column; gap: var(--sp-1); }
+.swatch span { height: 56px; border: 1px solid var(--line); }
+.swatch code, .typeRow code { font-family: var(--ff-mono); font-size: 11px; color: var(--fg-muted); }
+.typeRow {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: baseline;
+  padding-block: var(--sp-3);
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 680px) {
+  .cols2 { grid-template-columns: 1fr; }
+}

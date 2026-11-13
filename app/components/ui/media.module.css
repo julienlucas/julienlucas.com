@@ -1,0 +1,146 @@
+/* Ordre complet des calques, repete en tete de chaque fichier : le premier
+   fichier lu (variable selon le bundler, dev ou prod) impose cet ordre. */
+@layer properties, theme, base, components, utilities, site-base, kit;
+
+/* Calque « kit » : les modules de page (hors calque) gagnent toujours,
+   quel que soit l'ordre de chargement du CSS. */
+@layer kit {
+  /* ─── Figure ─── */
+  /* Position relative : la legende posee sur l'image s'y accroche. */
+  .figure { position: relative; margin: 0; }
+  .figure img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.04);
+    transition: filter .4s ease;
+  }
+  .fill { position: relative; height: 100%; }
+  .fill img { height: 100%; }
+  .hoverColor:hover img { filter: none; }
+  .caption {
+    margin-top: var(--sp-3);
+    font-family: var(--ff-mono);
+    font-size: 10.5px;
+    letter-spacing: var(--tr-label-wide);
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: var(--fg-muted);
+  }
+  .captionInside {
+    position: absolute;
+    left: var(--sp-5);
+    bottom: var(--sp-5);
+    max-width: 70%;
+    padding: 10px 14px;
+    background: rgba(0, 0, 0, .55);
+    backdrop-filter: blur(4px);
+    font-family: var(--ff-mono);
+    font-size: 10px;
+    letter-spacing: var(--tr-label-wide);
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: var(--c-white);
+  }
+  .captionRight { left: auto; right: var(--sp-5); }
+
+  /* ─── Shot ─── */
+  .shot {
+    overflow: hidden;
+    border-radius: var(--r-card);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow-2);
+  }
+  .shot img { display: block; width: 100%; height: auto; }
+
+  /* ─── LinkRows ─── */
+  .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    border-bottom: 1px solid var(--line);
+  }
+  /* Filet accent qui se deroule au survol. */
+  .row::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: var(--link);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform .5s var(--ease);
+  }
+  .row:hover::after { transform: scaleX(1); }
+  .rowLink,
+  .rowLink:visited {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-5);
+    padding: 22px 4px;
+    color: var(--fg);
+    transition: padding-left var(--dur) var(--ease);
+  }
+  .rowLink::before, .rowAside::before { display: none; }
+  .rowLink:hover { padding-left: var(--sp-3); }
+  .rowLabel {
+    flex: none;
+    min-width: 96px;
+    font-family: var(--ff-mono);
+    font-size: var(--fs-label);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--tr-label-wide);
+    text-transform: uppercase;
+    color: var(--link);
+  }
+  .rowBody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .rowTitle {
+    font-family: var(--ff-display);
+    font-size: var(--fs-h4);
+    font-weight: var(--fw-semibold);
+    line-height: 1.25;
+    letter-spacing: var(--tr-tight);
+    color: var(--fg);
+    transition: color .2s ease;
+  }
+  .rowLink:hover .rowTitle { color: var(--link); }
+  .rowMeta {
+    font-family: var(--ff-sans);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    color: var(--fg-2);
+  }
+  .rowAside,
+  .rowAside:visited {
+    flex: none;
+    padding: 10px 14px;
+    border-radius: var(--r-ui);
+    border: 1px solid var(--line-strong);
+    font-family: var(--ff-mono);
+    font-size: 10px;
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--fg-2);
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .rowAside:hover { color: var(--link); border-color: var(--link); }
+  .rowArrow { flex: none; padding-right: 4px; font-size: 18px; color: var(--line-strong); transition: transform .3s var(--ease), color .2s ease; }
+  .row:hover .rowArrow { color: var(--link); transform: translateX(6px); }
+
+  @media (max-width: 600px) {
+    .rowLink { flex-direction: column; align-items: flex-start; gap: var(--sp-2); padding: 18px 4px; }
+    .rowAside { padding: 9px 10px; font-size: 9px; letter-spacing: .1em; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .row::after, .rowLink, .rowArrow { transition: none; }
+  }
+}

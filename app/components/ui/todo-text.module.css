@@ -1,0 +1,16 @@
+/* Ordre complet des calques, repete en tete de chaque fichier : le premier
+   fichier lu (variable selon le bundler, dev ou prod) impose cet ordre. */
+@layer properties, theme, base, components, utilities, site-base, kit;
+
+/* Calque « kit » : les modules de page (hors calque) gagnent toujours,
+   quel que soit l'ordre de chargement du CSS. */
+@layer kit {
+  /* Information manquante : doit sauter aux yeux avant la mise en ligne. */
+  .todo {
+    padding: 0 .25em;
+    border-radius: 2px;
+    background: #FFF1A8;
+    color: #6B5200;
+    font-style: italic;
+  }
+}

@@ -1,0 +1,48 @@
+/* Ordre complet des calques, repete en tete de chaque fichier : le premier
+   fichier lu (variable selon le bundler, dev ou prod) impose cet ordre. */
+@layer properties, theme, base, components, utilities, site-base, kit;
+
+/* Calque « kit » : les modules de page (hors calque) gagnent toujours,
+   quel que soit l'ordre de chargement du CSS. */
+@layer kit {
+  /* Avant / apres Shootingpro : cadre de capture, comme Shot. */
+  .sp {
+    padding: var(--sp-4);
+    border-radius: var(--r-card);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow-2);
+  }
+  .avant { display: flex; align-items: center; gap: 14px; }
+  .lab {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: none;
+    font-family: var(--ff-mono);
+    font-size: 9.5px;
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--tr-label-wide);
+    text-transform: uppercase;
+    color: var(--fg);
+  }
+  .lab i { font-style: normal; font-weight: var(--fw-regular); font-size: 8.5px; letter-spacing: .1em; color: var(--fg-muted); }
+  .labApres { flex-direction: row; align-items: baseline; gap: 9px; margin: 15px 0 9px; }
+  .thumbs { display: flex; gap: 6px; }
+  /* Les sources restent en retrait : c'est le rendu qui doit primer. */
+  .thumbs img { display: block; border-radius: 6px; width: 52px; height: 70px; object-fit: cover; filter: saturate(.5) contrast(.97); }
+  .arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-left: auto;
+    border-radius: var(--r-full);
+    background: var(--c-paper-2);
+    color: var(--fg-muted);
+  }
+  .gen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
+  .gen img { display: block; border-radius: var(--r-ui); width: 100%; aspect-ratio: 5 / 7; object-fit: cover; transition: transform .45s var(--ease); }
+  .gen img:hover { transform: translateY(-3px); }
+}

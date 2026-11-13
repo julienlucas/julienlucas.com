@@ -1,0 +1,73 @@
+/* Ordre complet des calques, repete en tete de chaque fichier : le premier
+   fichier lu (variable selon le bundler, dev ou prod) impose cet ordre. */
+@layer properties, theme, base, components, utilities, site-base, kit;
+
+/* Calque « kit » : les modules de page (hors calque) gagnent toujours,
+   quel que soit l'ordre de chargement du CSS. */
+@layer kit {
+  /* Badges et tags : toujours sur fond transparent, contour fin. */
+  /* Un badge ou un tag garde la largeur de son texte, quel que soit son
+     conteneur (jamais etire par une colonne flex ou grid). */
+  /* width: fit-content suffit : un element flex de largeur non « auto »
+     n'est pas etire par une colonne, et reste centre dans une rangee. */
+  .badge, .tag { width: fit-content; justify-self: start; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-pill);
+    background: transparent;
+    font-family: var(--ff-mono);
+    font-size: 10.5px;
+    font-weight: var(--fw-medium);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: var(--fg-2);
+    white-space: nowrap;
+  }
+  .dot { width: 7px; height: 7px; border-radius: var(--r-full); flex: none; }
+  .badge[data-status="live"] .dot { background: var(--c-live); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-live) 18%, transparent); }
+  .badge[data-status="beta"] .dot { background: var(--c-beta); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-beta) 20%, transparent); }
+  .badge[data-status="paused"] .dot { background: var(--c-paused); }
+
+  .tag {
+    display: inline-block;
+    max-width: 100%;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-pill);
+    background: transparent;
+    color: var(--fg-2);
+    line-height: 1.2;
+  }
+  .sm {
+    padding: 5px 10px;
+    font-family: var(--ff-mono);
+    font-size: 11.5px;
+    letter-spacing: .02em;
+  }
+  .md {
+    padding: 11px 18px;
+    font-family: var(--ff-display);
+    font-size: 15px;
+    font-weight: var(--fw-semibold);
+    letter-spacing: .02em;
+    color: var(--fg);
+  }
+
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 480px) {
+    .md { font-size: 13.5px; padding: 9px 14px; }
+  }
+}

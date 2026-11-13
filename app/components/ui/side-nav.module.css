@@ -1,0 +1,52 @@
+/* Ordre complet des calques, repete en tete de chaque fichier : le premier
+   fichier lu (variable selon le bundler, dev ou prod) impose cet ordre. */
+@layer properties, theme, base, components, utilities, site-base, kit;
+
+/* Calque « kit » : les modules de page (hors calque) gagnent toujours,
+   quel que soit l'ordre de chargement du CSS. */
+@layer kit {
+  .root {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 28px;
+    z-index: 55;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    pointer-events: none;
+    color: var(--c-ink);
+    transition: opacity .25s ease, visibility 0s linear 0s;
+  }
+  .root > * { pointer-events: auto; }
+  .dark { color: var(--c-white); }
+  .hidden { opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
+  .hidden a { pointer-events: none; }
+  .root a, .root a:visited {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    padding: 6px 0;
+    font-family: var(--ff-mono);
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: inherit;
+    opacity: .75;
+    transition: opacity .2s ease;
+  }
+  .root a::before { display: none; }
+  .label { white-space: nowrap; opacity: 0; transform: translateX(8px); transition: opacity .3s ease, transform .3s ease; }
+  .bar { display: block; width: 24px; height: 2px; background: currentColor; transition: width .3s ease, background-color .2s ease; }
+  .root a:hover { opacity: 1; }
+  .root a:hover .label { opacity: 1; transform: none; }
+  .root a:hover .bar { width: 34px; }
+  .root a.active { opacity: 1; }
+  .active .bar { width: 44px; background: var(--c-accent); }
+  .active .label { opacity: 1; transform: none; color: var(--c-accent); }
+  .dark .active .bar { background: var(--c-accent-soft); }
+  .dark .active .label { color: var(--c-accent-soft); }
+  @media (max-width: 1100px) { .root { display: none; } }
+}

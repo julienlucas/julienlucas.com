@@ -1,0 +1,57 @@
+/* Mise en page de /methode. Grilles et espacements uniquement (tokens). */
+.hero { padding-top: clamp(72px, 9vw, 140px); }
+.heroTitle { max-width: 22ch; }
+.heroBody { max-width: 760px; }
+
+/* Titre pleine largeur, texte dessous (comme jasondoesstuff) : un grand
+   titre n'est jamais coince dans une demi-colonne. */
+.split {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+}
+.split > p, .split > div { max-width: var(--measure-text); }
+.sectionTitle { margin-bottom: var(--sp-7); }
+.withMedia {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.cards3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4);
+  margin: var(--sp-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.steps { margin-top: clamp(48px, 6vw, 80px); }
+
+.entries {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4);
+  margin: clamp(48px, 6vw, 72px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.includesLabel { margin-top: var(--sp-4); }
+.closing { max-width: 760px; margin-top: clamp(40px, 5vw, 56px); }
+
+.soloTitle { max-width: 20ch; margin-bottom: clamp(40px, 5vw, 64px); }
+.commitments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-6) clamp(32px, 4vw, 56px);
+}
+/* Dans un Highlight, le texte d'engagement est du texte courant, pas un titre. */
+.commitmentBody { display: block; margin-top: var(--sp-2); font-size: var(--fs-small); font-weight: var(--fw-regular); line-height: 1.6; color: var(--fg-2); }
+
+.faqHead { margin-bottom: clamp(32px, 4vw, 48px); }
+
+@media (max-width: 960px) {
+  .withMedia { grid-template-columns: 1fr; }
+  .cards3, .entries, .commitments { grid-template-columns: 1fr; }
+}

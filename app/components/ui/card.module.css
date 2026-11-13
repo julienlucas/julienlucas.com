@@ -1,0 +1,53 @@
+/* Ordre complet des calques, repete en tete de chaque fichier : le premier
+   fichier lu (variable selon le bundler, dev ou prod) impose cet ordre. */
+@layer properties, theme, base, components, utilities, site-base, kit;
+
+/* Calque « kit » : les modules de page (hors calque) gagnent toujours,
+   quel que soit l'ordre de chargement du CSS. */
+@layer kit {
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    color: var(--fg);
+    text-decoration: none;
+    transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .md { padding: clamp(22px, 2.4vw, 32px); }
+  .lg { padding: clamp(26px, 2.8vw, 40px); }
+  .raised { box-shadow: var(--shadow-1); }
+  .outline { background: transparent; border-color: var(--line-strong); }
+
+  .interactive,
+  .interactive:visited { color: var(--fg); }
+  .interactive::before { display: none; }
+  .interactive:hover { border-color: var(--link); transform: translateY(-3px); }
+
+  /* Grille : les cartes partagent leurs bords (filet de 1px). */
+  .grid {
+    display: grid;
+    gap: 1px;
+    overflow: hidden;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+  }
+  .grid > .card { border: none; border-radius: 0; }
+  .cols-1 { grid-template-columns: 1fr; }
+  .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  @media (max-width: 960px) {
+    .cols-3, .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .cols-2, .cols-3, .cols-4 { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .interactive:hover { transform: none; }
+  }
+}

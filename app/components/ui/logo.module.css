@@ -1,0 +1,107 @@
+/* Ordre complet des calques, repete en tete de chaque fichier : le premier
+   fichier lu (variable selon le bundler, dev ou prod) impose cet ordre. */
+@layer properties, theme, base, components, utilities, site-base, kit;
+
+/* Calque « kit » : les modules de page (hors calque) gagnent toujours,
+   quel que soit l'ordre de chargement du CSS. */
+@layer kit {
+  /* ─── LogoTile ─── */
+  .tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    overflow: hidden;
+    border-radius: var(--r-tile);
+  }
+  .tile img { display: block; object-fit: contain; }
+  .invert { filter: invert(1); }
+  .mono { font-family: var(--ff-sans); font-style: italic; font-weight: var(--fw-medium); color: var(--c-white); letter-spacing: -.02em; }
+
+  /* ─── LogoMarquee ─── */
+  .marquee {
+    padding-block: var(--sp-section-compact);
+    border-block: 1px solid var(--line);
+    background: var(--c-paper);
+    color: var(--fg);
+  }
+  .sm { --logo: 40px; --gap: 64px; --name: 14px; }
+  .lg { --logo: 56px; --gap: 72px; --name: 16px; }
+
+  .title {
+    margin: 0 var(--gutter) var(--sp-6);
+    text-align: center;
+    font-family: var(--ff-mono);
+    font-size: var(--fs-label);
+    letter-spacing: var(--tr-label-wide);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .strip {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+  }
+  .strip + .strip { margin-top: 22px; }
+  .track {
+    display: flex;
+    align-items: center;
+    gap: var(--gap);
+    width: max-content;
+    margin: 0;
+    /* Remplace le gap manquant en fin de piste : sans lui, la boucle saute. */
+    padding: 0 var(--gap) 0 0;
+    list-style: none;
+    animation: marquee-scroll 40s linear infinite;
+  }
+  .reverse { animation-direction: reverse; }
+  .strip:hover .track { animation-play-state: paused; }
+
+  .item {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    flex: none;
+    font-family: var(--ff-mono);
+    font-size: var(--name);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--fg-muted);
+    transition: color .3s ease;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: var(--logo);
+    height: var(--logo);
+    overflow: hidden;
+  }
+  .logoTile { background: var(--c-white); }
+  .logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: .55;
+    transition: opacity .3s ease, filter .3s ease;
+  }
+  .item:hover { color: var(--fg); }
+  .item:hover img { filter: none; opacity: 1; }
+
+  @keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (max-width: 680px) {
+    .sm { --logo: 32px; --gap: 40px; --name: 12px; }
+    .lg { --logo: 44px; --gap: 44px; --name: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track { animation: none; }
+  }
+}

@@ -1,3 +1,5 @@
+import s from "./youtube-feed.module.css";
+
 interface Video {
   id: string;
   title: string;
@@ -72,28 +74,28 @@ export default async function YoutubeFeed() {
 
   if (!videos.length) {
     return (
-      <p style={{ fontFamily: "var(--font-sora), Sora, system-ui, sans-serif", fontSize: 12, color: "var(--p-g-4)" }}>
+      <p className={s.empty}>
         Impossible de charger les vidéos pour le moment.
       </p>
     );
   }
 
   return (
-    <div className="yt-grid">
+    <div className={s.grid}>
       {videos.map((v) => (
         <a
           key={v.id}
-          className="yt-card"
+          className={s.card}
           href={`https://www.youtube.com/watch?v=${v.id}`}
           target="_blank"
           rel="noopener noreferrer"
         >
-          <div className="yt-thumb">
+          <div className={s.thumb}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={v.thumb} alt={v.title} loading="lazy" />
           </div>
-          <span className="yt-meta">{fmtDate(v.published)}</span>
-          <h3 className="yt-title">{v.title}</h3>
+          <span className={s.meta}>{fmtDate(v.published)}</span>
+          <h3 className={s.title}>{v.title}</h3>
         </a>
       ))}
     </div>

@@ -1,0 +1,199 @@
+/* Ordre complet des calques, repete en tete de chaque fichier : le premier
+   fichier lu (variable selon le bundler, dev ou prod) impose cet ordre. */
+@layer properties, theme, base, components, utilities, site-base, kit;
+
+/* Calque « kit » : les modules de page (hors calque) gagnent toujours,
+   quel que soit l'ordre de chargement du CSS. */
+@layer kit {
+  /* ─── Metric ───
+     Fond transparent : les filets viennent des bordures (haut/gauche sur la
+     grille, droite/bas sur chaque tuile), pas d'un fond de grille. */
+  .metrics {
+    display: grid;
+    overflow: hidden;
+    border-top: 1px solid var(--line-strong);
+    border-left: 1px solid var(--line-strong);
+    border-radius: var(--r-card);
+  }
+  .mcols-1 { grid-template-columns: 1fr; }
+  .mcols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mcols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mcols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .metric {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    padding: clamp(22px, 2.4vw, 32px);
+    border-right: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+    background: transparent;
+  }
+  .metricValue {
+    font-family: var(--ff-display);
+    font-weight: var(--fw-bold);
+    font-size: clamp(28px, 3vw, 42px);
+    line-height: 1;
+    letter-spacing: -.03em;
+    color: var(--link);
+  }
+  .metricLabel {
+    font-family: var(--ff-sans);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    color: var(--fg-2);
+  }
+
+  /* ─── StatRow ─── */
+  .statRow { display: flex; flex-wrap: wrap; gap: 18px 48px; }
+  .statValue {
+    font-family: var(--ff-display);
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: var(--fw-bold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: -.03em;
+    color: var(--link);
+  }
+  .statLabel {
+    margin-top: 10px;
+    font-family: var(--ff-mono);
+    font-size: 10px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+
+  /* Variante grille : chiffres de carte, legendes en phrases. */
+  .statGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-5) var(--sp-6);
+    padding-top: var(--sp-5);
+    border-top: 1px solid var(--line);
+  }
+  .statGrid .statValue { font-size: clamp(24px, 2.2vw, 30px); }
+  .statGrid .statLabel {
+    margin-top: 6px;
+    font-family: var(--ff-sans);
+    font-size: 13.5px;
+    line-height: 1.45;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--fg-2);
+  }
+
+  /* ─── Highlight ─── */
+  .highlight { margin: 0; padding-left: var(--sp-4); border-left: 2px solid var(--link); }
+  .highlight dt {
+    font-family: var(--ff-mono);
+    font-size: 10px;
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--tr-label-wide);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .highlight dd {
+    max-width: 34ch;
+    margin: 7px 0 0;
+    font-family: var(--ff-display);
+    font-size: 17px;
+    font-weight: var(--fw-semibold);
+    line-height: 1.45;
+    letter-spacing: var(--tr-tight);
+    color: var(--fg);
+  }
+
+  /* ─── List ─── */
+  .list {
+    display: grid;
+    gap: 0 clamp(32px, 5vw, 72px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cols-1 { grid-template-columns: 1fr; }
+  .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .list li {
+    position: relative;
+    padding: var(--sp-4) 0 var(--sp-4) var(--sp-6);
+    border-top: 1px solid var(--line);
+    font-family: var(--ff-sans);
+    font-size: var(--fs-body);
+    line-height: 1.55;
+    color: var(--fg);
+  }
+  .list li::before {
+    position: absolute;
+    left: 0;
+    color: var(--link);
+    font-weight: var(--fw-bold);
+  }
+  .list[data-marker="dash"] li::before { content: "—"; }
+  .list[data-marker="check"] li::before { content: "✓"; }
+
+  /* ─── FactList ─── */
+  .facts {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    border-top: 2px solid var(--fg);
+  }
+  .facts > div { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .facts dt {
+    margin-bottom: var(--sp-1);
+    font-family: var(--ff-mono);
+    font-size: 10.5px;
+    letter-spacing: var(--tr-label-wide);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .facts dd {
+    margin: 0;
+    font-family: var(--ff-display);
+    font-size: 15.5px;
+    font-weight: var(--fw-semibold);
+    line-height: 1.45;
+    color: var(--fg);
+  }
+
+  /* ─── Panel / Callout ─── */
+  .panel {
+    padding: clamp(28px, 3vw, 40px);
+    border-radius: var(--r-card);
+    color: var(--fg);
+  }
+  .panel-accent { background: var(--c-accent); }
+  .panel-deep { background: var(--c-deep); }
+  .calloutLabel {
+    display: block;
+    margin-bottom: 14px;
+    font-family: var(--ff-mono);
+    font-size: var(--fs-label);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--tr-label-wide);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .calloutText {
+    margin: 0;
+    font-family: var(--ff-display);
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: var(--fw-semibold);
+    line-height: 1.35;
+    letter-spacing: var(--tr-tight);
+    color: var(--fg);
+  }
+
+  @media (max-width: 900px) {
+    .statRow { gap: 16px 32px; }
+  }
+  @media (max-width: 960px) {
+    .mcols-3, .mcols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .cols-2 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .mcols-2, .mcols-3, .mcols-4 { grid-template-columns: 1fr; }
+  }
+}

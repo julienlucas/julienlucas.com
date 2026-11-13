@@ -1,23 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Instrument_Serif, Sora, Space_Mono } from "next/font/google";
+// En premier : globals.css fixe l'ordre des calques CSS (site-base < kit)
+// avant que le CSS d'un composant ne soit lu.
+import "./globals.css";
+import { Instrument_Serif, Sora, Space_Mono } from "next/font/google";
 import Navigation from "./components/ui/navigation";
 import SideNav from "./components/ui/side-nav";
 import SiteFooter from "./components/ui/site-footer";
 import SmoothScroll from "./components/smooth-scroll";
+import Reveal from "./components/ui/reveal";
 import Script from "next/script";
-import "./globals.css";
 
+// Typo (style jasondoesstuff.com) : Sora pour les titres et accroches,
+// Space Mono pour les labels, police systeme pour le texte courant.
+// Instrument Serif ne sert qu'aux logos texte des produits.
 const sora = Sora({
   variable: "--font-sora",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-// Essai en cours : Geist sur les titres, Sora reste sur le reste du site.
-const geist = Geist({
-  variable: "--font-geist",
-  subsets: ["latin"],
   display: "swap",
 });
 
@@ -84,7 +83,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${sora.variable} ${geist.variable} ${spaceMono.variable} ${instrumentSerif.variable}`}
+      className={`${sora.variable} ${spaceMono.variable} ${instrumentSerif.variable}`}
     >
       <body>
         <Script
@@ -93,6 +92,7 @@ export default function RootLayout({
           strategy="afterInteractive"
         />
         <Script
+          id="gtag-init"
           dangerouslySetInnerHTML={{
             __html: `
           window.dataLayer = window.dataLayer || [];
@@ -110,6 +110,7 @@ export default function RootLayout({
           <SideNav />
           <main>{children}</main>
           <SiteFooter />
+          <Reveal />
         </SmoothScroll>
       </body>
     </html>

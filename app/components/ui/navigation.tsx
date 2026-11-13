@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { Fragment, useEffect, useState } from "react";
+import clsx from "clsx";
+import s from "./navigation.module.css";
 
 interface NavItem {
   href: string;
@@ -12,12 +14,13 @@ interface NavItem {
 }
 
 const items: NavItem[] = [
-  { href: "#cover", label: "Accueil" },
-  { href: "#mes-produits", label: "Produits IA" },
-  { href: "#parcours", label: "Parcours" },
-  { href: "#pocs", label: "POC" },
+  { href: "/mon-approche", label: "Mon approche" },
+  { href: "/methode", label: "Ma méthode" },
+  { href: "/etudes-de-cas", label: "Études de cas" },
+  { href: "/#mes-produits", label: "Produits IA" },
+  { href: "/#parcours", label: "Parcours" },
   { href: "https://github.com/julienlucas", label: "GitHub", external: true },
-  { href: "#contact", label: "Contact" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 const sections = items.filter((it) => !it.external);
@@ -59,6 +62,11 @@ export default function Navigation() {
   // /links is a standalone Linktree page — no site chrome.
   if (pathname?.startsWith("/links")) return null;
 
+  // Une rubrique reste active sur ses sous-pages (/etudes-de-cas/prospable).
+  const isActive = (href: string) =>
+    !href.includes("#") &&
+    (href === "/" ? pathname === "/" : pathname?.startsWith(href) ?? false);
+
   const close = () => {
     // Restart Lenis synchronously: its anchor handler runs right after this
     // click and ignores scrollTo while stopped.
@@ -67,32 +75,37 @@ export default function Navigation() {
   };
 
   return (
-    <nav className="site-nav">
-      <div className="nav-inner">
-        <Link href="/" className="nav-logo" onClick={close}>
+    <nav className={s.nav}>
+      <div className={s.inner}>
+        <Link href="/" className={s.logo} onClick={close}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/julienlucas.jpeg"
             alt="Julien Lucas"
-            className="nav-avatar"
+            className={s.avatar}
             width={28}
             height={28}
           />
-          <span className="nav-logo-text">
-            julienlucas<span className="dot">.</span>com
+          <span>
+            julienlucas<span className={s.dot}>.</span>com
           </span>
         </Link>
-        <div className="nav-links">
-          {items.map((it, i) => (
+        <div className={s.links}>
+          {items.map((it) => (
             <Fragment key={it.href}>
-              <span className="nav-slash" aria-hidden="true">
+              <span className={s.slash} aria-hidden="true">
                 /
               </span>
               {it.external ? (
-                <a href={it.href} target="_blank" rel="noopener noreferrer">
+                <a href={it.href} target="_blank" rel="noopener noreferrer" className={s.link}>
                   {it.label}
                 </a>
               ) : (
-                <Link href={it.href} className={i === 0 ? "active" : undefined}>
+                <Link
+                  href={it.href}
+                  className={clsx(s.link, isActive(it.href) && s.active)}
+                  aria-current={isActive(it.href) ? "page" : undefined}
+                >
                   {it.label}
                 </Link>
               )}
@@ -101,7 +114,7 @@ export default function Navigation() {
         </div>
         <button
           type="button"
-          className={`nav-burger${open ? " is-open" : ""}`}
+          className={clsx(s.burger, open && s.burgerOpen)}
           aria-expanded={open}
           aria-controls="nav-mobile"
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
@@ -114,14 +127,14 @@ export default function Navigation() {
 
       <div
         id="nav-mobile"
-        className={`nav-mobile${open ? " is-open" : ""}`}
+        className={clsx(s.mobile, open && s.mobileOpen)}
         inert={!open}
       >
-        <ul className="nav-mobile-sections">
+        <ul className={s.sections}>
           {sections.map((it, i) => (
             <li key={it.href}>
               <Link href={it.href} onClick={close}>
-                <span className="nav-mobile-num">
+                <span className={s.num}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 {it.label}
@@ -129,7 +142,7 @@ export default function Navigation() {
             </li>
           ))}
         </ul>
-        <div className="nav-mobile-socials">
+        <div className={s.socials}>
           {socials.map((it) => (
             <a
               key={it.href}

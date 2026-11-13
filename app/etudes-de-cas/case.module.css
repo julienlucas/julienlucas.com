@@ -1,0 +1,102 @@
+/* Mise en page des etudes de cas (liste + detail). Grilles et espacements
+   uniquement, tous issus des tokens : le visuel vient du kit. */
+
+/* ─── Detail : hero ─── */
+.hero { padding-top: clamp(48px, 6vw, 96px); }
+.back { margin-bottom: clamp(36px, 5vw, 64px); }
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+  gap: 40px clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+.client { font-size: 17px; }
+.title { max-width: 22ch; }
+.lede { max-width: 62ch; }
+.metricsLabel { margin: clamp(56px, 7vw, 96px) 0 18px; }
+.visual {
+  overflow: hidden;
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  border-radius: var(--r-card);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-2);
+}
+.visual img { display: block; width: 100%; height: auto; }
+
+/* ─── Detail : corps (sommaire colle + texte) ─── */
+.layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 760px);
+  gap: clamp(40px, 7vw, 120px);
+}
+.toc { position: sticky; top: 96px; align-self: start; }
+.toc ol { display: flex; flex-direction: column; gap: var(--sp-1); margin: var(--sp-4) 0 0; padding: 0; list-style: none; }
+.toc a {
+  display: flex;
+  gap: var(--sp-3);
+  padding: 6px 0;
+  font-family: var(--ff-sans);
+  font-size: 15px;
+  font-weight: var(--fw-medium);
+  color: var(--fg-2);
+}
+.toc a::before { display: none; }
+.toc a span { padding-top: 3px; font-family: var(--ff-mono); font-size: 11px; color: var(--link); }
+.toc a:hover { color: var(--link); }
+
+.content { display: flex; flex-direction: column; gap: clamp(56px, 6vw, 88px); }
+.block { display: flex; flex-direction: column; gap: var(--sp-5); scroll-margin-top: 96px; }
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line-strong);
+}
+.author img { width: 64px; height: 64px; border-radius: var(--r-full); object-fit: cover; flex: none; }
+
+/* ─── Detail : autres projets ─── */
+.relatedLabel { margin-bottom: 20px; }
+.related { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.related a {
+  display: grid;
+  grid-template-columns: minmax(160px, 260px) minmax(0, 1fr) auto;
+  gap: var(--sp-2) var(--sp-6);
+  align-items: baseline;
+  padding: var(--sp-5) 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--fg);
+}
+.related a::before { display: none; }
+.relatedArrow { font-size: 20px; color: var(--link); transition: transform var(--dur) var(--ease); }
+.related a:hover h3 { color: var(--link); }
+.related a:hover .relatedArrow { transform: translateX(6px); }
+
+/* ─── Liste ─── */
+.indexList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: clamp(40px, 5vw, 64px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.indexCard { height: 100%; gap: var(--sp-4); }
+.indexCta { margin-top: auto; }
+/* Carte mise en avant : toute la largeur, chiffres sur une seule rangee. */
+.featured { grid-column: 1 / -1; }
+.featuredStats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 960px) {
+  .featuredStats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .heroGrid, .layout { grid-template-columns: minmax(0, 1fr); }
+  .toc { display: none; }
+  .indexList { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .related a { grid-template-columns: minmax(0, 1fr) auto; }
+  .related a > p { grid-column: 1; }
+  .relatedArrow { grid-row: 1; grid-column: 2; }
+}

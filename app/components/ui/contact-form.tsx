@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "./button";
+import { Field } from "./field";
+import s from "./contact-form.module.css";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -30,38 +33,24 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="ct-form" onSubmit={onSubmit}>
-      <div className="ct-field">
-        <label htmlFor="ct-name">Nom</label>
-        <input id="ct-name" name="name" type="text" autoComplete="name" required />
-      </div>
-      <div className="ct-field">
-        <label htmlFor="ct-email">Email</label>
-        <input
-          id="ct-email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          required
-        />
-      </div>
-      <div className="ct-field">
-        <label htmlFor="ct-message">Message</label>
-        <textarea id="ct-message" name="message" rows={6} required />
-      </div>
+    <form className={s.form} onSubmit={onSubmit}>
+      <Field id="ct-name" name="name" label="Nom" autoComplete="name" required />
+      <Field id="ct-email" name="email" label="Email" type="email" autoComplete="email" required />
+      <Field id="ct-message" name="message" label="Message" type="textarea" required />
       <input
         type="text"
         name="website"
         tabIndex={-1}
         autoComplete="off"
-        className="ct-hp"
+        className={s.honeypot}
         aria-hidden="true"
       />
-      <button type="submit" className="ct-submit" disabled={status === "sending"}>
-        {status === "sending" ? "Envoi…" : "Envoyer le message"}{" "}
-        <span aria-hidden="true">→</span>
-      </button>
-      <p className="ct-status" role="status" aria-live="polite">
+      <div>
+        <Button type="submit" disabled={status === "sending"}>
+          {status === "sending" ? "Envoi…" : "Envoyer le message"}
+        </Button>
+      </div>
+      <p className={s.status} role="status" aria-live="polite">
         {status === "sent" && "Message envoyé, je vous réponds rapidement."}
         {status === "error" &&
           "L'envoi a échoué. Écrivez-moi directement à contact@julienlucas.com."}

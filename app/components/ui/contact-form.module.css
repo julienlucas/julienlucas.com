@@ -1,0 +1,11 @@
+/* Ordre complet des calques, repete en tete de chaque fichier : le premier
+   fichier lu (variable selon le bundler, dev ou prod) impose cet ordre. */
+@layer properties, theme, base, components, utilities, site-base, kit;
+
+/* Calque « kit » : les modules de page (hors calque) gagnent toujours,
+   quel que soit l'ordre de chargement du CSS. */
+@layer kit {
+  .form { display: flex; flex-direction: column; gap: 18px; }
+  .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .status { min-height: 1.4em; margin: 0; font-family: var(--ff-sans); font-size: 13.5px; color: var(--fg-2); }
+}

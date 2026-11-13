@@ -1,0 +1,70 @@
+/* Ordre complet des calques, repete en tete de chaque fichier : le premier
+   fichier lu (variable selon le bundler, dev ou prod) impose cet ordre. */
+@layer properties, theme, base, components, utilities, site-base, kit;
+
+/* Calque « kit » : les modules de page (hors calque) gagnent toujours,
+   quel que soit l'ordre de chargement du CSS. */
+@layer kit {
+  .root { border-top: 1px solid var(--line-strong); }
+  .item { border-bottom: 1px solid var(--line-strong); }
+  .header { margin: 0; }
+  .trigger {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: var(--sp-4);
+    width: 100%;
+    padding: var(--sp-5) 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .num { font-family: var(--ff-mono); font-size: 12px; font-weight: var(--fw-bold); letter-spacing: .1em; color: var(--link); }
+  .question {
+    font-family: var(--ff-display);
+    font-size: var(--fs-h4);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-snug);
+    letter-spacing: var(--tr-tight);
+    transition: color .2s ease;
+  }
+  .trigger:hover .question { color: var(--link); }
+  /* Plus qui devient moins a l'ouverture. */
+  .icon { position: relative; width: 14px; height: 14px; justify-self: end; }
+  .icon::before, .icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 14px;
+    height: 1.5px;
+    background: var(--fg);
+    transition: transform var(--dur) var(--ease);
+  }
+  .icon::after { transform: rotate(90deg); }
+  .trigger[data-state="open"] .icon::after { transform: rotate(0deg); }
+
+  .content { overflow: hidden; }
+  .content[data-state="open"] { animation: open .3s var(--ease); }
+  .content[data-state="closed"] { animation: close .25s var(--ease); }
+  .answer {
+    max-width: 68ch;
+    padding: 0 0 var(--sp-5) calc(48px + var(--sp-4));
+    font-family: var(--ff-sans);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--fg-2);
+  }
+  @keyframes open { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
+  @keyframes close { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
+
+  @media (max-width: 600px) {
+    .trigger { grid-template-columns: 32px minmax(0, 1fr) 16px; gap: var(--sp-3); }
+    .answer { padding-left: calc(32px + var(--sp-3)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .content[data-state] { animation: none; }
+  }
+}

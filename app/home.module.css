@@ -1,0 +1,188 @@
+/* Mise en page de l'accueil. Grilles et espacements uniquement, issus des
+   tokens : le visuel vient des composants du kit. */
+
+/* ─── Cover ─── */
+.cover { position: relative; overflow: hidden; }
+/* Grain papier tres leger sur la couverture (signature du hero). */
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: .038;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+.coverGrid {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 14px;
+  min-height: 100svh;
+  padding: clamp(16px, 1.6vw, 24px) var(--gutter) 76px;
+}
+.stage {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(40px, 5vw, 80px);
+  align-items: center;
+  min-width: 0;
+  padding-bottom: var(--sp-3);
+}
+.stageText { min-width: 0; }
+.name { display: flex; flex-direction: column; }
+.nameAccent { color: var(--link); }
+.tagline { color: var(--c-ink-2); }
+.tagline strong { color: var(--link); }
+/* Le cadre epouse la photo : la legende reste dans l'image. */
+.portrait { align-self: center; overflow: hidden; }
+.portrait img { height: 100%; max-height: 80vh; min-height: 420px; object-position: 50% 30%; }
+
+/* ─── I. Aujourd'hui ─── */
+.nowrap { white-space: nowrap; }
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--sp-5) clamp(40px, 6vw, 56px);
+  align-items: start;
+}
+.groupLabel { margin: clamp(40px, 5vw, 56px) 0 var(--sp-4); padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line-strong); }
+.projectRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.projectCard { height: 100%; align-items: flex-start; }
+.projectTop { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; margin-bottom: var(--sp-2); }
+.projectArrow { color: var(--fg-muted); transition: transform var(--dur) var(--ease), color var(--dur) var(--ease); }
+.projectCard:hover .projectArrow { color: var(--link); transform: translate(3px, -3px); }
+.projectDesc { margin-top: auto; padding-top: var(--sp-3); }
+
+/* ─── II. Produits ─── */
+.productsHead { margin-bottom: clamp(48px, 6vw, 88px); }
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .82fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding-block: clamp(44px, 5.5vw, 80px);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 80px;
+}
+.productReversed { grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); }
+.productReversed .productVisual { grid-column: 1; grid-row: 1; }
+.productReversed .productMeta { grid-column: 2; grid-row: 1; }
+.productTagline { max-width: 46ch; }
+.productStats { margin-top: var(--sp-2); }
+.productPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  aspect-ratio: 4 / 3;
+}
+
+/* ─── III. Parcours ─── */
+.bleed { display: grid; grid-template-columns: 1fr 1fr; min-height: 88vh; }
+.bleedImg { min-height: 100%; }
+.bleedText { justify-content: center; padding: clamp(48px, 6vw, 96px); }
+.flush { margin-bottom: 0; }
+
+/* ─── IV. Certifications ─── */
+.certTitle { white-space: nowrap; }
+.certGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+.cert { display: flex; flex-direction: column; gap: var(--sp-2); }
+.certLogo { display: block; align-self: flex-start; margin-bottom: var(--sp-2); filter: grayscale(1); transition: filter .3s ease; }
+.certLogo:hover { filter: none; }
+.certHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3) var(--sp-5);
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.certLink, .certLink:visited { color: var(--fg); }
+.certLink::before { display: none; }
+.certLink:hover { color: var(--link); }
+.certLink span { font-size: .72em; color: var(--fg-muted); }
+
+/* ─── V. POC ─── */
+.pocGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .4fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.pocMedia { position: sticky; top: 104px; }
+
+/* ─── VII. Contact ─── */
+.contactGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+  margin-top: var(--sp-7);
+}
+.channels { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.channel {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 0 14px;
+  padding: 15px 18px;
+}
+.channelPrimary { border-color: var(--link); }
+.channelIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-full);
+  background: var(--surface);
+  color: var(--fg);
+}
+.channelPrimary .channelIcon { background: var(--link); color: var(--c-ink); }
+.channelBody { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.channelValue { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.channelArrow { color: var(--fg-muted); text-align: right; transition: transform .3s var(--ease), color .2s ease; }
+.channel:hover .channelArrow { color: var(--fg); transform: translate(2px, -2px); }
+
+/* ─── Responsive ─── */
+@media (max-width: 1024px) {
+  .projectRow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .product, .productReversed { grid-template-columns: 1fr; gap: 28px; }
+  .productReversed .productVisual, .productReversed .productMeta { grid-column: 1; grid-row: auto; }
+  .productVisual { order: -1; }
+  .pocGrid { grid-template-columns: 1fr; }
+  .pocMedia { position: static; order: -1; }
+}
+@media (max-width: 880px) {
+  .coverGrid { padding: 56px var(--gutter) 52px; }
+  .stage, .split, .certGrid, .contactGrid { grid-template-columns: 1fr; }
+  .bleed { grid-template-columns: 1fr; min-height: 0; }
+  .bleedImg img { aspect-ratio: 4 / 3; }
+  .portrait img { min-height: 360px; }
+}
+@media (max-width: 520px) {
+  .certTitle { white-space: normal; }
+  .projectRow { grid-template-columns: 1fr; }
+  .channel { grid-template-columns: 34px minmax(0, 1fr) 16px; gap: 0 11px; padding: 13px 14px; }
+  .channelIcon { width: 34px; height: 34px; }
+}

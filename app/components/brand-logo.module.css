@@ -1,0 +1,48 @@
+/* Ordre complet des calques, repete en tete de chaque fichier : le premier
+   fichier lu (variable selon le bundler, dev ou prod) impose cet ordre. */
+@layer properties, theme, base, components, utilities, site-base, kit;
+
+/* Calque « kit » : les modules de page (hors calque) gagnent toujours,
+   quel que soit l'ordre de chargement du CSS. */
+@layer kit {
+  .logo { display: inline-flex; align-items: center; width: fit-content; line-height: 1; }
+
+  /* Prospable : pastille bleue + Instrument Serif italique. */
+  .prospable {
+    gap: 7px;
+    padding: 4px 13px;
+    background: #0033FF;
+    color: #FFFFFF;
+    font-family: var(--font-instrument), "Instrument Serif", serif;
+    font-size: 30px;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .prospable img { width: auto; height: 24px; }
+
+  /* Agentic Search : carre « As » orange + sans / serif italique. */
+  .agentic {
+    gap: .35em;
+    font-family: var(--ff-display);
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: -.035em;
+    white-space: nowrap;
+    color: #2B303C;
+  }
+  .mark {
+    display: inline-grid;
+    place-items: center;
+    width: 1.12em;
+    height: 1.12em;
+    border-radius: 2px;
+    background: #ED3109;
+    color: #FFFFFF;
+  }
+  .mark span, .serif { font-family: var(--font-instrument), "Instrument Serif", serif; font-style: italic; font-weight: 400; }
+  .mark span { font-size: .78em; letter-spacing: -.04em; }
+  .serif { font-size: 1.14em; letter-spacing: -.012em; color: #B93A06; }
+
+  /* Shootingpro : PNG blanc, inverse en noir comme sur leur en-tete. */
+  .shootingpro { display: block; align-self: flex-start; width: auto; height: 30px; filter: invert(1); }
+}

@@ -1,0 +1,38 @@
+/* Ordre complet des calques, repete en tete de chaque fichier : le premier
+   fichier lu (variable selon le bundler, dev ou prod) impose cet ordre. */
+@layer properties, theme, base, components, utilities, site-base, kit;
+
+/* Calque « kit » : les modules de page (hors calque) gagnent toujours,
+   quel que soit l'ordre de chargement du CSS. */
+@layer kit {
+  .root {
+    position: relative;
+    padding-inline: var(--gutter);
+    color: var(--fg);
+  }
+  .sp-default { padding-block: var(--sp-section); }
+  .sp-compact { padding-block: var(--sp-section-compact); }
+  .sp-none { padding-block: 0; }
+
+  .paper  { background: var(--c-paper); }
+  .soft   { background: var(--c-paper-2); }
+  .mid    { background: var(--c-mid); }
+  .deep   { background: var(--c-deep); }
+  .black  { background: var(--c-black); }
+  .accent { background: var(--c-accent); }
+
+  .inner { position: relative; z-index: 1; margin-inline: auto; }
+  .narrow { max-width: var(--w-narrow); }
+  .wide { max-width: var(--w-wide); }
+  .full { max-width: none; }
+  .bleed { padding-inline: 0; }
+
+  /* Filigrane : meme couleur que le texte, a tres faible opacite. */
+  .root :global(.section-watermark) { color: var(--fg); }
+  .deep :global(.section-watermark),
+  .black :global(.section-watermark),
+  .accent :global(.section-watermark) { opacity: .07; }
+  .mid :global(.section-watermark) { opacity: .055; }
+  .wm-top :global(.section-watermark) { top: clamp(30px, 5vw, 80px); margin-top: 0; }
+  .wm-bottom :global(.section-watermark) { top: auto; bottom: clamp(16px, 3vw, 48px); margin-top: 0; }
+}
