@@ -16,7 +16,6 @@ interface NavItem {
 const items: NavItem[] = [
   { href: "/mon-approche", label: "Mon approche" },
   { href: "/methode", label: "Ma méthode" },
-  { href: "/etudes-de-cas", label: "Études de cas" },
   { href: "/#mes-produits", label: "Produits IA" },
   { href: "/#parcours", label: "Parcours" },
   { href: "https://github.com/julienlucas", label: "GitHub", external: true },
