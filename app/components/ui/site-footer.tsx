@@ -50,6 +50,7 @@ export default function SiteFooter() {
             <h5>Explorer</h5>
             <Link href="/mon-approche">Mon approche</Link>
             <Link href="/methode">Ma méthode</Link>
+            <Link href="/mon-offre">Mon offre</Link>
             <Link href="/etudes-de-cas">Études de cas</Link>
             <Link href="/#mes-produits">Projets</Link>
             <Link href="/#parcours">Parcours</Link>

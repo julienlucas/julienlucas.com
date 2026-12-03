@@ -1,0 +1,101 @@
+/* Ordre complet des calques, repete en tete de chaque fichier : le premier
+   fichier lu (variable selon le bundler, dev ou prod) impose cet ordre. */
+@layer properties, theme, base, components, utilities, site-base, kit;
+
+@layer kit {
+  .stack {
+    --offer-top: 96px;
+    position: relative;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+  .item { position: sticky; padding-bottom: var(--sp-5); }
+  .item:last-child { padding-bottom: 0; }
+
+  .card {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(32px, 5vw, 56px);
+    padding: clamp(28px, 4vw, 44px);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: var(--c-white);
+    box-shadow: var(--shadow-2);
+  }
+
+  .num {
+    margin: 0;
+    font-family: var(--ff-mono);
+    font-size: var(--fs-label);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    color: var(--link);
+  }
+  .title {
+    margin: var(--sp-3) 0 0;
+    font-family: var(--ff-serif);
+    font-size: clamp(30px, 3.2vw, 42px);
+    font-weight: 300;
+    line-height: 1.04;
+    letter-spacing: -.025em;
+    color: var(--fg);
+  }
+  .tagline {
+    margin: var(--sp-4) 0 0;
+    font-family: var(--ff-sans);
+    font-size: 18px;
+    font-weight: var(--fw-medium);
+    line-height: 1.4;
+    color: var(--fg);
+  }
+  .price {
+    margin: var(--sp-6) 0 0;
+    font-family: var(--ff-display);
+    font-size: 21px;
+    font-weight: var(--fw-bold);
+    letter-spacing: -.03em;
+    color: var(--fg);
+  }
+
+  .right {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-5);
+    padding-left: clamp(32px, 5vw, 56px);
+    border-left: 1px solid var(--line);
+  }
+  .body { margin: 0; font-family: var(--ff-sans); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--fg-2); }
+  .commitment { margin: 0; font-family: var(--ff-sans); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--fg); }
+  .commitment strong { font-weight: var(--fw-semibold); }
+  .cta, .cta:visited {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    width: fit-content;
+    font-family: var(--ff-sans);
+    font-size: 16px;
+    font-weight: var(--fw-semibold);
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: rgba(10, 10, 10, .25);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
+  }
+  .cta::before { display: none; }
+  .cta span { transition: transform var(--dur) var(--ease); }
+  .cta:hover { color: var(--link); text-decoration-color: var(--link); }
+  .cta:hover span { transform: translateX(2px); }
+
+  @media (max-width: 820px) {
+    .card { grid-template-columns: minmax(0, 1fr); }
+    .right { padding: var(--sp-6) 0 0; border-left: 0; border-top: 1px solid var(--line); }
+  }
+  /* Petits ecrans : pas d'empilement, les cartes se suivent. */
+  @media (max-width: 680px), (max-height: 700px) {
+    .item { position: static; }
+  }
+}

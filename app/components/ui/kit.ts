@@ -20,3 +20,4 @@ export { Steps } from "./steps";
 export { Accordion } from "./accordion";
 export { PageSummary, type SummaryItem } from "./page-summary";
 export { CertLine } from "./cert-line";
+export { OfferStack, type Offer } from "./offer-stack";
