@@ -24,10 +24,16 @@ export default function SiteFooter() {
         <div className={s.grid}>
           <div className={`${s.col} ${s.about}`}>
             <h5>À propos</h5>
+            <span className={s.company}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logos/deepagentic.png" alt="" width={32} height={32} />
+              DeepAgentic
+            </span>
             <p>
               Basé à Avignon. Cinq ans à coder pour des startups et des
               scale-ups, bascule vers l&apos;AI Engineering début 2025. Quatre
               produits IA en production, construits seul, de bout en bout.
+              J&apos;exerce sous DeepAgentic, ma société d&apos;ingénierie IA.
             </p>
             <span className={s.place}>Avignon, France</span>
           </div>
@@ -79,7 +85,7 @@ export default function SiteFooter() {
         </div>
 
         <div className={s.bottom}>
-          <div>© {new Date().getFullYear()} · Écrit à Avignon</div>
+          <div>© {new Date().getFullYear()} Julien Lucas · DeepAgentic · Écrit à Avignon</div>
           <div>Tous droits réservés</div>
         </div>
       </div>

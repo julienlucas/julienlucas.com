@@ -33,10 +33,11 @@
 
   /* ─── Familles ─── */
   /* Familles (style jasondoesstuff.com) :
-     display : Sora, titres et accroches · sans : police systeme, texte
+     display : Sora, titres et accroches · sans : Inter, texte
      courant · mono : Space Mono, labels, nav, boutons. */
   --ff-display: var(--font-sora), "Sora", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --ff-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --ff-serif: var(--font-newsreader), "Newsreader", Georgia, "Times New Roman", serif;
+  --ff-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --ff-mono: var(--font-space-mono), "Space Mono", ui-monospace, monospace;
 
   /* ─── Echelle typographique ───
@@ -49,7 +50,7 @@
   --fs-h3: clamp(28px, 3.8vw, 54px);
   --fs-h4: clamp(18px, 1.6vw, 22px);
   --fs-lead: clamp(18px, 2vw, 26px);
-  --fs-body: clamp(17px, 1.5vw, 21px);
+  --fs-body: 1.075rem;
   --fs-small: 15px;
   --fs-label: 11px;
 

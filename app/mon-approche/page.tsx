@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import {
+  CertLine,
+  PageSummary,
   Button,
   ButtonGroup,
   Card,
@@ -103,46 +105,63 @@ export default function MonApprochePage() {
     <>
       {/* ─────────────────────  HERO  ───────────────────── */}
       <Section tone="paper" className={s.hero}>
-        <Eyebrow items={["Mon approche", "Ingénierie IA appliquée"]} />
-        <Stack gap={7}>
-          <Heading level={1} dot>
-            Le socle qui rend l&apos;IA industrialisable
-          </Heading>
-          <Stack gap={5} className={s.heroBody}>
-            <Text size="lead" tone="secondary">
-              J&apos;aide les entreprises à intégrer l&apos;IA dans leur
-              environnement réel : leurs données, leurs outils, leurs accès,
-              leur sécurité, leur supervision, leurs coûts et l&apos;adoption
-              par les équipes.
-            </Text>
-            <Text size="lead" tone="secondary">
-              Mon rôle : construire la base technique qui fait passer un cas
-              d&apos;usage IA du prototype à la production.{" "}
-              <strong>
-                Agents, RAG, évaluation, jeux de données, et toute la partie
-                fullstack
-              </strong>{" "}
-              qui les rend utilisables.
-            </Text>
-            <Text size="lead" tone="secondary">
-              Ce n&apos;est pas un produit, c&apos;est une manière de
-              travailler : de l&apos;ingénierie IA appliquée, de bout en bout.
-            </Text>
-            <ButtonGroup className={s.heroActions}>
-              <Button href="/#contact">Discuter de votre projet</Button>
-              <Button href="/#mes-produits" variant="link">
-                Voir mes produits en prod
-              </Button>
-            </ButtonGroup>
-          </Stack>
-        </Stack>
+        <div className={s.heroGrid}>
+          <div>
+            <Eyebrow items={[{ label: "Accueil", href: "/" }, "Mon approche"]} />
+            <Stack gap={7}>
+              <Heading level={1} size="h2" dot className={s.heroTitle}>
+                Le socle qui rend l&apos;IA industrialisable
+              </Heading>
+              <Stack gap={5} className={s.heroBody}>
+                <Text size="lead" tone="secondary" className={s.heroLead}>
+                  J&apos;aide les entreprises à intégrer l&apos;IA dans leur
+                  environnement réel : leurs données, leurs outils, leurs accès,
+                  leur sécurité, leur supervision, leurs coûts et l&apos;adoption
+                  par les équipes.
+                </Text>
+                <Text size="lead" tone="secondary" className={s.heroLead}>
+                  Mon rôle : construire la base technique qui fait passer un cas
+                  d&apos;usage IA du prototype à la production.{" "}
+                  <strong>
+                    Agents, RAG, évaluation, jeux de données, et toute la partie
+                    fullstack
+                  </strong>{" "}
+                  qui les rend utilisables.
+                </Text>
+                <Text size="lead" tone="secondary" className={s.heroLead}>
+                  Ce n&apos;est pas un produit, c&apos;est une manière de
+                  travailler : de l&apos;ingénierie IA appliquée, de bout en bout.
+                </Text>
+                <ButtonGroup className={s.heroActions}>
+                  <Button href="/#contact">Discuter de votre projet</Button>
+                  <Button href="/#mes-produits" variant="link">
+                    Voir mes produits en prod
+                  </Button>
+                </ButtonGroup>
+                <CertLine />
+              </Stack>
+            </Stack>
+          </div>
+          <div className={s.heroSide}>
+            <span className={s.heroDeco} aria-hidden="true" />
+            <span className={s.heroShape} aria-hidden="true" />
+            <PageSummary
+              items={[
+                { label: "Pourquoi", title: "Un bon cas d'usage IA ne suffit pas", href: "#pourquoi" },
+                { label: "Approche par couches", title: "Rendre l'IA industrialisable", href: "#couches" },
+                { label: "Les fondations", title: "Ce que couvre un usage IA fiable", href: "#fondations" },
+                { label: "Ce que ça change", title: "Une IA plus sûre, plus utile, plus durable", href: "#ce-que-ca-change" },
+              ]}
+            />
+          </div>
+        </div>
       </Section>
 
       {/* ─────────────────────  POURQUOI  ───────────────────── */}
-      <Section tone="soft" watermark="01">
+      <Section tone="soft" watermark="01" id="pourquoi">
         <Eyebrow items={["Pourquoi", "Le constat"]} />
         <div className={s.split}>
-          <Heading level={2} dot>
+          <Heading level={2} size="h3" dot>
             Un bon cas d&apos;usage IA ne suffit pas
           </Heading>
           <Stack gap={5}>
@@ -162,10 +181,10 @@ export default function MonApprochePage() {
       </Section>
 
       {/* ─────────────────────  COUCHES  ───────────────────── */}
-      <Section tone="paper" watermark="02">
+      <Section tone="paper" watermark="02" id="couches">
         <Eyebrow items={["Approche par couches", "Du cloud à l'usage"]} />
         <div className={s.split}>
-          <Heading level={2} dot>
+          <Heading level={2} size="h3" dot>
             Une approche par couches pour rendre l&apos;IA industrialisable
           </Heading>
           <Text>
@@ -197,7 +216,7 @@ export default function MonApprochePage() {
             <Stack gap={3}>
               <Label>Transversal</Label>
               <Heading level={3} size="h4">
-                Évaluation, sécurité &amp; gouvernance
+                Évaluation IA en continu, sécurité &amp; gouvernance
               </Heading>
               <Text size="small" tone="secondary">
                 Évaluations continues, droits d&apos;accès, traçabilité,
@@ -219,7 +238,7 @@ export default function MonApprochePage() {
       {/* ─────────────────────  PAS UNE PLATEFORME  ───────────────────── */}
       <Section tone="deep" width="narrow">
         <Stack gap={6}>
-          <Heading level={2} className="kit-measure-title">
+          <Heading level={2} size="h3" className="kit-measure-title">
             L&apos;objectif n&apos;est pas de créer une plateforme{" "}
             <Muted>de plus.</Muted>
           </Heading>
@@ -239,10 +258,10 @@ export default function MonApprochePage() {
       </Section>
 
       {/* ─────────────────────  FONDATIONS  ───────────────────── */}
-      <Section tone="soft" watermark="03">
+      <Section tone="soft" watermark="03" id="fondations">
         <Eyebrow items={["Ce que ça couvre", "Les fondations"]} />
         <div className={s.split}>
-          <Heading level={2} dot>
+          <Heading level={2} size="h3" dot>
             Les fondations d&apos;un usage IA fiable
           </Heading>
           <Text>
@@ -268,9 +287,9 @@ export default function MonApprochePage() {
       </Section>
 
       {/* ─────────────────────  CE QUE CA CHANGE  ───────────────────── */}
-      <Section tone="paper" watermark="04">
+      <Section tone="paper" watermark="04" id="ce-que-ca-change">
         <Eyebrow items={["Ce que ça change", "Pour vous"]} />
-        <Heading level={2} dot className={s.soloTitle}>
+        <Heading level={2} size="h3" dot className={s.soloTitle}>
           Une IA plus sûre, plus utile, plus durable
         </Heading>
         <List items={outcomes} marker="check" columns={2} />

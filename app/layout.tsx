@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 // En premier : globals.css fixe l'ordre des calques CSS (site-base < kit)
 // avant que le CSS d'un composant ne soit lu.
 import "./globals.css";
-import { Instrument_Serif, Sora, Space_Mono } from "next/font/google";
+import { Instrument_Serif, Inter, Newsreader, Sora, Space_Mono } from "next/font/google";
 import Navigation from "./components/ui/navigation";
 import SideNav from "./components/ui/side-nav";
 import SiteFooter from "./components/ui/site-footer";
@@ -10,13 +10,28 @@ import SmoothScroll from "./components/smooth-scroll";
 import Reveal from "./components/ui/reveal";
 import Script from "next/script";
 
-// Typo (style jasondoesstuff.com) : Sora pour les titres et accroches,
-// Space Mono pour les labels, police systeme pour le texte courant.
+// Typo : Newsreader (light, comme qapten.com) pour les titres, Sora pour les accroches,
+// Space Mono pour les labels, Inter pour le texte courant.
 // Instrument Serif ne sert qu'aux logos texte des produits.
 const sora = Sora({
   variable: "--font-sora",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  axes: ["opsz"],
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  axes: ["opsz"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -39,6 +54,8 @@ export const metadata: Metadata = {
   title: "Julien Lucas — Applied AI Engineer, des agents et RAG en prod de bout en bout",
   description:
     "Julien Lucas. Cinq ans à coder pour des scale-ups. Une bascule fin 2024 vers l'IA. Aujourd'hui ingénieur en IA appliquée.",
+  authors: [{ name: "Julien Lucas", url: "https://www.julienlucas.com" }],
+  publisher: "DeepAgentic",
   manifest: "/favicons/manifest.json",
   icons: {
     icon: [
@@ -71,6 +88,29 @@ export const metadata: Metadata = {
   },
 };
 
+// Donnees structurees : relie la personne (Julien Lucas) a sa societe
+// (DeepAgentic) pour que les moteurs de recherche fusionnent les deux identites.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Julien Lucas",
+  url: "https://www.julienlucas.com",
+  jobTitle: "Applied AI Engineer",
+  sameAs: [
+    "https://www.linkedin.com/in/julien-lucas-jl/",
+    "https://www.youtube.com/@JulienLucas",
+    "https://github.com/julienlucas",
+  ],
+  worksFor: {
+    "@type": "Organization",
+    name: "DeepAgentic",
+    url: "https://www.julienlucas.com",
+    logo: "https://www.julienlucas.com/logos/deepagentic.png",
+    sameAs: ["https://www.deepagenticai.co"],
+    founder: { "@type": "Person", name: "Julien Lucas" },
+  },
+};
+
 export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
@@ -83,9 +123,13 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${sora.variable} ${spaceMono.variable} ${instrumentSerif.variable}`}
+      className={`${sora.variable} ${inter.variable} ${newsreader.variable} ${spaceMono.variable} ${instrumentSerif.variable}`}
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <Script
           async
           src={`https://www.googletagmanager.com/gtag/js?id=G-LZL71FQRRE`}

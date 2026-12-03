@@ -24,6 +24,7 @@
     font-family: var(--ff-sans);
     font-size: 15px;
     line-height: 1.7;
+    letter-spacing: -.011em;
     background: var(--c-paper);
     color: var(--fg);
     overflow-x: clip;
@@ -32,7 +33,7 @@
   }
 
   p, li, dd, label, input, textarea, button { font-family: var(--ff-sans); }
-  h1, h2, h3, h4, h5, h6 { font-family: var(--ff-display); }
+  h1, h2, h3, h4, h5, h6 { font-family: var(--ff-serif); }
 
   /* ─── Liens du texte courant : soulignement « vague » qui se deroule ───
      Les composants d'action (boutons, cartes, lignes) le desactivent. */

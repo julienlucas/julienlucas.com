@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import {
+  CertLine,
+  PageSummary,
   Accordion,
   Button,
   ButtonGroup,
@@ -35,32 +37,50 @@ export default function MethodePage() {
     <>
       {/* ─────────────────────  HERO  ───────────────────── */}
       <Section tone="paper" className={s.hero}>
-        <Eyebrow items={["Ma méthode", "De l'idée à la production"]} />
-        <Stack gap={7}>
-          <Heading level={1} dot className={s.heroTitle}>
-            D&apos;une idée IA à un service que vos équipes ou utilisateurs utilisent vraiment
-          </Heading>
-          <Stack gap={5} className={s.heroBody}>
-            <Text size="lead" tone="secondary">
-              La plupart des projets IA meurent entre la démo et l&apos;usage
-              réel. Voici comment je les fais passer de l&apos;un à
-              l&apos;autre : le constat, une méthode en trois temps, un
-              accompagnement de bout en bout et des engagements clairs.
-            </Text>
-            <ButtonGroup>
-              <Button href="/#contact">Discuter de votre projet</Button>
-              <Button href="/mon-approche" variant="link">
-                Voir mon approche
-              </Button>
-            </ButtonGroup>
-          </Stack>
-        </Stack>
+        <div className={s.heroGrid}>
+          <div>
+            <Eyebrow items={[{ label: "Accueil", href: "/" }, "Ma méthode"]} />
+            <Stack gap={7}>
+              <Heading level={1} size="h2" dot className={s.heroTitle}>
+                D&apos;une idée IA à un service que vos utilisateurs utilisent vraiment
+              </Heading>
+              <Stack gap={5} className={s.heroBody}>
+                <Text size="lead" tone="secondary" className={s.heroLead}>
+                  La plupart des projets IA meurent entre la démo et l&apos;usage
+                  réel. Voici comment je les fais passer de l&apos;un à
+                  l&apos;autre : le constat, une méthode en trois temps, un
+                  accompagnement de bout en bout et des engagements clairs.
+                </Text>
+                <ButtonGroup>
+                  <Button href="/#contact">Discuter de votre projet</Button>
+                  <Button href="/mon-approche" variant="link">
+                    Voir mon approche
+                  </Button>
+                </ButtonGroup>
+                <CertLine />
+              </Stack>
+            </Stack>
+          </div>
+          <div className={s.heroSide}>
+            <span className={s.heroDeco} aria-hidden="true" />
+            <span className={s.heroShape} aria-hidden="true" />
+            <PageSummary
+              items={[
+                { label: "Le constat", title: "Ce qui manque, c'est l'intégration", href: "#constat" },
+                { label: "Ma méthode", title: "Équiper, observer, automatiser", href: "#methode" },
+                { label: "Accompagnement", title: "De bout en bout, en trois étapes", href: "#accompagnement" },
+                { label: "Mes engagements", title: "Un cadre clair avant la première ligne de code", href: "#engagements" },
+                { label: "Questions fréquentes", title: "Ce qu'on me demande avant de commencer", href: "#faq" },
+              ]}
+            />
+          </div>
+        </div>
       </Section>
 
       {/* ─────────────────────  01. LE CONSTAT  ───────────────────── */}
-      <Section tone="soft" watermark="01">
+      <Section tone="soft" watermark="01" id="constat">
         <Eyebrow items={["Le constat", "Ce qui bloque"]} />
-        <Heading level={2} dot className={s.sectionTitle}>
+        <Heading level={2} size="h3" dot className={s.sectionTitle}>
           Ce qui manque, ce n&apos;est pas l&apos;idée. C&apos;est
           l&apos;intégration
         </Heading>
@@ -97,10 +117,10 @@ export default function MethodePage() {
       </Section>
 
       {/* ─────────────────────  02. LA METHODE  ───────────────────── */}
-      <Section tone="paper" watermark="02" watermarkAt="top">
+      <Section tone="paper" watermark="02" watermarkAt="top" id="methode">
         <Eyebrow items={["Ma méthode", "Trois temps"]} />
         <div className={s.split}>
-          <Heading level={2} dot>
+          <Heading level={2} size="h3" dot>
             Équiper, observer, automatiser
           </Heading>
           <Text tone="secondary">
@@ -125,9 +145,9 @@ export default function MethodePage() {
       </Section>
 
       {/* ─────────────────────  03. ACCOMPAGNEMENT  ───────────────────── */}
-      <Section tone="soft" watermark="03">
+      <Section tone="soft" watermark="03" id="accompagnement">
         <Eyebrow items={["Accompagnement", "De bout en bout"]} />
-        <Heading level={2} dot className={s.sectionTitle}>
+        <Heading level={2} size="h3" dot className={s.sectionTitle}>
           Un accompagnement de bout en bout, en trois étapes
         </Heading>
         <div className={s.withMedia}>
@@ -171,9 +191,9 @@ export default function MethodePage() {
       </Section>
 
       {/* ─────────────────────  04. ENGAGEMENTS  ───────────────────── */}
-      <Section tone="mid" watermark="04">
+      <Section tone="mid" watermark="04" id="engagements">
         <Eyebrow items={["Mes engagements", "Le cadre"]} />
-        <Heading level={2} dot className={s.soloTitle}>
+        <Heading level={2} size="h3" dot className={s.soloTitle}>
           Un cadre clair, avant même la première ligne de code
         </Heading>
         <div className={s.commitments}>
@@ -189,10 +209,10 @@ export default function MethodePage() {
       </Section>
 
       {/* ─────────────────────  05. FAQ  ───────────────────── */}
-      <Section tone="soft" watermark="05" watermarkAt="top" width="narrow">
+      <Section tone="soft" watermark="05" watermarkAt="top" width="narrow" id="faq">
         <Eyebrow items={["Questions fréquentes", "Avant d'échanger"]} />
         <Stack gap={5} className={s.faqHead}>
-          <Heading level={2} dot>
+          <Heading level={2} size="h3" dot>
             Ce qu&apos;on me demande avant de commencer
           </Heading>
           <Text tone="secondary">

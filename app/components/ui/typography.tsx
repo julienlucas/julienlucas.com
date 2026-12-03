@@ -1,21 +1,35 @@
+import Link from "next/link";
 import clsx from "clsx";
 import type { ElementType, ReactNode } from "react";
 import s from "./typography.module.css";
 
 /* ─── Eyebrow : « Mon approche / Ingénierie IA appliquée » ─── */
-export function Eyebrow({ items, className }: { items: string[]; className?: string }) {
+type EyebrowItem = string | { label: string; href: string };
+
+/** Sur-titre en petites capitales. Un element { label, href } devient un
+    lien (fil d'Ariane : [{ label: "Accueil", href: "/" }, "Ma méthode"]). */
+export function Eyebrow({ items, className }: { items: EyebrowItem[]; className?: string }) {
   return (
     <p className={clsx(s.eyebrow, className)}>
-      {items.map((it, i) => (
-        <span key={it}>
-          {i > 0 && (
-            <span className={s.eyebrowSep} aria-hidden="true">
-              /
-            </span>
-          )}
-          {it}
-        </span>
-      ))}
+      {items.map((it, i) => {
+        const label = typeof it === "string" ? it : it.label;
+        return (
+          <span key={label}>
+            {i > 0 && (
+              <span className={s.eyebrowSep} aria-hidden="true">
+                /
+              </span>
+            )}
+            {typeof it === "string" ? (
+              it
+            ) : (
+              <Link href={it.href} className={s.eyebrowLink}>
+                {label}
+              </Link>
+            )}
+          </span>
+        );
+      })}
     </p>
   );
 }

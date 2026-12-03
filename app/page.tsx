@@ -73,6 +73,11 @@ export default function Home() {
                 <span>Julien</span>
                 <span className={s.nameAccent}>Lucas.</span>
               </Heading>
+              <span className={s.company}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/logos/deepagentic.png" alt="" width={32} height={32} />
+                DeepAgentic
+              </span>
               <TagList size="md" items={["IA appliquée", "Fullstack", "Agents IA et RAG"]} />
               <Text size="lead" tone="secondary" className={s.tagline}>
                 Cinq ans d&apos;ingénierie front/fullstack en startups/scaleups.
@@ -110,14 +115,6 @@ export default function Home() {
           />
         </div>
       </Section>
-
-      <LogoMarquee
-        id="references"
-        title="Ils m'avaient fait confiance comme développeur"
-        rows={clientLogos}
-        size="lg"
-        duration={50}
-      />
 
       {/* ─────────────────  I. AUJOURD'HUI  ───────────────── */}
       <Section tone="soft" watermark="01" id="aujourdhui">
@@ -256,6 +253,14 @@ export default function Home() {
           </Stack>
         </div>
       </Section>
+
+      <LogoMarquee
+        id="references"
+        title="Ils m'avaient fait confiance comme développeur"
+        rows={clientLogos}
+        size="lg"
+        duration={50}
+      />
 
       {/* ─────────────────  IV. CERTIFICATIONS  ───────────────── */}
       <Section tone="mid" watermark="04" id="certifications">

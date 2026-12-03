@@ -1,7 +1,38 @@
 /* Mise en page de /methode. Grilles et espacements uniquement (tokens). */
 .hero { padding-top: clamp(72px, 9vw, 140px); }
-.heroTitle { max-width: 22ch; }
+.heroTitle { max-width: 22ch; font-size: clamp(33px, 4.7vw, 68px); }
 .heroBody { max-width: 760px; }
+/* Hero en deux colonnes : texte a gauche, sommaire DeepAgentic a droite,
+   pose sur une carte de decor decalee. */
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 88px);
+}
+.heroSide { position: relative; padding: 28px 0 28px 28px; }
+/* Formes de decor (couleurs du site) : une carte
+   pleine decalee et un pentagone en bas a gauche. */
+.heroDeco {
+  position: absolute;
+  inset: 0 -40px 56px 64px;
+  background: var(--c-accent-soft);
+}
+.heroShape {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 38%;
+  aspect-ratio: 1;
+  background: var(--c-accent);
+  clip-path: polygon(18% 0, 82% 0, 100% 56%, 50% 100%, 0 64%);
+}
+@media (max-width: 960px) {
+  .heroGrid { grid-template-columns: minmax(0, 1fr); }
+  .heroSide { padding: 0; }
+  .heroDeco, .heroShape { display: none; }
+}
+.heroLead { font-size: clamp(17px, 1.6vw, 20px); }
 
 /* Titre pleine largeur, texte dessous (comme jasondoesstuff) : un grand
    titre n'est jamais coince dans une demi-colonne. */

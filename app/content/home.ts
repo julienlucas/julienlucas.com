@@ -118,7 +118,7 @@ export const careerTimeline: TimelineItem[][] = [
       desc: "40 développeurs formés à l'architecture hexagonale et stratégie de testing : formation-cleanarchitecture.com",
       period: "2023 — 2025",
     },
-    { label: "IA appliquée", period: "2025" },
+    { label: "IA appliquée", logo: { src: "/logos/deepagentic.png" }, period: "2025" },
   ],
 ];
 

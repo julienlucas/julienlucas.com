@@ -1,0 +1,23 @@
+/* Ordre complet des calques, repete en tete de chaque fichier : le premier
+   fichier lu (variable selon le bundler, dev ou prod) impose cet ordre. */
+@layer properties, theme, base, components, utilities, site-base, kit;
+
+@layer kit {
+  .line {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2) var(--sp-3);
+    width: fit-content;
+    font-family: var(--ff-mono);
+    font-size: var(--fs-label);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    margin: 0;
+    color: var(--fg-muted);
+  }
+  .logos { display: inline-flex; align-items: center; gap: var(--sp-3); }
+  .logos img { display: block; width: auto; }
+  .ibm { height: 18px; }
+  .dlai { height: 20px; }
+}

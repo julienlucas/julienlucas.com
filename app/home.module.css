@@ -32,7 +32,22 @@
 }
 .stageText { min-width: 0; }
 .name { display: flex; flex-direction: column; }
-.nameAccent { color: var(--link); }
+.nameAccent { color: var(--link); font-style: italic; }
+/* Societe, sous le nom : meme lockup que dans le pied de page. */
+.company {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  /* Colle au nom : annule l'essentiel de l'espace du Stack (32px). */
+  margin-top: calc(-1 * var(--sp-5));
+  font-family: var(--ff-display);
+  font-size: 18px;
+  font-weight: var(--fw-bold);
+  letter-spacing: -.03em;
+  color: var(--fg);
+}
+.company img { width: 32px; height: 32px; border-radius: var(--r-tile); object-fit: cover; }
 .tagline { color: var(--c-ink-2); }
 .tagline strong { color: var(--link); }
 /* Le cadre epouse la photo : la legende reste dans l'image. */

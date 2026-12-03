@@ -50,6 +50,18 @@
   }
   .col a::before { display: none; }
   .col a:hover { color: var(--link); transform: translateX(4px); }
+  .company {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: var(--sp-4);
+    font-family: var(--ff-display);
+    font-size: 18px;
+    font-weight: var(--fw-bold);
+    letter-spacing: -.03em;
+    color: var(--fg);
+  }
+  .company img { width: 32px; height: 32px; border-radius: var(--r-tile); object-fit: cover; }
   .about p { max-width: min(380px, 100%); margin: 0; font-family: var(--ff-sans); font-size: 15px; line-height: 1.6; color: var(--fg-2); }
   .place {
     margin-top: var(--sp-4);
