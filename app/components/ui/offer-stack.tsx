@@ -20,7 +20,16 @@ export interface Offer {
   href?: string;
 }
 
-export function OfferStack({ offers, className }: { offers: Offer[]; className?: string }) {
+export function OfferStack({
+  offers,
+  numbered = true,
+  className,
+}: {
+  offers: Offer[];
+  /** false : pas de « 01 · » devant l'etape (utile pour une offre seule). */
+  numbered?: boolean;
+  className?: string;
+}) {
   return (
     <ol className={clsx(s.stack, className)}>
       {offers.map((o, i) => (
@@ -28,7 +37,8 @@ export function OfferStack({ offers, className }: { offers: Offer[]; className?:
           <article className={s.card}>
             <div className={s.left}>
               <p className={s.num}>
-                {String(i + 1).padStart(2, "0")} · {o.stage}
+                {numbered && `${String(i + 1).padStart(2, "0")} · `}
+                {o.stage}
               </p>
               <h3 className={s.title}>{o.title}</h3>
               <p className={s.tagline}>{o.tagline}</p>

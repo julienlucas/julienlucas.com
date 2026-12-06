@@ -213,7 +213,7 @@ export default async function CaseStudyPage({
         muted="Parlons-en."
         text="Agents, RAG, automatisation ou produit IA complet : je peux cadrer, construire et mettre en production le vôtre."
         primary={{ label: "Planifier un échange", href: "/#contact" }}
-        secondary={{ label: "Voir mon approche", href: "/mon-approche" }}
+        secondary={{ label: "Voir ma méthode", href: "/methode" }}
       />
 
       {/* ─────────────────────  AUTRES PROJETS  ───────────────────── */}

@@ -33,7 +33,7 @@
   }
 
   p, li, dd, label, input, textarea, button { font-family: var(--ff-sans); }
-  h1, h2, h3, h4, h5, h6 { font-family: var(--ff-serif); }
+  h1, h2, h3, h4, h5, h6 { font-family: var(--ff-display); }
 
   /* ─── Liens du texte courant : soulignement « vague » qui se deroule ───
      Les composants d'action (boutons, cartes, lignes) le desactivent. */

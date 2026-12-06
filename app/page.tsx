@@ -1,4 +1,3 @@
-import { Linkedin, Mail, Phone } from "lucide-react";
 import {
   Badge,
   Button,
@@ -25,7 +24,6 @@ import {
   Timeline,
 } from "@/app/components/ui/kit";
 import BrandLogo from "@/app/components/brand-logo";
-import ContactForm from "@/app/components/ui/contact-form";
 import ShootingproShowcase from "@/app/components/ui/shootingpro-showcase";
 import YoutubeFeed from "@/app/components/ui/youtube-feed";
 import { clientLogos } from "@/app/content/logos";
@@ -34,38 +32,13 @@ import s from "./home.module.css";
 
 const statusLabel = { live: "En prod", beta: "Bêta", paused: "En pause" } as const;
 
-const channels = [
-  {
-    href: "https://www.linkedin.com/in/julien-lucas-jl/",
-    external: true,
-    Icon: Linkedin,
-    channel: "LinkedIn",
-    value: "in/julien-lucas-jl",
-    note: "13K+ abonnés. Le plus simple pour engager la conversation.",
-    primary: true,
-  },
-  {
-    href: "mailto:contact@julienlucas.com",
-    Icon: Mail,
-    channel: "Email",
-    value: "contact@julienlucas.com",
-    note: "Pour un contexte détaillé, un cahier des charges.",
-  },
-  {
-    href: "tel:+33676095805",
-    Icon: Phone,
-    channel: "Téléphone pro",
-    value: "06 76 09 58 05",
-  },
-];
-
 export default function Home() {
   return (
     <>
       {/* ─────────────────────  COVER  ───────────────────── */}
       <Section tone="paper" spacing="none" width="full" id="cover" className={s.cover}>
         <div className={s.coverGrid}>
-          <MetaBar items={["Fullstack / AI Engineer / Forward Deployed Engineer", "Avignon, France"]} />
+          <MetaBar items={["Fullstack / AI Engineer", "Avignon, France"]} />
 
           <div className={s.stage}>
             <Stack gap={6} className={s.stageText}>
@@ -78,7 +51,7 @@ export default function Home() {
                 <img src="/logos/deepagentic.png" alt="" width={32} height={32} />
                 DeepAgentic
               </span>
-              <TagList size="md" items={["IA appliquée", "Fullstack", "Agents IA et RAG"]} />
+              <TagList size="md" items={["IA appliquée", "Fullstack", "Spécialisé agents IA et RAG"]} />
               <Text size="lead" tone="secondary" className={s.tagline}>
                 Cinq ans d&apos;ingénierie front/fullstack en startups/scaleups.
                 Aujourd&apos;hui je construis des{" "}
@@ -107,9 +80,9 @@ export default function Home() {
             rule="top"
             items={[
               <Badge status="live" key="a">
-                Disponible · Freelance ou CDI
+                Disponible
               </Badge>,
-              "Basé à Avignon · Sur site 2-3 j/semaine : Aix, Marseille, Montpellier, Lyon, Paris",
+              "Basé à Avignon · Sur site 2-3 j/semaine : Aix-en-Provence, Marseille, Montpellier, Lyon, Paris",
               "Faites défiler ↓",
             ]}
           />
@@ -121,7 +94,7 @@ export default function Home() {
         <Eyebrow items={["Partie I", "Aujourd'hui"]} />
         <div className={s.split}>
           {/* Deux lignes fixes : le retour a la ligne est impose, jamais automatique. */}
-          <Heading level={2} dot className={s.nowrap}>
+          <Heading level={2} dot className={`${s.nowrap} ${s.builtTitle}`}>
             Ce que j&apos;ai
             <br />
             construit
@@ -139,14 +112,14 @@ export default function Home() {
             <li key={p.id}>
               <Card href={`#${p.id}`} elevation="raised" className={s.projectCard}>
                 <span className={s.projectTop}>
-                  <LogoTile {...p.tile} />
+                  <LogoTile {...p.tile} size={36} />
+                  <Heading level={3} size="h4" className={s.projectName}>
+                    {p.name}
+                  </Heading>
                   <span className={s.projectArrow} aria-hidden="true">
                     ↗
                   </span>
                 </span>
-                <Heading level={3} size="h4">
-                  {p.name}
-                </Heading>
                 <Text size="small" tone="secondary">
                   {p.card.sub}
                 </Text>
@@ -228,6 +201,14 @@ export default function Home() {
         ))}
       </Section>
 
+      <LogoMarquee
+        id="references"
+        title="Ils m'avaient fait confiance comme front/fullstack"
+        rows={clientLogos}
+        size="lg"
+        duration={50}
+      />
+
       {/* ─────────────────  III. PARCOURS  ───────────────── */}
       <Section tone="black" spacing="none" width="full" watermark="03" id="parcours">
         <div className={s.bleed}>
@@ -253,14 +234,6 @@ export default function Home() {
           </Stack>
         </div>
       </Section>
-
-      <LogoMarquee
-        id="references"
-        title="Ils m'avaient fait confiance comme développeur"
-        rows={clientLogos}
-        size="lg"
-        duration={50}
-      />
 
       {/* ─────────────────  IV. CERTIFICATIONS  ───────────────── */}
       <Section tone="mid" watermark="04" id="certifications">
@@ -358,59 +331,6 @@ export default function Home() {
             </Button>
           </ButtonGroup>
         </Stack>
-      </Section>
-
-      {/* ─────────────────  VII. CONTACT  ───────────────── */}
-      <Section tone="deep" watermark="07" id="contact">
-        <Eyebrow items={["Partie VII", "Me contacter"]} />
-        <Heading level={2} className="kit-measure-title">
-          Un problème à résoudre&nbsp;? <Muted>Parlons-en.</Muted>
-        </Heading>
-
-        <div className={s.contactGrid}>
-          <Stack gap={5}>
-            <Label>Ingénieur IA · Freelance ou CDI · Disponible</Label>
-            <Text size="lead" tone="secondary">
-              Donnez-moi votre contexte ou votre prototype à industrialiser, je
-              gère toute la chaîne (R&amp;D et cadrage, prototypage,
-              industrialisation, évaluation et mesure des coûts de l&apos;IA, et
-              scaling).
-            </Text>
-            <ul className={s.channels}>
-              {channels.map(({ Icon, ...c }) => (
-                <li key={c.href}>
-                  <Card
-                    href={c.href}
-                    external={c.external}
-                    className={c.primary ? `${s.channel} ${s.channelPrimary}` : s.channel}
-                  >
-                    <span className={s.channelIcon}>
-                      <Icon size={17} strokeWidth={1.9} />
-                    </span>
-                    <span className={s.channelBody}>
-                      <Label>{c.channel}</Label>
-                      <Heading level={3} size="h4" className={s.channelValue}>
-                        {c.value}
-                      </Heading>
-                      {c.note && (
-                        <Text size="small" tone="muted" as="span">
-                          {c.note}
-                        </Text>
-                      )}
-                    </span>
-                    <span className={s.channelArrow} aria-hidden="true">
-                      ↗
-                    </span>
-                  </Card>
-                </li>
-              ))}
-            </ul>
-          </Stack>
-          <Card padding="lg">
-            <Label>Ou écrivez-moi ici</Label>
-            <ContactForm />
-          </Card>
-        </div>
       </Section>
     </>
   );

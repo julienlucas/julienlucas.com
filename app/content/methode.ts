@@ -1,71 +1,24 @@
 /* Contenu de /methode. Un passage « [À compléter : …] » serait surligne
    dans la page (cf. TodoText). */
 
-export const obstacles = [
-  {
-    title: "Mauvais cas d'usage",
-    body: "Des sujets sans impact réel, ou trop complexes à mettre en œuvre pour la valeur attendue.",
-  },
-  {
-    title: "Intégration insuffisante",
-    body: "Une IA déconnectée des données, des outils et des processus existants.",
-  },
-  {
-    title: "Adoption trop faible",
-    body: "Un service livré, mais rarement utilisé au quotidien par les équipes.",
-  },
-];
-
-export const automationCriteria = ["Récurrence", "Déterminisme", "Réversibilité", "Observabilité", "Consensus de l'équipe"];
-
 export const steps = [
   {
-    title: "Équiper les humains",
-    body: "Mettre d'abord l'IA dans les mains des équipes, sur leurs vrais outils et leurs cas du quotidien.",
+    title: "Cadrer avant de construire",
+    subtitle: "Faire les bons choix, dès le départ.",
+    body: "Comprendre vos enjeux, évaluer votre maturité et ne retenir que les cas d'usage qui justifient l'investissement.",
+    result: "une feuille de route claire et des objectifs mesurables.",
   },
   {
-    title: "Observer ce qui marche",
-    body: "L'usage réel révèle les cas qui reviennent et créent de la valeur. Je les mesure : jeux d'évaluation, qualité des réponses, coûts.",
+    title: "Architecturer la solution",
+    subtitle: "La plus simple qui tienne en production.",
+    body: "Agents, RAG ou simple automatisation : je conçois l'architecture à partir de vos données et de vos outils, avec les accès, la traçabilité et les coûts pensés dès le départ.",
+    result: "une architecture intégrable à votre SI, chiffrée avant d'être construite.",
   },
   {
-    title: "Automatiser ce qui se répète",
-    body: "Un agent gagne son autonomie sur des critères explicites. Rien ne part en production sans contrôle.",
-  },
-];
-
-export const entryPoints = [
-  {
-    stage: "Cadrage",
-    title: "Explorer & prioriser",
-    body: "Identifier les bons usages de l'IA et choisir les priorités.",
-    includes: [
-      "Ateliers avec les équipes métier et techniques",
-      "Qualification des cas d'usage",
-      "Notation impact, faisabilité et risque",
-      "Trajectoire de mise en œuvre et estimation",
-    ],
-  },
-  {
-    stage: "Construction",
-    title: "Construire & intégrer",
-    body: "Transformer un cas d'usage prioritaire en service réellement utilisable.",
-    includes: [
-      "Conception fonctionnelle et technique",
-      "Agents, RAG ou automatisation, avec leurs jeux d'évaluation",
-      "Intégration fullstack à vos outils et à vos données",
-      "Accès, traçabilité, formation et mise en production",
-    ],
-  },
-  {
-    stage: "Run & adoption",
-    title: "Étendre & maintenir",
-    body: "Faire durer les premiers usages, les mesurer et les étendre.",
-    includes: [
-      "Suivi de l'usage, des coûts et de la qualité",
-      "Amélioration continue à partir des évaluations",
-      "Formation de référents internes",
-      "Extension à d'autres équipes et d'autres usages",
-    ],
+    title: "Mesurer les implémentations",
+    subtitle: "Aucune mise en production sans preuve.",
+    body: "Chaque agent et chaque RAG est évalué sur des jeux de données construits avec vos experts : qualité des réponses, coûts, régressions à chaque changement.",
+    result: "des décisions fondées sur des chiffres, pas sur l'intuition.",
   },
 ];
 
@@ -75,12 +28,12 @@ export const commitments = [
     body: "Le périmètre est écrit, les livrables listés et les critères de réussite validés ensemble avant la première ligne de code.",
   },
   {
-    title: "Un socle qui vous reste",
+    title: "Un socle (« votre harnais ») qui vous reste",
     body: "Le code, les prompts, les jeux de données, les évaluations, l'infrastructure et la documentation restent dans vos comptes. Chaque mission laisse une base réutilisable, pas une dépendance.",
   },
   {
-    title: "La maîtrise dès la conception",
-    body: "Accès, traçabilité, données sensibles et contrôle humain sont traités dès le cadrage, pas ajoutés à la fin.",
+    title: "La maîtrise dès la conception et l'évaluation IA en continu",
+    body: "Accès, traçabilité et contrôle humain sont traités dès le cadrage. Chaque changement d'un agent ou d'un RAG est évalué sur des jeux de données pour en mesurer l'effet réel. Pas de boîte noire.",
   },
 ];
 
@@ -103,12 +56,12 @@ export const faq = [
   {
     question: "Sur quelle stack travaillez-vous ?",
     answer:
-      "Je pars de votre environnement réel plutôt que d'imposer une technologie. Côté IA : Claude, OpenAI, Mistral, Gemini, les modèles open source via Hugging Face, LangChain / LangGraph, PyTorch. Côté produit : Python et FastAPI, TypeScript et Next.js, PostgreSQL et pgvector, Docker, AWS.",
+      "Je pars de votre environnement réel plutôt que d'imposer une technologie. Côté IA : Claude, OpenAI, Mistral, Gemini, les modèles open source via Hugging Face, LangChain / LangGraph, PyTorch. Côté produit : Python et FastAPI, TypeScript et Next.js, PostgreSQL, Docker, AWS.",
   },
   {
     question: "Nous avons déjà une équipe data ou IA, est-ce pertinent ?",
     answer:
-      "Oui. Je m'intègre alors à vos équipes comme accélérateur : cadrage, prototypage, mise en production, évaluation. Je peux venir sur site 2 à 3 jours par semaine à Aix, Marseille, Montpellier, Lyon ou Paris.",
+      "Oui. Je m'intègre alors à vos équipes comme accélérateur : cadrage, prototypage, mise en production, évaluation. Je peux venir sur site 2 à 3 jours par semaine à Aix-en-Provence, Marseille, Montpellier, Lyon ou Paris.",
   },
   {
     question: "Comment démarre une mission ?",
@@ -121,3 +74,70 @@ export const faq = [
       "Avec des indicateurs fixés au départ : usage réel, temps gagné, qualité des réponses mesurée sur des jeux d'évaluation, coûts maîtrisés. Une IA que personne n'utilise n'est pas un succès.",
   },
 ];
+
+/* Les couches s'affichent de haut en bas (05 -> 01) : on lit l'empilement
+   comme un batiment, la valeur metier repose sur l'infrastructure. */
+export const layers = [
+  {
+    num: "05",
+    title: "Adoption & valeur métier",
+    desc: "Formation des équipes, utilisateurs pilotes, gains mesurés, extension à d'autres cas d'usage.",
+    tags: ["Formation", "KPIs", "Utilisateurs pilotes"],
+  },
+  {
+    num: "04",
+    title: "Intégration fullstack",
+    desc: "L'IA dans vos outils plutôt qu'un outil de plus : API, interfaces, connecteurs CRM, ERP, GED, messagerie.",
+    tags: ["FastAPI", "Next.js", "Webhooks", "SSO"],
+  },
+  {
+    num: "03",
+    title: "Services IA",
+    desc: "Agents aux outils bornés, RAG qui citent leurs sources, fine-tuning quand il se justifie. Toujours l'architecture la plus simple qui tient la charge.",
+    tags: ["Agents", "RAG", "LangGraph", "Fine-tuning"],
+  },
+  {
+    num: "02",
+    title: "Données & jeux de données",
+    desc: "Ingestion de vos sources, embeddings, bases vectorielles, et jeux d'évaluation construits avec vos experts métier.",
+    tags: ["Ingestion", "Embeddings", "LangSmith", "Datasets"],
+  },
+  {
+    num: "01",
+    title: "Infrastructure & exploitation",
+    desc: "Cloud, déploiement continu, observabilité, scalabilité et suivi des coûts.",
+    tags: ["Docker", "CI/CD", "Observabilité", "FinOps"],
+  },
+];
+
+export const outcomes = [
+  "Les équipes métier disposent de services IA qu'elles utilisent vraiment.",
+  "La DSI garde la maîtrise des données, des accès et de l'exploitation.",
+  "Les assistants et les agents sont évalués, tracés et supervisés.",
+  "Les équipes comprennent comment utiliser l'IA au quotidien.",
+  "La direction peut mesurer les résultats, chiffres à l'appui.",
+  "Les premiers usages s'étendent sans tout reconstruire.",
+];
+
+/* Une seule offre : les trois volets (strategie, plateforme, agents) reunis. */
+export const offer = {
+  stage: "Mission",
+  title: "Stratégie & plateforme IA de bout en bout",
+  tagline: "Le conseil et la construction, dans une même mission.",
+  price: "À partir de 5 000 € TTC par mois",
+  body: [
+    "Je cadre avec vous la stratégie IA, puis je conçois et je mets en production la plateforme, intégrée à vos outils et à vos données.",
+  ],
+  includes: [
+    "Stratégie et conseil IA : cas d'usage, priorités, trajectoire",
+    "Architecture de la plateforme IA",
+    "Agents IA intégrés à vos outils",
+    "Développement fullstack : API, interfaces, connecteurs",
+    "Systèmes RAG sur vos données métier spécifiques",
+    "Évaluation des agents et RAG sur des jeux de données",
+    "Optimisation des coûts IA : routage de modèles, caching, architecture IA à bas coûts",
+  ],
+  commitment: "une plateforme qui vous appartient : code, prompts, évaluations et infrastructure dans vos comptes.",
+  cta: "Discuter de votre projet",
+  href: "#contact",
+};

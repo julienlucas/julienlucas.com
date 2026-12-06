@@ -32,7 +32,7 @@
 }
 .stageText { min-width: 0; }
 .name { display: flex; flex-direction: column; }
-.nameAccent { color: var(--link); font-style: italic; }
+.nameAccent { color: var(--link); }
 /* Societe, sous le nom : meme lockup que dans le pied de page. */
 .company {
   display: inline-flex;
@@ -56,6 +56,8 @@
 
 /* ─── I. Aujourd'hui ─── */
 .nowrap { white-space: nowrap; }
+/* Entre h3 et h2 : un cran sous les autres titres de section. */
+.builtTitle { font-size: clamp(31px, 4.4vw, 64px); }
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
@@ -71,11 +73,13 @@
   padding: 0;
   list-style: none;
 }
-.projectCard { height: 100%; align-items: flex-start; }
-.projectTop { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; margin-bottom: var(--sp-2); }
+/* Cartes compactes : logo, nom et fleche sur une ligne, deux lignes de texte dessous. */
+.projectCard { height: 100%; align-items: flex-start; gap: var(--sp-2); padding: 16px 18px; }
+.projectTop { display: flex; align-items: center; gap: var(--sp-3); width: 100%; }
+.projectName { flex: 1; min-width: 0; font-size: 17px; }
 .projectArrow { color: var(--fg-muted); transition: transform var(--dur) var(--ease), color var(--dur) var(--ease); }
 .projectCard:hover .projectArrow { color: var(--link); transform: translate(3px, -3px); }
-.projectDesc { margin-top: auto; padding-top: var(--sp-3); }
+.projectDesc { margin-top: auto; padding-top: var(--sp-1); }
 
 /* ─── II. Produits ─── */
 .productsHead { margin-bottom: clamp(48px, 6vw, 88px); }
@@ -144,39 +148,6 @@
 }
 .pocMedia { position: sticky; top: 104px; }
 
-/* ─── VII. Contact ─── */
-.contactGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 80px);
-  align-items: start;
-  margin-top: var(--sp-7);
-}
-.channels { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.channel {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) 18px;
-  align-items: center;
-  gap: 0 14px;
-  padding: 15px 18px;
-}
-.channelPrimary { border-color: var(--link); }
-.channelIcon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-full);
-  background: var(--surface);
-  color: var(--fg);
-}
-.channelPrimary .channelIcon { background: var(--link); color: var(--c-ink); }
-.channelBody { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.channelValue { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.channelArrow { color: var(--fg-muted); text-align: right; transition: transform .3s var(--ease), color .2s ease; }
-.channel:hover .channelArrow { color: var(--fg); transform: translate(2px, -2px); }
-
 /* ─── Responsive ─── */
 @media (max-width: 1024px) {
   .projectRow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -190,7 +161,7 @@
 }
 @media (max-width: 880px) {
   .coverGrid { padding: 56px var(--gutter) 52px; }
-  .stage, .split, .certGrid, .contactGrid { grid-template-columns: 1fr; }
+  .stage, .split, .certGrid { grid-template-columns: 1fr; }
   .bleed { grid-template-columns: 1fr; min-height: 0; }
   .bleedImg img { aspect-ratio: 4 / 3; }
   .portrait img { min-height: 360px; }
@@ -198,6 +169,4 @@
 @media (max-width: 520px) {
   .certTitle { white-space: normal; }
   .projectRow { grid-template-columns: 1fr; }
-  .channel { grid-template-columns: 34px minmax(0, 1fr) 16px; gap: 0 11px; padding: 13px 14px; }
-  .channelIcon { width: 34px; height: 34px; }
 }

@@ -62,7 +62,7 @@ export default function MonOffrePage() {
         muted="Parlons-en."
         text="Décrivez-moi votre contexte : je vous dis quelle offre convient et ce qu'il faut pour aller jusqu'à la production."
         primary={{ label: "Planifier un échange", href: "/#contact" }}
-        secondary={{ label: "Voir mon approche", href: "/mon-approche" }}
+        secondary={{ label: "Voir les études de cas", href: "/etudes-de-cas" }}
       />
 
       <LogoMarquee title="Les technologies avec lesquelles je construis" rows={techLogos} />

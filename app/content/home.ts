@@ -32,18 +32,18 @@ export const products: Product[] = [
     tag: "Prospection IA et automatisée",
     name: "Prospable",
     tile: { src: "/prospable.png", bg: "#1F21D5" },
-    title: "Votre prospection email et LinkedIn en autopilote sur signaux d'intentions",
+    title: "Votre prospection email et LinkedIn sur signaux d'intentions",
     tagline:
       "La prospection automatisée sur signaux d'intention et ICP détectés sur LinkedIn, prospects enrichis, cold emails et MP LinkedIn écrits selon le signal. Chauffe des boîtes en continu. Achat de boîtes Google à 4,5€, domaines. Tout est là.",
     audience: "Les fondateurs, équipes B2B et indépendants",
     stats: [
-      { value: "300 / jour", label: "Emails ciblés envoyés en autopilote" },
-      { value: "Signaux d'achat", label: "Offres d'emploi, nouveaux recrutements et autres signaux" },
+      { value: "20 à 100 signaux/jour", label: "Emails ciblés envoyés en autopilote" },
+      { value: "Envois auto chaque jour", label: "Offres d'emploi, nouveaux recrutements et autres signaux" },
     ],
     site: { label: "Réserver une démo", href: "https://prospable.com" },
     caseStudy: "/etudes-de-cas/prospable",
     visual: { kind: "shot", src: "/prospable-c.jpg", alt: "Tableau de bord Prospable", width: 2013, height: 1158 },
-    card: { sub: "SaaS · Fondateurs et petites équipes B2B", desc: "Cold email IA", status: "live" },
+    card: { sub: "SaaS · Fondateurs et équipes B2B", desc: "Cold email IA", status: "live" },
   },
   {
     id: "produit-agentic-search",
@@ -118,7 +118,7 @@ export const careerTimeline: TimelineItem[][] = [
       desc: "40 développeurs formés à l'architecture hexagonale et stratégie de testing : formation-cleanarchitecture.com",
       period: "2023 — 2025",
     },
-    { label: "IA appliquée", logo: { src: "/logos/deepagentic.png" }, period: "2025" },
+    { label: "DeepAgenticAI", logo: { src: "/logos/deepagentic.png" }, period: "2025" },
   ],
 ];
 

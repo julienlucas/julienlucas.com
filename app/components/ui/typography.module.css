@@ -26,11 +26,12 @@
   /* ─── Heading ───
      Sora 800 a toutes les tailles. La largeur max (--measure-*) et
      text-wrap: pretty decident des retours a la ligne. */
-  /* Titres en Newsreader light, reglages repris de qapten.com. */
+  /* Test : titres en Sora 800, approche serree de jasondoesstuff.com.
+     Avant : Newsreader light (var(--ff-serif), 300), reglages de qapten.com. */
   .heading {
     margin: 0;
-    font-family: var(--ff-serif);
-    font-weight: 300;
+    font-family: var(--ff-display);
+    font-weight: var(--fw-black);
     color: var(--fg);
     text-wrap: pretty;
   }
@@ -38,12 +39,13 @@
   .display { max-width: var(--measure-display); font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: -.028em; }
   .h2 { max-width: var(--measure-h2); font-size: var(--fs-h2); line-height: var(--lh-heading); letter-spacing: -.025em; }
   .h3 { max-width: var(--measure-h3); font-size: var(--fs-h3); line-height: 1.04; letter-spacing: -.02em; }
-  .h4 { font-size: calc(var(--fs-h4) * 1.1); font-weight: var(--fw-regular); line-height: var(--lh-snug); letter-spacing: -.015em; }
+  .h4 { font-size: calc(var(--fs-h4) * 1.1); font-weight: var(--fw-bold); line-height: var(--lh-snug); letter-spacing: -.015em; }
   .dot { color: var(--link); }
-  .muted { color: var(--fg-muted); font-weight: var(--fw-regular); }
+  .muted { color: var(--fg-muted); }
   /* Partie accentuee d'un titre : meme serif en italique, comme qapten.com.
      <Muted> ou <em> dans un <Heading>. */
-  .heading .muted, .heading em { font-style: italic; font-weight: 300; }
+  /* Sora n'a pas d'italique : la partie accentuee ne se distingue que par la couleur. */
+  .heading .muted, .heading em { font-style: normal; }
 
   /* ─── Text ─── */
   .text { margin: 0; text-wrap: pretty; }
