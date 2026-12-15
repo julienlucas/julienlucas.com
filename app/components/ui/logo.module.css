@@ -31,7 +31,7 @@
   .title {
     margin: 0 var(--gutter) var(--sp-6);
     text-align: center;
-    font-family: var(--ff-mono);
+    font-family: var(--ff-mono); font-weight: var(--fw-medium);
     font-size: var(--fs-label);
     letter-spacing: var(--tr-label-wide);
     text-transform: uppercase;
@@ -64,7 +64,7 @@
     flex: none;
     font-family: var(--ff-mono);
     font-size: var(--name);
-    font-weight: var(--fw-bold);
+    font-weight: var(--fw-medium);
     letter-spacing: var(--tr-label);
     text-transform: uppercase;
     white-space: nowrap;

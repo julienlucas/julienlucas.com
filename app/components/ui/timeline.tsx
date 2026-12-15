@@ -24,7 +24,7 @@ export function Timeline({ groups, className }: { groups: TimelineItem[][]; clas
                 {it.logo && (
                   <span className={clsx(s.logo, it.logo.tile && s.logoTile)} aria-hidden="true">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={it.logo.src} alt="" loading="lazy" />
+                    <img draggable={false} src={it.logo.src} alt="" loading="lazy" />
                   </span>
                 )}
                 <span className={s.labelText}>{it.label}</span>

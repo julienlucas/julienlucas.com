@@ -1,32 +1,31 @@
 import {
+  Accent,
+  accentize,
   Badge,
   Button,
   ButtonGroup,
-  Card,
   Eyebrow,
   Highlight,
   Figure,
   Heading,
   Label,
   LinkRows,
-  LogoMarquee,
-  LogoTile,
   MetaBar,
   Muted,
   Num,
   Panel,
+  Pill,
+  PillList,
   Section,
   Shot,
   Stack,
   StatRow,
-  TagList,
   Text,
   Timeline,
 } from "@/app/components/ui/kit";
 import BrandLogo from "@/app/components/brand-logo";
 import ShootingproShowcase from "@/app/components/ui/shootingpro-showcase";
 import YoutubeFeed from "@/app/components/ui/youtube-feed";
-import { clientLogos } from "@/app/content/logos";
 import { careerTimeline, certifications, pocs, products } from "@/app/content/home";
 import s from "./home.module.css";
 
@@ -44,22 +43,20 @@ export default function Home() {
             <Stack gap={6} className={s.stageText}>
               <Heading level={1} size="hero" className={s.name}>
                 <span>Julien</span>
-                <span className={s.nameAccent}>Lucas.</span>
+                <span className={s.nameAccent}>
+                  <em>Lucas.</em>
+                </span>
               </Heading>
               <span className={s.company}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/logos/deepagentic.png" alt="" width={32} height={32} />
+                <img draggable={false} src="/logos/deepagentic.png" alt="" width={32} height={32} />
                 DeepAgentic
               </span>
-              <TagList size="md" items={["IA appliquée", "Fullstack", "Spécialisé agents IA et RAG"]} />
+              <PillList variant="outline" items={["IA appliquée", "Fullstack", "Spécialisé agents IA et RAG"]} />
               <Text size="lead" tone="secondary" className={s.tagline}>
                 Cinq ans d&apos;ingénierie front/fullstack en startups/scaleups.
-                Aujourd&apos;hui je construis des{" "}
-                <strong>
-                  systèmes IA de la R&amp;D, jusqu&apos;à la prod et à
-                  l&apos;échelle
-                </strong>
-                . Quatre systèmes IA en production déjà.
+                Aujourd&apos;hui je construis des systèmes IA de la R&amp;D,
+                jusqu&apos;à la prod et à l&apos;échelle. Quatre systèmes IA en production déjà.
               </Text>
               <ButtonGroup>
                 <Button href="#contact">Discuter d&apos;un projet</Button>
@@ -79,63 +76,51 @@ export default function Home() {
           <MetaBar
             rule="top"
             items={[
-              <Badge status="live" key="a">
-                Disponible
-              </Badge>,
-              "Basé à Avignon · Sur site 2-3 j/semaine : Aix-en-Provence, Marseille, Montpellier, Lyon, Paris",
+              "Basé à Avignon · Aix-en-Provence, Marseille, Montpellier, Lyon, Paris",
               "Faites défiler ↓",
             ]}
           />
         </div>
       </Section>
 
-      {/* ─────────────────  I. AUJOURD'HUI  ───────────────── */}
-      <Section tone="soft" watermark="01" id="aujourdhui">
-        <Eyebrow items={["Partie I", "Aujourd'hui"]} />
-        <div className={s.split}>
-          {/* Deux lignes fixes : le retour a la ligne est impose, jamais automatique. */}
-          <Heading level={2} dot className={`${s.nowrap} ${s.builtTitle}`}>
-            Ce que j&apos;ai
-            <br />
-            construit
-          </Heading>
-          <Text tone="secondary">
-            Quatre produits IA en production construits de bout en bout seul.
-            À côté, j&apos;accompagne en freelance des équipes qui veulent
-            construire un système IA en prod : agents, RAG, fine-tuning.
-          </Text>
-        </div>
-
-        <Label className={s.groupLabel}>Mes produits en prod</Label>
-        <ul className={s.projectRow}>
+      {/* ─────────────────  I. MES PRODUITS IA  ───────────────── */}
+      <Section tone="soft" spacing="none" id="aujourdhui" className={s.offers}>
+        <ul className={s.offerGrid}>
           {products.map((p) => (
-            <li key={p.id}>
-              <Card href={`#${p.id}`} elevation="raised" className={s.projectCard}>
-                <span className={s.projectTop}>
-                  <LogoTile {...p.tile} size={36} />
-                  <Heading level={3} size="h4" className={s.projectName}>
-                    {p.name}
-                  </Heading>
-                  <span className={s.projectArrow} aria-hidden="true">
-                    ↗
-                  </span>
-                </span>
-                <Text size="small" tone="secondary">
-                  {p.card.sub}
-                </Text>
-                <Label className={s.projectDesc}>{p.card.desc}</Label>
-              </Card>
+            <li key={p.id} className={s.offer}>
+              <a href={`#${p.id}`} className={s.offerMedia} tabIndex={-1} aria-hidden="true">
+                {p.card.cover ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img draggable={false} src={p.card.cover.src} alt="" loading="lazy" />
+                ) : (
+                  <span className={s.offerFallback}>{p.name}</span>
+                )}
+              </a>
+              <div className={s.offerBody}>
+                <div className={s.offerMain}>
+                  <div className={s.offerHead}>
+                    <Pill>{p.card.desc}</Pill>
+                    <h3 className={s.offerTitle}>
+                      <a href={`#${p.id}`}>{p.name}</a>
+                    </h3>
+                  </div>
+                  <p className={s.offerText}>{p.card.teaser}</p>
+                </div>
+                <a href={p.site.href} target="_blank" rel="noopener noreferrer" className={s.offerLink}>
+                  {p.site.label}
+                </a>
+              </div>
             </li>
           ))}
         </ul>
       </Section>
 
       {/* ─────────────────  II. PRODUITS  ───────────────── */}
-      <Section tone="paper" watermark="02" watermarkAt="top" id="mes-produits">
-        <Eyebrow items={["Partie II", "Mes produits"]} />
+      <Section tone="paper" watermark="01" watermarkAt="top" id="mes-produits">
+        <Eyebrow items={["Partie I", "Mes produits"]} />
         <Stack gap={5} className={s.productsHead}>
           <Heading level={2} dot>
-            Quatre produits IA développés
+            Quatre produits IA <Accent>développés</Accent>
           </Heading>
           <Text tone="secondary" className="kit-measure-text">
             Chacun est parti d&apos;un problème que j&apos;avais sous les yeux —
@@ -147,13 +132,13 @@ export default function Home() {
         {products.map((p, i) => (
           <article key={p.id} id={p.id} className={i % 2 ? `${s.product} ${s.productReversed}` : s.product}>
             <Stack gap={5} className={s.productMeta}>
-              <Stack direction="row" align="center" gap={3}>
+              <Stack direction="row" align="center" gap={3} className={s.productTag}>
                 <Num value={i + 1} />
                 <Label>{p.tag}</Label>
               </Stack>
               {p.brand && <BrandLogo brand={p.brand} />}
-              <Heading level={3} size="h3">
-                {p.title}
+              <Heading level={3} size="h3" className={s.productTitle}>
+                {accentize(p.title, p.titleAccent)}
               </Heading>
               <Text tone="secondary" className={s.productTagline}>
                 {p.taglineStrong ? (
@@ -166,17 +151,15 @@ export default function Home() {
                   p.tagline
                 )}
               </Text>
-              <Highlight label="Pour qui">{p.audience}</Highlight>
+              <Highlight label="Pour qui est-ce" className={s.audience}>
+                {p.audience}
+              </Highlight>
               <StatRow items={p.stats} className={s.productStats} />
               <ButtonGroup>
-                <Button href={p.site.href} external>
+                <Button href={p.caseStudy}>Voir l&apos;étude de cas</Button>
+                <Button href={p.site.href} external variant="link">
                   {p.site.label}
                 </Button>
-                {p.caseStudy && (
-                  <Button href={p.caseStudy} variant="link">
-                    Lire l&apos;étude de cas
-                  </Button>
-                )}
               </ButtonGroup>
             </Stack>
 
@@ -201,16 +184,8 @@ export default function Home() {
         ))}
       </Section>
 
-      <LogoMarquee
-        id="references"
-        title="Ils m'avaient fait confiance comme front/fullstack"
-        rows={clientLogos}
-        size="lg"
-        duration={50}
-      />
-
       {/* ─────────────────  III. PARCOURS  ───────────────── */}
-      <Section tone="black" spacing="none" width="full" watermark="03" id="parcours">
+      <Section tone="black" spacing="none" width="full" watermark="02" id="parcours" className={s.bleedSection}>
         <div className={s.bleed}>
           <Figure
             src="/jaimebien/IMG_7128.jpg"
@@ -221,8 +196,8 @@ export default function Home() {
             className={s.bleedImg}
           />
           <Stack gap={6} className={s.bleedText}>
-            <Eyebrow items={["Partie III", "Mon parcours"]} className={s.flush} />
-            <Heading level={2}>
+            <Eyebrow items={["Partie II", "Mon parcours"]} className={s.flush} />
+            <Heading level={2} className={s.parcoursTitle}>
               Cinq startups et scaleups.{" "}
               <Muted>Intérim disruptée, telecom, épargne, e-learning</Muted>
             </Heading>
@@ -236,20 +211,20 @@ export default function Home() {
       </Section>
 
       {/* ─────────────────  IV. CERTIFICATIONS  ───────────────── */}
-      <Section tone="mid" watermark="04" id="certifications">
+      <Section tone="mid" watermark="03" id="certifications">
         <div className={s.certGrid}>
           <Figure
-            src="/jaimebien/IMG_7181.jpg"
-            alt="Vue dégagée, fin de journée"
+            src="/julienlucas-c.jpg"
+            alt="Julien Lucas"
             ratio="16/11"
             caption="1 an de fondamentaux IA · 2 certifications"
           />
           <Stack gap={5}>
-            <Eyebrow items={["Partie IV", "Mes certifications"]} className={s.flush} />
-            <Heading level={2} className={s.certTitle}>
-              Certifications IA
+            <Eyebrow items={["Partie III", "Mes certifications"]} className={s.flush} />
+            <Heading level={2} className={`${s.certTitle} ${s.parcoursTitle}`}>
+              Certifications <Accent>IA</Accent>
             </Heading>
-            <Text size="lead" tone="secondary">
+            <Text size="lead" tone="secondary" className={s.certLead}>
               J&apos;ai eu envie d&apos;aller plus loin que l&apos;ingénierie
               logicielle. Parce qu&apos;on ne construit pas en confiance en IA ce
               qu&apos;on ne comprend pas.
@@ -258,7 +233,7 @@ export default function Home() {
               {certifications.map((c) => (
                 <article key={c.title} className={s.cert}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <img draggable={false}
                     src={c.logo.src}
                     alt={c.logo.alt}
                     className={s.certLogo}
@@ -286,10 +261,10 @@ export default function Home() {
       </Section>
 
       {/* ─────────────────  V. POC  ───────────────── */}
-      <Section tone="soft" watermark="05" watermarkAt="bottom" id="pocs">
-        <Eyebrow items={["Partie V", "POC"]} />
+      <Section tone="soft" watermark="04" watermarkAt="bottom" id="pocs">
+        <Eyebrow items={["Partie IV", "POC"]} />
         <Heading level={2} dot>
-          Proof of Concept
+          Proof of <Accent>Concept</Accent>
         </Heading>
         <div className={s.pocGrid}>
           <LinkRows
@@ -318,10 +293,10 @@ export default function Home() {
       </Section>
 
       {/* ─────────────────  VI. YOUTUBE  ───────────────── */}
-      <Section tone="paper" watermark="06" id="youtube">
-        <Eyebrow items={["Partie VI", "Sur YouTube"]} />
+      <Section tone="paper" watermark="05" id="youtube">
+        <Eyebrow items={["Partie V", "Sur YouTube"]} />
         <Stack gap={7}>
-          <Heading level={2} className="kit-measure-title">
+          <Heading level={2} className={`kit-measure-title ${s.parcoursTitle}`}>
             J&apos;ai vulgarisé sur YouTube, <Muted>12 000 abonnés</Muted>
           </Heading>
           <YoutubeFeed />

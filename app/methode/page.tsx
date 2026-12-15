@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Focus, Gauge, Layers } from "lucide-react";
 import {
+  Accent,
   CertLine,
   Accordion,
   Button,
@@ -52,10 +53,9 @@ export default function MethodePage() {
           <div className={s.stage}>
             <Stack gap={6} className={s.stageText}>
               <Heading level={1} size="h2" className={s.heroTitle}>
-                D&apos;une idée IA à un service dont{" "}
-                <span className={s.heroAccent}>vos utilisateurs se servent vraiment.</span>
+                D&apos;une idée IA à un service dont vos utilisateurs se servent{" "}
+                <Accent>vraiment.</Accent>
               </Heading>
-              <TagList size="md" items={["Cadrer", "Architecturer", "Mesurer"]} />
               <Text size="lead" tone="secondary" className={s.heroLead}>
                 La plupart des projets IA meurent entre la démo et l&apos;usage
                 réel. Voici comment je les fais passer de l&apos;un à
@@ -79,17 +79,6 @@ export default function MethodePage() {
               className={s.portrait}
             />
           </div>
-
-          <MetaBar
-            rule="top"
-            items={[
-              <a href="#methode" key="m">Ma méthode</a>,
-              <a href="#socle" key="s">Le socle</a>,
-              <a href="#engagements" key="e">Engagements</a>,
-              <a href="#offre" key="o">Mon offre</a>,
-              <a href="#faq" key="f">FAQ</a>,
-            ]}
-          />
         </div>
       </Section>
 
@@ -99,7 +88,7 @@ export default function MethodePage() {
         <div className={s.withMedia}>
           <div className={s.split}>
             <Heading level={2} size="h3" dot>
-              Cadrer, architecturer, mesurer
+              Cadrer, architecturer, <Accent>mesurer</Accent>
             </Heading>
             <Text tone="secondary">
               Choisir le bon problème, construire la solution la plus simple qui
@@ -125,7 +114,7 @@ export default function MethodePage() {
         <Eyebrow items={["Le socle", "Du cloud à l'usage"]} />
         <div className={s.split}>
           <Heading level={2} size="h3" dot>
-            Cinq couches pour rendre l&apos;IA fonctionnelle et maîtrisée en production
+            Cinq couches pour rendre l&apos;IA fonctionnelle et <Accent>maîtrisée</Accent> en production
           </Heading>
           <Text tone="secondary">
             Un modèle seul ne fait pas un service. Chaque usage repose sur
@@ -139,7 +128,7 @@ export default function MethodePage() {
               <Card as="li" elevation="outline" key={l.num} className={s.layer}>
                 <Num value={Number(l.num)} size="lg" />
                 <Stack gap={1}>
-                  <Heading level={3} size="h4">
+                  <Heading level={3} size="h4" className={s.layerTitle}>
                     {l.title}
                   </Heading>
                   <Text size="small" tone="secondary">
@@ -187,11 +176,15 @@ export default function MethodePage() {
       <Section tone="mid" watermark="03" id="engagements">
         <Eyebrow items={["Mes engagements", "Le cadre"]} />
         <Heading level={2} size="h3" dot className={s.soloTitle}>
-          Un cadre clair, avant même la première ligne de code
+          Un cadre <Accent>clair</Accent>, avant même la première ligne de code
         </Heading>
         <div className={s.commitments}>
           {commitments.map((c, i) => (
-            <Highlight key={c.title} label={`Engagement ${String(i + 1).padStart(2, "0")}`}>
+            <Highlight
+              key={c.title}
+              label={`Engagement ${String(i + 1).padStart(2, "0")}`}
+              className={s.commitment}
+            >
               {c.title}
               <span className={s.commitmentBody}>
                 <TodoText>{c.body}</TodoText>
@@ -205,7 +198,7 @@ export default function MethodePage() {
       <Section tone="paper" watermark="04" id="ce-que-ca-change">
         <Eyebrow items={["Ce que ça change", "Pour vous"]} />
         <Heading level={2} size="h3" dot className={s.soloTitle}>
-          Une IA sous contrôle, utile, durable
+          Une IA sous contrôle, utile, <Accent>durable</Accent>
         </Heading>
         <div className={s.withMedia}>
           <List items={outcomes} marker="check" />
@@ -224,7 +217,7 @@ export default function MethodePage() {
         <Eyebrow items={["Mon offre", "Une seule mission"]} />
         <div className={s.split}>
           <Heading level={2} size="h3" dot>
-            De la stratégie à la plateforme en production
+            De la stratégie à la plateforme en <Accent>production</Accent>
           </Heading>
           <Text tone="secondary">
             Conseil et développement dans une même mission, avec un seul
@@ -242,7 +235,7 @@ export default function MethodePage() {
         <Eyebrow items={["Questions fréquentes", "Avant d'échanger"]} />
         <Stack gap={5} className={s.faqHead}>
           <Heading level={2} size="h3" dot>
-            Ce qu&apos;on me demande avant de commencer
+            Ce qu&apos;on me demande <Accent>avant</Accent> de commencer
           </Heading>
           <Text tone="secondary">
             Quelques réponses pour cadrer un premier échange.

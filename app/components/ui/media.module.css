@@ -20,7 +20,7 @@
   .hoverColor:hover img { filter: none; }
   .caption {
     margin-top: var(--sp-3);
-    font-family: var(--ff-mono);
+    font-family: var(--ff-mono); font-weight: var(--fw-medium);
     font-size: 10.5px;
     letter-spacing: var(--tr-label-wide);
     text-transform: uppercase;
@@ -35,7 +35,7 @@
     padding: 10px 14px;
     background: rgba(0, 0, 0, .55);
     backdrop-filter: blur(4px);
-    font-family: var(--ff-mono);
+    font-family: var(--ff-mono); font-weight: var(--fw-medium);
     font-size: 10px;
     letter-spacing: var(--tr-label-wide);
     text-transform: uppercase;
@@ -48,7 +48,6 @@
   .shot {
     overflow: hidden;
     border-radius: var(--r-card);
-    border: 1px solid var(--line);
     background: var(--surface);
     box-shadow: var(--shadow-2);
   }
@@ -90,12 +89,13 @@
   }
   .rowLink::before, .rowAside::before { display: none; }
   .rowLink:hover { padding-left: var(--sp-3); }
+  /* Colonne de libelles a largeur fixe : les titres s'alignent d'une ligne a l'autre. */
   .rowLabel {
     flex: none;
-    min-width: 96px;
+    width: 196px;
     font-family: var(--ff-mono);
     font-size: var(--fs-label);
-    font-weight: var(--fw-bold);
+    font-weight: var(--fw-medium);
     letter-spacing: var(--tr-label-wide);
     text-transform: uppercase;
     color: var(--link);
@@ -125,7 +125,7 @@
     border: 1px solid var(--line-strong);
     font-family: var(--ff-mono);
     font-size: 10px;
-    font-weight: var(--fw-bold);
+    font-weight: var(--fw-medium);
     letter-spacing: var(--tr-label);
     text-transform: uppercase;
     white-space: nowrap;
@@ -133,6 +133,9 @@
     transition: color .2s ease, border-color .2s ease;
   }
   .rowAside:hover { color: var(--link); border-color: var(--link); }
+  .rowAside { display: inline-flex; align-items: center; gap: 8px; }
+  .asideArrow { font-size: 13px; letter-spacing: 0; transform: translateY(-1px); transition: transform .3s var(--ease); }
+  .rowAside:hover .asideArrow { transform: translate(3px, -1px); }
   .rowArrow { flex: none; padding-right: 4px; font-size: 18px; color: var(--line-strong); transition: transform .3s var(--ease), color .2s ease; }
   .row:hover .rowArrow { color: var(--link); transform: translateX(6px); }
 

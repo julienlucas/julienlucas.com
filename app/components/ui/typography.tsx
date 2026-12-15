@@ -60,6 +60,25 @@ export function Heading({ level, size, dot = false, className, children }: Headi
   );
 }
 
+/** Mot mis en avant dans un titre serif : italique, bleu. « Quatre produits IA <Accent>développés</Accent> » */
+export function Accent({ children }: { children: ReactNode }) {
+  return <em className={s.accent}>{children}</em>;
+}
+
+/** Met en <Accent> la premiere occurrence de `word` dans `text` (titres venant des donnees). */
+export function accentize(text: string, word?: string): ReactNode {
+  if (!word) return text;
+  const i = text.indexOf(word);
+  if (i < 0) return text;
+  return (
+    <>
+      {text.slice(0, i)}
+      <Accent>{word}</Accent>
+      {text.slice(i + word.length)}
+    </>
+  );
+}
+
 /** Partie secondaire d'un titre, en gris : « Un besoin similaire ? <Muted>Parlons-en.</Muted> » */
 export function Muted({ children }: { children: ReactNode }) {
   return <span className={s.muted}>{children}</span>;

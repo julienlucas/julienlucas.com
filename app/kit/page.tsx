@@ -175,7 +175,7 @@ function Showcase({ tone }: { tone: Tone }) {
           </Stack>
           <Stack gap={4}>
             <Label>Highlight</Label>
-            <Highlight label="Pour qui">Les fondateurs, équipes B2B et indépendants</Highlight>
+            <Highlight label="Pour qui est-ce">Les fondateurs, équipes B2B et indépendants</Highlight>
           </Stack>
         </div>
 

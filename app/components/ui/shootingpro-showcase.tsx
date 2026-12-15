@@ -20,7 +20,7 @@ export default function ShootingproShowcase() {
         <span className={s.thumbs}>
           {sources.map((src) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={src} src={src} alt="" aria-hidden="true" />
+            <img draggable={false} key={src} src={src} alt="" aria-hidden="true" />
           ))}
         </span>
         <span className={s.arrow} aria-hidden="true">
@@ -35,7 +35,7 @@ export default function ShootingproShowcase() {
       <div className={s.gen}>
         {rendus.map((src, i) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <img draggable={false}
             key={src}
             src={src}
             alt={

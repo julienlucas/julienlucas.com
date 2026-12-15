@@ -92,7 +92,7 @@ export default async function YoutubeFeed() {
         >
           <div className={s.thumb}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={v.thumb} alt={v.title} loading="lazy" />
+            <img draggable={false} src={v.thumb} alt={v.title} loading="lazy" />
           </div>
           <span className={s.meta}>{fmtDate(v.published)}</span>
           <h3 className={s.title}>{v.title}</h3>

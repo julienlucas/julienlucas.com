@@ -7,18 +7,20 @@
 @layer kit {
   .logo { display: inline-flex; align-items: center; width: fit-content; line-height: 1; }
 
-  /* Prospable : pastille bleue + Instrument Serif italique. */
+  /* Prospable : copie exacte du logo de prospable.com (en-tete) :
+     pastille bleue, Instrument Serif italique 24px. */
   .prospable {
-    gap: 7px;
-    padding: 4px 13px;
-    background: #0033FF;
+    gap: 6px;
+    padding: 3px 12px;
+    background: oklch(0.485 0.291 264.1);
     color: #FFFFFF;
     font-family: var(--font-instrument), "Instrument Serif", serif;
-    font-size: 30px;
+    font-size: 24px;
     font-style: italic;
     font-weight: 400;
+    letter-spacing: -.4px;
   }
-  .prospable img { width: auto; height: 24px; }
+  .prospable img { width: 23px; height: 19px; }
 
   /* Agentic Search : carre « As » orange + sans / serif italique. */
   .agentic {
@@ -39,7 +41,7 @@
     background: #ED3109;
     color: #FFFFFF;
   }
-  .mark span, .serif { font-family: var(--font-instrument), "Instrument Serif", serif; font-style: italic; font-weight: 400; }
+  .mark span, .serif { font-family: var(--ff-serif); font-style: italic; font-weight: 400; }
   .mark span { font-size: .78em; letter-spacing: -.04em; }
   .serif { font-size: 1.14em; letter-spacing: -.012em; color: #B93A06; }
 

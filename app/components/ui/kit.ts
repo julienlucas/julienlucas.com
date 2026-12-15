@@ -5,9 +5,9 @@
    mise en page (grilles, colonnes), en utilisant les tokens. */
 export { Section, type Tone } from "./section";
 export { Stack } from "./stack";
-export { Eyebrow, Heading, Muted, Text, Label, Num, MetaBar } from "./typography";
+export { Accent, accentize, Eyebrow, Heading, Muted, Text, Label, Num, MetaBar } from "./typography";
 export { Button, ButtonGroup, ButtonText } from "./button";
-export { Badge, Tag, TagList } from "./badge";
+export { Badge, Pill, PillList, Tag, TagList } from "./badge";
 export { Card, CardGrid } from "./card";
 export { Metric, MetricGrid, StatRow, Highlight, List, FactList, Panel, Callout } from "./data";
 export { LogoTile, LogoMarquee, type MarqueeItem } from "./logo";

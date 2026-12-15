@@ -15,7 +15,7 @@ interface NavItem {
 
 const items: NavItem[] = [
   { href: "/methode", label: "Méthode & mon offre" },
-  { href: "/#mes-produits", label: "Produits IA" },
+  { href: "/etudes-de-cas", label: "Études de cas" },
   { href: "/#parcours", label: "Parcours" },
   { href: "https://github.com/julienlucas", label: "GitHub", external: true },
   { href: "/#contact", label: "Contact" },
@@ -77,7 +77,7 @@ export default function Navigation() {
       <div className={s.inner}>
         <Link href="/" className={s.logo} onClick={close}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <img draggable={false}
             src="/julienlucas.jpeg"
             alt="Julien Lucas"
             className={s.avatar}

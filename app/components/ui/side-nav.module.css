@@ -17,11 +17,11 @@
     gap: 2px;
     pointer-events: none;
     color: var(--c-ink);
-    transition: opacity .25s ease, visibility 0s linear 0s;
+    transition: opacity .25s ease, visibility 0s linear 0s, color .45s ease;
   }
   .root > * { pointer-events: auto; }
   .dark { color: var(--c-white); }
-  .hidden { opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
+  .hidden { opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s, color .45s ease; }
   .hidden a { pointer-events: none; }
   .root a, .root a:visited {
     display: flex;
@@ -29,7 +29,7 @@
     justify-content: flex-end;
     gap: 14px;
     padding: 6px 0;
-    font-family: var(--ff-mono);
+    font-family: var(--ff-mono); font-weight: var(--fw-medium);
     font-size: 10px;
     letter-spacing: .18em;
     text-transform: uppercase;
@@ -38,8 +38,8 @@
     transition: opacity .2s ease;
   }
   .root a::before { display: none; }
-  .label { white-space: nowrap; opacity: 0; transform: translateX(8px); transition: opacity .3s ease, transform .3s ease; }
-  .bar { display: block; width: 24px; height: 2px; background: currentColor; transition: width .3s ease, background-color .2s ease; }
+  .label { white-space: nowrap; opacity: 0; transform: translateX(8px); transition: opacity .3s ease, transform .3s ease, color .45s ease; }
+  .bar { display: block; width: 24px; height: 2px; background: currentColor; transition: width .3s ease, background-color .45s ease; }
   .root a:hover { opacity: 1; }
   .root a:hover .label { opacity: 1; transform: none; }
   .root a:hover .bar { width: 34px; }

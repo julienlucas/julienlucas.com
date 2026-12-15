@@ -11,18 +11,28 @@ export interface Product {
   name: string;
   tile: { src?: string; text?: string; bg: string; fill?: number; invert?: boolean };
   title: string;
+  /** Mot du titre mis en italique bleu. */
+  titleAccent?: string;
   /** Peut contenir du gras : voir `taglineStrong`. */
   tagline: string;
   taglineStrong?: [string, string, string];
   audience: string;
   stats: { value: string; label: string }[];
   site: { label: string; href: string };
-  caseStudy?: string;
+  caseStudy: string;
   visual:
     | { kind: "shot"; src: string; alt: string; width: number; height: number }
     | { kind: "showcase" }
     | { kind: "panel"; year: string };
-  card: { sub: string; desc: string; status: "live" | "beta" | "paused" };
+  card: {
+    sub: string;
+    desc: string;
+    status: "live" | "beta" | "paused";
+    /** Texte court de la carte sous le hero. */
+    teaser: string;
+    /** Visuel de la carte ; absent : panneau sombre au nom du produit. */
+    cover?: { src: string; alt: string };
+  };
 }
 
 export const products: Product[] = [
@@ -33,6 +43,7 @@ export const products: Product[] = [
     name: "Prospable",
     tile: { src: "/prospable.png", bg: "#1F21D5" },
     title: "Votre prospection email et LinkedIn sur signaux d'intentions",
+    titleAccent: "signaux",
     tagline:
       "La prospection automatisée sur signaux d'intention et ICP détectés sur LinkedIn, prospects enrichis, cold emails et MP LinkedIn écrits selon le signal. Chauffe des boîtes en continu. Achat de boîtes Google à 4,5€, domaines. Tout est là.",
     audience: "Les fondateurs, équipes B2B et indépendants",
@@ -43,7 +54,10 @@ export const products: Product[] = [
     site: { label: "Réserver une démo", href: "https://prospable.com" },
     caseStudy: "/etudes-de-cas/prospable",
     visual: { kind: "shot", src: "/prospable-c.jpg", alt: "Tableau de bord Prospable", width: 2013, height: 1158 },
-    card: { sub: "SaaS · Fondateurs et équipes B2B", desc: "Cold email IA", status: "live" },
+    card: { sub: "SaaS · Fondateurs et équipes B2B", desc: "Cold email IA", status: "live",
+      teaser: "Prospection email et LinkedIn déclenchée par les signaux d'intention, messages écrits par l'IA selon le signal.",
+      cover: { src: "/prospable-c.jpg", alt: "Tableau de bord Prospable" },
+    },
   },
   {
     id: "produit-agentic-search",
@@ -52,6 +66,7 @@ export const products: Product[] = [
     name: "Agentic Search",
     tile: { src: "/logos/agentic-search.png", bg: "#ED3108" },
     title: "La recherche agentique sur vos données",
+    titleAccent: "agentique",
     tagline: "",
     taglineStrong: [
       "Un agent qui répond sur vos documents (PDF, rapports, contrats, Drive, Notion, Slack) en citant la page exacte. Plutôt que de lui servir des extraits découpés à l'avance, ",
@@ -66,7 +81,10 @@ export const products: Product[] = [
     site: { label: "Essayer gratuitement", href: "https://agentic-search.cc" },
     caseStudy: "/etudes-de-cas/agentic-search",
     visual: { kind: "shot", src: "/agentic-search.png", alt: "Chat Agentic Search avec réponse sourcée", width: 2039, height: 1238 },
-    card: { sub: "SaaS · MCP et API REST", desc: "RAG agentique", status: "beta" },
+    card: { sub: "SaaS · MCP et API REST", desc: "RAG agentique", status: "beta",
+      teaser: "Un agent qui navigue dans vos documents et répond en citant la page exacte. 88,1 % sur FinanceBench.",
+      cover: { src: "/agentic-search.png", alt: "Chat Agentic Search avec réponse sourcée" },
+    },
   },
   {
     id: "produit-shootingpro",
@@ -75,6 +93,7 @@ export const products: Product[] = [
     name: "Shootingpro",
     tile: { src: "/shootingpro.png", bg: "var(--c-ink)", fill: 0.875, invert: true },
     title: "Générez vos portraits pro avec les modèles Flux",
+    titleAccent: "portraits",
     tagline:
       "Quelques selfies en entrée, une série de portraits professionnels en sortie — LinkedIn, CV, presse. Modèles Flux fine-tunés en LoRA, sur un pipeline d'inférence GPU.",
     audience: "Les personnes à la recherche d'un shooting professionnel",
@@ -83,8 +102,12 @@ export const products: Product[] = [
       { value: "2025", label: "Mon premier produit IA" },
     ],
     site: { label: "Visiter le site", href: "https://shootingpro.co" },
+    caseStudy: "/etudes-de-cas/shootingpro",
     visual: { kind: "showcase" },
-    card: { sub: "SaaS · Fine-tuning LoRA Flux 1", desc: "Portraits IA", status: "live" },
+    card: { sub: "SaaS · Fine-tuning LoRA Flux 1", desc: "Portraits IA", status: "live",
+      teaser: "Quelques selfies en entrée, des portraits pro en sortie. Modèles Flux fine-tunés en LoRA.",
+      cover: { src: "/shootingpro/gen-01.jpg", alt: "Portrait professionnel généré par Shootingpro" },
+    },
   },
   {
     id: "produit-closechat",
@@ -92,6 +115,7 @@ export const products: Product[] = [
     name: "Closechat",
     tile: { text: "Cc", bg: "var(--c-ink)" },
     title: "Votre agent de qualification commerciale sur WhatsApp",
+    titleAccent: "qualification",
     tagline:
       "Un agent LangGraph/LangChain branché sur l'API Meta WhatsApp qui qualifie des leads dormants, encaisse les objections et pose le RDV directement dans le calendrier du commercial. Uniquement quand l'intérêt est réellement établi.",
     audience: "Les entrepreneurs ayant une audience",
@@ -99,7 +123,9 @@ export const products: Product[] = [
     site: { label: "Visiter le site", href: "https://closechat.co" },
     caseStudy: "/etudes-de-cas/closechat",
     visual: { kind: "panel", year: "2026" },
-    card: { sub: "SaaS · En pause", desc: "Agent commercial", status: "paused" },
+    card: { sub: "SaaS · En pause", desc: "Agent commercial", status: "paused",
+      teaser: "Un agent WhatsApp qui qualifie les leads dormants et pose le RDV quand l'intérêt est établi.",
+    },
   },
 ];
 
@@ -113,11 +139,6 @@ export const careerTimeline: TimelineItem[][] = [
     { label: "Total", period: "5 ans", total: true },
   ],
   [
-    {
-      label: "Formateur",
-      desc: "40 développeurs formés à l'architecture hexagonale et stratégie de testing : formation-cleanarchitecture.com",
-      period: "2023 — 2025",
-    },
     { label: "DeepAgenticAI", logo: { src: "/logos/deepagentic.png" }, period: "2025" },
   ],
 ];
@@ -135,7 +156,7 @@ export const certifications = [
     logo: { src: "/ibm.svg", alt: "IBM", height: 32 },
     org: "Coursera × IBM",
     date: "juin 2025 — sept. 2025",
-    title: "AI Engineering Professional Certificate — RAG et IA agentique",
+    title: "AI Engineering Professional Certificate",
     href: "https://www.coursera.org/account/accomplishments/specialization/YHXXPPZ0KKZM",
     body: "Agents IA, RAG, MM-RAG, RAG agentique, et fine-tuning de modèles en DPO, PPO, LoRA, QLoRA, instruction-tuning et PEFT avec Hugging Face.",
   },

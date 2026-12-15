@@ -9,7 +9,7 @@
     align-items: center;
     gap: var(--sp-2) var(--sp-3);
     width: fit-content;
-    font-family: var(--ff-mono);
+    font-family: var(--ff-mono); font-weight: var(--fw-medium);
     font-size: var(--fs-label);
     letter-spacing: var(--tr-label);
     text-transform: uppercase;

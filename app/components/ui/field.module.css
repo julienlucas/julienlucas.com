@@ -9,7 +9,7 @@
   .label {
     font-family: var(--ff-mono);
     font-size: 10px;
-    font-weight: var(--fw-bold);
+    font-weight: var(--fw-medium);
     letter-spacing: var(--tr-label-wide);
     text-transform: uppercase;
     color: var(--fg-muted);

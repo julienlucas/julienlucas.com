@@ -48,40 +48,97 @@
   color: var(--fg);
 }
 .company img { width: 32px; height: 32px; border-radius: var(--r-tile); object-fit: cover; }
-.tagline { color: var(--c-ink-2); }
-.tagline strong { color: var(--link); }
+/* Meme taille que le chapeau du hero de /methode (.heroLead). */
+.tagline { max-width: 560px; color: var(--c-ink-2); font-size: clamp(17px, 1.6vw, 20px); font-weight: 400; }
 /* Le cadre epouse la photo : la legende reste dans l'image. */
 .portrait { align-self: center; overflow: hidden; }
 .portrait img { height: 100%; max-height: 80vh; min-height: 420px; object-position: 50% 30%; }
 
 /* ─── I. Aujourd'hui ─── */
-.nowrap { white-space: nowrap; }
-/* Entre h3 et h2 : un cran sous les autres titres de section. */
-.builtTitle { font-size: clamp(31px, 4.4vw, 64px); }
-.split {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: var(--sp-5) clamp(40px, 6vw, 56px);
-  align-items: start;
-}
-.groupLabel { margin: clamp(40px, 5vw, 56px) 0 var(--sp-4); padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line-strong); }
-.projectRow {
+/* Quatre cartes produit, calquees sur amandinebart.fr : carte blanche
+   arrondie 24px, visuel de 200px, contenu centre, pastille, titre 28px, lien souligne. */
+/* Section des cartes : sans surtitre, les cartes debordent sur le bas du hero
+   (dans ses 76px de marge basse, sous la barre d'infos). */
+.offers { position: relative; z-index: 3; padding-block: 0 var(--sp-section-compact); }
+.offers .offerGrid { position: relative; top: -56px; margin-bottom: -56px; }
+.offerGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--sp-4);
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-/* Cartes compactes : logo, nom et fleche sur une ligne, deux lignes de texte dessous. */
-.projectCard { height: 100%; align-items: flex-start; gap: var(--sp-2); padding: 16px 18px; }
-.projectTop { display: flex; align-items: center; gap: var(--sp-3); width: 100%; }
-.projectName { flex: 1; min-width: 0; font-size: 17px; }
-.projectArrow { color: var(--fg-muted); transition: transform var(--dur) var(--ease), color var(--dur) var(--ease); }
-.projectCard:hover .projectArrow { color: var(--link); transform: translate(3px, -3px); }
-.projectDesc { margin-top: auto; padding-top: var(--sp-1); }
+.offer {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--c-white);
+  box-shadow: 0 4px 16px rgba(10, 10, 10, .05);
+}
+.offerMedia { display: block; flex: none; height: 200px; overflow: hidden; }
+.offerMedia img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.offerFallback {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: var(--c-ink);
+  font-family: var(--ff-serif);
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  color: var(--c-white);
+}
+.offerBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+}
+.offerMain { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.offerHead { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.offerTitle {
+  margin: 0;
+  font-family: var(--ff-serif);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  color: var(--c-ink);
+}
+.offerTitle a { color: inherit; text-decoration: none; }
+.offerText { margin: 0; font-size: 16px; line-height: 24px; color: var(--fg-2); }
+.offerLink {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--c-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.offerLink:hover { color: var(--link); }
+/* Lien deja souligne : pas de trait anime au survol (regle globale a::before). */
+.offer a::before { display: none; }
+
+/* ─── III. Parcours ─── */
+/* Titres parcours, certifications et YouTube : un cran sous les autres h2 (76px max). */
+.parcoursTitle { font-size: clamp(32px, 4.5vw, 66px); }
 
 /* ─── II. Produits ─── */
+/* Texte sous « Pour qui est-ce » : un cran au-dessus du Highlight par defaut (17px). */
+.audience dd { font-size: 18px; }
+/* Numero et label des blocs produit : meme graisse que les surtitres (600). */
+.productTag > * { font-weight: var(--fw-semibold); }
+/* Pareil pour « Pour qui est-ce » et les legendes des chiffres. */
+.audience dt,
+.productStats [class*="statLabel"] { font-weight: var(--fw-semibold); }
+/* Titres produit : un cran sous h3 (54px max). */
+.productTitle { font-size: clamp(26px, 3.4vw, 48px); }
 .productsHead { margin-bottom: clamp(48px, 6vw, 88px); }
 .product {
   display: grid;
@@ -106,6 +163,9 @@
 }
 
 /* ─── III. Parcours ─── */
+/* Photo pleine hauteur : apparition en fondu seul, sans glissement,
+   sinon le fond noir de la section apparait sous la photo. */
+.bleedSection [data-reveal] { transform: none; }
 .bleed { display: grid; grid-template-columns: 1fr 1fr; min-height: 88vh; }
 .bleedImg { min-height: 100%; }
 .bleedText { justify-content: center; padding: clamp(48px, 6vw, 96px); }
@@ -113,6 +173,8 @@
 
 /* ─── IV. Certifications ─── */
 .certTitle { white-space: nowrap; }
+/* Chapeau des certifications : meme taille que l'accroche du hero (20px max). */
+.certLead { font-size: clamp(17px, 1.6vw, 20px); font-weight: 400; }
 .certGrid {
   display: grid;
   grid-template-columns: 1fr 1.3fr;
@@ -123,6 +185,8 @@
 }
 .cert { display: flex; flex-direction: column; gap: var(--sp-2); }
 .certLogo { display: block; align-self: flex-start; margin-bottom: var(--sp-2); filter: grayscale(1); transition: filter .3s ease; }
+/* Logo DeepLearning.AI plus clair que celui d'IBM en gris : on le fonce un peu. */
+.certLogo[alt="DeepLearning.AI"] { filter: grayscale(1) brightness(.4); }
 .certLogo:hover { filter: none; }
 .certHead {
   display: flex;
@@ -150,7 +214,7 @@
 
 /* ─── Responsive ─── */
 @media (max-width: 1024px) {
-  .projectRow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .offerGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
   .product, .productReversed { grid-template-columns: 1fr; gap: 28px; }
@@ -161,12 +225,13 @@
 }
 @media (max-width: 880px) {
   .coverGrid { padding: 56px var(--gutter) 52px; }
-  .stage, .split, .certGrid { grid-template-columns: 1fr; }
+  .offers .offerGrid { top: -32px; margin-bottom: -32px; }
+  .stage, .certGrid { grid-template-columns: 1fr; }
   .bleed { grid-template-columns: 1fr; min-height: 0; }
   .bleedImg img { aspect-ratio: 4 / 3; }
   .portrait img { min-height: 360px; }
 }
 @media (max-width: 520px) {
   .certTitle { white-space: normal; }
-  .projectRow { grid-template-columns: 1fr; }
+  .offerGrid { grid-template-columns: 1fr; }
 }

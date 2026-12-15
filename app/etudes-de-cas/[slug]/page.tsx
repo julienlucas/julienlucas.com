@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  Accent,
+  accentize,
   Badge,
   Button,
   ButtonGroup,
   Callout,
-  CtaSection,
   FactList,
   Heading,
   Label,
@@ -80,7 +81,7 @@ export default async function CaseStudyPage({
               <Badge status={cs.statusTone ?? "live"}>{cs.status}</Badge>
             </Stack>
             <Heading level={1} size="h3" className={s.title}>
-              {cs.title}
+              {accentize(cs.title, cs.titleAccent)}
             </Heading>
             <Text size="lead" tone="secondary" className={s.lede}>
               <TodoText>{cs.lede}</TodoText>
@@ -112,7 +113,7 @@ export default async function CaseStudyPage({
         {cs.visual && (
           <figure className={s.visual}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <img draggable={false}
               src={cs.visual.src}
               alt={cs.visual.alt}
               width={cs.visual.width}
@@ -142,7 +143,7 @@ export default async function CaseStudyPage({
           <div className={s.content}>
             <section id="contexte" className={s.block}>
               <Heading level={2} size="h3">
-                Contexte
+                <Accent>Contexte</Accent>
               </Heading>
               {cs.context.map((p, i) => (
                 <Text key={p} dropcap={i === 0}>
@@ -153,14 +154,14 @@ export default async function CaseStudyPage({
 
             <section id="defi" className={s.block}>
               <Heading level={2} size="h3">
-                Le défi
+                Le <Accent>défi</Accent>
               </Heading>
               <List items={cs.challenges.map((c) => <TodoText key={c}>{c}</TodoText>)} />
             </section>
 
             <section id="approche" className={s.block}>
               <Heading level={2} size="h3">
-                Mon approche
+                Mon <Accent>approche</Accent>
               </Heading>
               {cs.approach.map((a) => (
                 <Text key={a.lead}>
@@ -171,7 +172,7 @@ export default async function CaseStudyPage({
 
             <section id="resultats" className={s.block}>
               <Heading level={2} size="h3">
-                Résultats
+                <Accent>Résultats</Accent>
               </Heading>
               <List
                 marker="check"
@@ -185,14 +186,14 @@ export default async function CaseStudyPage({
 
             <section id="stack" className={s.block}>
               <Heading level={2} size="h3">
-                Stack technique
+                Stack <Accent>technique</Accent>
               </Heading>
               <TagList items={cs.stack.map((t) => <TodoText key={t}>{t}</TodoText>)} />
             </section>
 
             <div className={s.author}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/julienlucas.jpeg" alt="Julien Lucas" width={64} height={64} />
+              <img draggable={false} src="/julienlucas.jpeg" alt="Julien Lucas" width={64} height={64} />
               <Stack gap={1}>
                 <Label>Conçu et construit par</Label>
                 <Heading level={3} size="h4">
@@ -208,13 +209,6 @@ export default async function CaseStudyPage({
       </Section>
 
       {/* ─────────────────────  CTA  ───────────────────── */}
-      <CtaSection
-        title="Un besoin similaire ?"
-        muted="Parlons-en."
-        text="Agents, RAG, automatisation ou produit IA complet : je peux cadrer, construire et mettre en production le vôtre."
-        primary={{ label: "Planifier un échange", href: "/#contact" }}
-        secondary={{ label: "Voir ma méthode", href: "/methode" }}
-      />
 
       {/* ─────────────────────  AUTRES PROJETS  ───────────────────── */}
       <Section tone="paper">

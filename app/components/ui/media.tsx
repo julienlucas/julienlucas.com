@@ -32,7 +32,7 @@ export function Figure({
   return (
     <figure className={clsx(s.figure, ratio === "fill" && s.fill, colorOnHover && s.hoverColor, className)}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} style={ratio === "fill" ? undefined : { aspectRatio: ratio }} loading="lazy" />
+      <img draggable={false} src={src} alt={alt} style={ratio === "fill" ? undefined : { aspectRatio: ratio }} loading="lazy" />
       {caption && (
         <figcaption className={captionInside ? clsx(s.captionInside, captionAt === "bottom-right" && s.captionRight) : s.caption}>
           {caption}
@@ -47,7 +47,7 @@ export function Shot({ src, alt, width, height }: { src: string; alt: string; wi
   return (
     <div className={s.shot}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} width={width} height={height} loading="lazy" />
+      <img draggable={false} src={src} alt={alt} width={width} height={height} loading="lazy" />
     </div>
   );
 }
@@ -97,11 +97,17 @@ export function LinkRows({ items, className }: { items: LinkRowItem[]; className
                 aria-label={it.aside.ariaLabel}
               >
                 {it.aside.label}
+                <span className={s.asideArrow} aria-hidden="true">
+                  →
+                </span>
               </a>
             )}
-            <span className={s.rowArrow} aria-hidden="true">
-              →
-            </span>
+            {/* Avec un bouton a droite, la fleche vit dans le bouton. */}
+            {!it.aside && (
+              <span className={s.rowArrow} aria-hidden="true">
+                →
+              </span>
+            )}
           </li>
         );
       })}

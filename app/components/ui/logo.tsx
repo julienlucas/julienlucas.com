@@ -27,7 +27,7 @@ export function LogoTile({ src, text, bg = "var(--c-ink)", size = 48, fill = 1, 
     >
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt="" width={img} height={img} className={invert ? s.invert : undefined} />
+        <img draggable={false} src={src} alt="" width={img} height={img} className={invert ? s.invert : undefined} />
       ) : (
         <span className={s.mono} style={{ fontSize: Math.round(size * 0.42) }}>
           {text}
@@ -76,7 +76,7 @@ export function LogoMarquee({ title, rows, size = "sm", duration = 40, id }: Log
                 <li key={`${it.src}-${i}`} className={s.item} aria-hidden={i >= row.length ? true : undefined}>
                   <span className={clsx(s.logo, it.tile && s.logoTile)}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={it.src} alt="" loading="lazy" />
+                    <img draggable={false} src={it.src} alt="" loading="lazy" />
                   </span>
                   {it.name}
                 </li>

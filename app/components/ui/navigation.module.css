@@ -37,10 +37,10 @@
   .dot { color: var(--link); }
 
   .links { display: flex; align-items: center; gap: 2px; }
-  .slash { padding: 0 2px; font-family: var(--ff-mono); font-size: 11px; color: var(--fg-muted); opacity: .5; user-select: none; }
+  .slash { padding: 0 2px; font-family: var(--ff-mono); font-weight: var(--fw-medium); font-size: 11px; color: var(--fg-muted); opacity: .5; user-select: none; }
   .link, .link:visited {
     padding: 6px 8px;
-    font-family: var(--ff-mono);
+    font-family: var(--ff-mono); font-weight: var(--fw-medium);
     font-size: 11px;
     letter-spacing: .14em;
     text-transform: uppercase;
@@ -105,9 +105,9 @@
     color: var(--fg);
   }
   .sections a:hover { color: var(--link); }
-  .num { font-family: var(--ff-mono); font-size: 11px; font-weight: var(--fw-regular); letter-spacing: .14em; color: var(--link); }
+  .num { font-family: var(--ff-mono); font-size: 11px; font-weight: var(--fw-medium); letter-spacing: .14em; color: var(--link); }
   .socials { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); }
-  .socials a, .socials a:visited { font-family: var(--ff-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-2); }
+  .socials a, .socials a:visited { font-family: var(--ff-mono); font-weight: var(--fw-medium); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-2); }
   .socials a:hover { color: var(--fg); }
 
   /* Doit correspondre a MOBILE_QUERY dans navigation.tsx. */

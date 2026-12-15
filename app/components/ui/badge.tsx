@@ -52,3 +52,38 @@ export function TagList({
     </ul>
   );
 }
+
+/* ─── Pill : pastille pleine bleue, majuscules (cartes produit, hero) ─── */
+/** variant outline : fond transparent, contour gris, texte gris fonce. */
+export function Pill({
+  variant = "solid",
+  className,
+  children,
+}: {
+  variant?: "solid" | "outline";
+  className?: string;
+  children: ReactNode;
+}) {
+  return <span className={clsx(s.pill, variant === "outline" && s.pillOutline, className)}>{children}</span>;
+}
+
+/** Liste de pastilles bleues, en ligne avec retour a la ligne. */
+export function PillList({
+  items,
+  variant,
+  className,
+}: {
+  items: ReactNode[];
+  variant?: "solid" | "outline";
+  className?: string;
+}) {
+  return (
+    <ul className={clsx(s.list, className)}>
+      {items.map((it, i) => (
+        <li key={i}>
+          <Pill variant={variant}>{it}</Pill>
+        </li>
+      ))}
+    </ul>
+  );
+}

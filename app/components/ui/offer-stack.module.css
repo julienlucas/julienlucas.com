@@ -29,7 +29,7 @@
     margin: 0;
     font-family: var(--ff-mono);
     font-size: var(--fs-label);
-    font-weight: var(--fw-bold);
+    font-weight: var(--fw-medium);
     letter-spacing: var(--tr-label);
     text-transform: uppercase;
     color: var(--link);

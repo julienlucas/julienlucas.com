@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import {
+  Accent,
   Button,
   ButtonGroup,
   CertLine,
@@ -30,7 +31,7 @@ export default function MonOffrePage() {
         <Eyebrow items={[{ label: "Accueil", href: "/" }, "Mon offre"]} />
         <Stack gap={7}>
           <Heading level={1} size="h2" dot className={s.heroTitle}>
-            Trois offres pour passer de l&apos;idée IA à la production
+            Trois offres pour passer de l&apos;idée IA à la <Accent>production</Accent>
           </Heading>
           <Stack gap={5} className={s.heroBody}>
             <Text size="lead" tone="secondary" className={s.heroLead}>
@@ -58,7 +59,11 @@ export default function MonOffrePage() {
       </Section>
 
       <CtaSection
-        title="Vous ne savez pas par où commencer ?"
+        title={
+          <>
+            Vous ne savez pas par où <Accent>commencer</Accent>&nbsp;?
+          </>
+        }
         muted="Parlons-en."
         text="Décrivez-moi votre contexte : je vous dis quelle offre convient et ce qu'il faut pour aller jusqu'à la production."
         primary={{ label: "Planifier un échange", href: "/#contact" }}

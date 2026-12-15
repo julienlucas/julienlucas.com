@@ -28,6 +28,8 @@ export interface CaseStudy {
   /** Couleur du badge : vert en production, orange en beta, gris en pause. */
   statusTone?: "live" | "beta" | "paused";
   title: string;
+  /** Mot du titre mis en italique bleu. */
+  titleAccent?: string;
   lede: string;
   /** Carte de la liste des etudes de cas. */
   summary: string;
@@ -52,7 +54,8 @@ export const caseStudies: CaseStudy[] = [
     client: "Prospable",
     status: "En production",
     title:
-      "Prospable : la prospection B2B en autopilote, des signaux d'achat au cold email personnalisé",
+      "Prospable : la prospection B2B en autopilote sur signaux d'achat",
+    titleAccent: "autopilote",
     lede:
       "Un SaaS de prospection conçu et construit seul, de bout en bout : détection de signaux d'achat et d'ICP sur LinkedIn, enrichissement des prospects, cold emails et messages LinkedIn rédigés par IA à partir du signal, et toute l'infrastructure d'envoi (domaines, boîtes Google, chauffe continue).",
     summary:
@@ -62,7 +65,7 @@ export const caseStudies: CaseStudy[] = [
       { label: "Type", value: "Produit SaaS, édité en propre" },
       { label: "Rôle", value: "Fondateur · conception et développement de bout en bout" },
       { label: "Période", value: "Avril 2025 – en cours" },
-      { label: "Pour qui", value: "Fondateurs, équipes B2B et indépendants" },
+      { label: "Pour qui est-ce", value: "Fondateurs, équipes B2B et indépendants" },
       { label: "Expertises", value: "Agents IA · Fullstack · Délivrabilité" },
     ],
     metrics: [
@@ -142,6 +145,7 @@ export const caseStudies: CaseStudy[] = [
     statusTone: "beta",
     title:
       "Agentic Search : un agent qui navigue dans vos documents et cite la page exacte",
+    titleAccent: "navigue",
     lede:
       "Un moteur de RAG agentique, actuellement en bêta ouverte. Plutôt que de servir au modèle des extraits découpés à l'avance, j'ai développé des outils de navigation que l'agent utilise lui-même : relancer la recherche, ouvrir un document, lire la page entière, regarder le contexte autour. Accessible en serveur MCP et en API REST.",
     summary:
@@ -152,7 +156,7 @@ export const caseStudies: CaseStudy[] = [
       { label: "Statut", value: "Bêta ouverte · essai gratuit" },
       { label: "Rôle", value: "Fondateur · conception et développement de bout en bout" },
       { label: "Période", value: "Septembre 2026 – en cours" },
-      { label: "Pour qui", value: "Les équipes qui cherchent des réponses fiables dans leurs documents" },
+      { label: "Pour qui est-ce", value: "Les équipes qui cherchent des réponses fiables dans leurs documents" },
       { label: "Expertises", value: "RAG agentique · Évaluation · MCP" },
     ],
     metrics: [
@@ -227,12 +231,158 @@ export const caseStudies: CaseStudy[] = [
     links: [{ label: "Essayer la bêta", href: "https://agentic-search.cc" }],
   },
   {
+    slug: "cvc-assistant",
+    client: "CVC Assistant",
+    status: "En production",
+    title: "CVC Assistant : un agent de dépannage qui lit les notices constructeur et cite la page",
+    titleAccent: "dépannage",
+    lede:
+      "Une mission pour une entreprise de chauffage : un assistant de dépannage pour ses techniciens de terrain, spécialisé sur les pompes à chaleur. Le technicien décrit la panne, l'agent cherche dans les notices constructeur et la fiche de la machine, suit au besoin le logigramme de diagnostic du fabricant, et cite chaque source au document et à la page près.",
+    summary:
+      "Agent de dépannage pour techniciens CVC : notices constructeur indexées, logigrammes de diagnostic suivis pas à pas, chaque réponse sourcée à la page. 94,5 % de réponses justes sur 91 cas, ~0,03 € par message.",
+    logo: { text: "CVC", bg: "var(--c-accent)" },
+    facts: [
+      { label: "Type", value: "Mission client · entreprise de chauffage" },
+      { label: "Rôle", value: "AI Engineer · conception et développement de bout en bout" },
+      { label: "Période", value: "Août 2026 – en cours" },
+      { label: "Pour qui est-ce", value: "Les techniciens de terrain qui dépannent des pompes à chaleur" },
+      { label: "Expertises", value: "Agents IA · RAG · Évaluation · Fullstack" },
+    ],
+    metrics: [
+      { value: "94,5 %", label: "de réponses justes sur 91 cas de dépannage, avec la page citée" },
+      { value: "91 %", label: "des pages attendues retrouvées parmi les 6 extraits servis à l'agent" },
+      { value: "2 406 pages", label: "66 notices constructeur indexées, natives ou scannées" },
+      { value: "~0,03 €", label: "par message, pour une réponse en 10 secondes en médiane" },
+    ],
+    context: [
+      "Un technicien qui dépanne une pompe à chaleur chez un client a rarement la bonne notice sous la main. Les codes d'erreur changent d'une marque à l'autre, les logigrammes de diagnostic sont enfouis dans des PDF de plusieurs centaines de pages, souvent scannés, parfois en anglais.",
+      "L'entreprise voulait un assistant que ses techniciens interrogent comme un collègue expérimenté : il retrouve la bonne page de la bonne notice, conduit le diagnostic étape par étape et ne répond jamais sans source.",
+    ],
+    challenges: [
+      "Exploiter des notices hétérogènes : PDF natifs ou scannés, tableaux de codes d'erreur, schémas, plusieurs langues.",
+      "Ne jamais inventer : sur un dépannage, une valeur fausse (débit, référence de pièce, température) coûte cher. Chaque réponse doit citer sa page.",
+      "Suivre la méthode de diagnostic du fabricant plutôt qu'improviser : un logigramme se déroule branche par branche, avec les retours du technicien.",
+      "Préparer la suite : la pompe à chaleur est la première famille d'équipement, pas la seule (chaudières, climatisation…), et d'autres langues viendront.",
+      "Isoler les données de chaque entreprise et garder la maîtrise des coûts de modèle.",
+    ],
+    approach: [
+      {
+        lead: "Une ingestion qui lit vraiment les notices.",
+        body: "Les notices sont versées dans un back-office, puis découpées, transcrites (y compris les pages scannées, lues par un modèle de vision) et indexées pour une recherche à la fois sémantique et lexicale, dans PostgreSQL avec pgvector. Les machines citées dans chaque document sont détectées et rattachées, et un contrôle après ingestion signale ce qui doit être vérifié par un humain.",
+      },
+      {
+        lead: "Un agent outillé, pas un prompt.",
+        body: "L'agent cherche par groupe de documents (notices, DTU et abaques, livres de référence), consulte la fiche de la machine, et un reranker trie les extraits avant de les lui servir. La question est traduite et cherchée dans chaque langue du corpus : une notice en anglais répond aussi à un technicien francophone. Chaque réponse cite le document et la page.",
+      },
+      {
+        lead: "Une méthode de diagnostic en cinq phases.",
+        body: "Symptômes, hypothèses, test et réparation, vérification avec remise en service, consignation de l'intervention. L'agent pose une question à la fois, demande toujours le code d'erreur et la machine, et suit les logigrammes constructeur branche par branche. Les rappels de sécurité s'affichent sous chaque hypothèse.",
+      },
+      {
+        lead: "Mesuré avant chaque mise en production.",
+        body: "Un banc en trois paliers rejoue 100 cas écrits à partir de citations vérifiées dans les notices : la récupération seule, les réponses de l'agent, puis des conversations de diagnostic complètes. Chaque exécution est consignée avec son coût et sa latence, et aucun test automatique n'appelle un modèle payant sans le demander explicitement.",
+      },
+      {
+        lead: "Une architecture libre de ses fournisseurs.",
+        body: "Le domaine ne dépend que de ports : modèle, stockage objet, recherche. Changer de fournisseur de modèle ou de base ne réécrit pas la logique métier. La famille d'équipement est une donnée et non du code, les textes passent par un catalogue par langue, et chaque entreprise est cloisonnée par la sécurité au niveau des lignes de PostgreSQL.",
+      },
+      {
+        lead: "Le terrain aussi.",
+        body: "Une application mobile pour le technicien : lecture de la plaque signalétique par photo, fiches clients et interventions, compte rendu exporté en PDF à la fin du dépannage.",
+      },
+    ],
+    results: [
+      "Un assistant en production, remis au client avec son code, sa documentation et ses décisions d'architecture datées.",
+      "94,5 % de réponses justes sur 91 cas (86/91), logigrammes, figures et scénarios à 100 %.",
+      "Les échecs restants manquent un détail précis (une référence de pièce, une durée) : aucune réponse fausse ou inventée.",
+      "88 % des conversations de diagnostic complètes réussies au premier passage, puis les trois échecs corrigés par deux garde-fous.",
+    ],
+    takeaway:
+      "Sur un outil de terrain, la confiance se gagne à la page citée : un technicien suit l'agent parce qu'il peut vérifier chaque réponse dans la notice.",
+    stack: [
+      "Claude Sonnet · OpenAI (vision, embeddings)",
+      "Reranker Cohere",
+      "NestJS · TypeScript · Bun",
+      "PostgreSQL 16 · pgvector · RLS",
+      "Valkey · BullMQ",
+      "React 19 · Vite · React Native",
+      "Google Cloud Storage",
+      "poppler · Tesseract",
+      "LangSmith",
+      "Docker · Coolify · GitHub Actions",
+    ],
+  },
+  {
+    slug: "shootingpro",
+    brand: "shootingpro",
+    client: "Shootingpro",
+    status: "En production",
+    title: "Shootingpro : des portraits professionnels générés à partir de quelques selfies",
+    titleAccent: "selfies",
+    lede:
+      "Mon premier produit IA, construit seul de bout en bout en 2025. Quelques selfies en entrée, une série de portraits professionnels en sortie, pour LinkedIn, un CV ou la presse. Derrière : un modèle Flux 1 fine-tuné en LoRA pour chaque client, et un pipeline d'inférence GPU.",
+    summary:
+      "Portraits professionnels générés à partir de quelques selfies : un modèle Flux 1 fine-tuné en LoRA par client, sur un pipeline d'inférence GPU. Mon premier produit IA.",
+    logo: { src: "/shootingpro.png", bg: "var(--c-ink)" },
+    facts: [
+      { label: "Type", value: "Produit SaaS, édité en propre" },
+      { label: "Rôle", value: "Fondateur · conception et développement de bout en bout" },
+      { label: "Période", value: "2025 – [À compléter : date de fin ou « en cours »]" },
+      { label: "Pour qui est-ce", value: "Les personnes à la recherche d'un shooting professionnel" },
+      { label: "Expertises", value: "Fine-tuning LoRA · Génération d'images · Inférence GPU" },
+    ],
+    metrics: [
+      { value: "Flux 1", label: "modèle de génération d'images fine-tuné en LoRA" },
+      { value: "1 modèle", label: "entraîné par client, à partir de ses propres selfies" },
+      { value: "2025", label: "mon premier produit IA mis en production" },
+      { value: "1 personne", label: "modèle, back, front, paiement et monitoring construits seul" },
+    ],
+    context: [
+      "Un portrait professionnel compte pour un profil LinkedIn, un CV ou une page presse. Un vrai shooting photo coûte cher, demande de se déplacer et de bloquer du temps, et beaucoup de gens repoussent indéfiniment.",
+      "Shootingpro remplace le shooting par quelques selfies pris au téléphone : le client envoie ses photos, un modèle apprend son visage, puis génère une série de portraits professionnels.",
+    ],
+    challenges: [
+      "Garder la ressemblance : un portrait généré qui ne ressemble pas tout à fait au client est inutilisable.",
+      "Partir de selfies amateur : lumière, angle et qualité variables en entrée, rendu de studio attendu en sortie.",
+      "Entraîner un modèle par client sans que le coût GPU ne mange la marge.",
+      "[À compléter : autre défi rencontré, par exemple les délais d'entraînement ou la modération des images]",
+    ],
+    approach: [
+      {
+        lead: "Un modèle par client, fine-tuné en LoRA.",
+        body: "Plutôt que de demander à un modèle générique de reproduire un visage, chaque client a son propre modèle : une LoRA entraînée sur Flux 1 à partir de ses selfies. La LoRA n'ajuste qu'une petite partie des poids, ce qui garde l'entraînement court et peu coûteux. [À compléter : nombre de selfies demandés, durée et paramètres d'entraînement]",
+      },
+      {
+        lead: "Un pipeline d'inférence GPU.",
+        body: "Une fois la LoRA entraînée, les portraits sont générés sur un pipeline d'inférence GPU, avec des styles de prise de vue prédéfinis (LinkedIn, CV, presse). [À compléter : fournisseur GPU et organisation du pipeline]",
+      },
+      {
+        lead: "Construit seul, de bout en bout.",
+        body: "Modèle, back-end, front-end, paiement et monitoring : toute la chaîne a été conçue, développée et mise en production par une seule personne.",
+      },
+    ],
+    results: [
+      "Produit en production sur shootingpro.co.",
+      "[À compléter : nombre de clients, de portraits générés ou autre résultat mesuré]",
+    ],
+    takeaway:
+      "[À compléter : ce que ce premier produit IA t'a appris, par exemple sur la maîtrise des modèles d'images]",
+    stack: [
+      "Flux 1 · LoRA",
+      "[À compléter : framework d'entraînement et d'inférence]",
+      "[À compléter : fournisseur GPU]",
+      "Stripe",
+    ],
+    links: [{ label: "shootingpro.co", href: "https://shootingpro.co" }],
+  },
+  {
     slug: "closechat",
     client: "Closechat",
     status: "En pause",
     statusTone: "paused",
     title:
       "Closechat : un agent WhatsApp qui qualifie vos leads et ne propose le rendez-vous qu'au bon moment",
+    titleAccent: "bon moment",
     lede:
       "Un agent commercial sur WhatsApp, construit seul de bout en bout. Il relance les leads dormants, comprend ce qu'ils répondent, encaisse les objections et ne pose le rendez-vous dans l'agenda que lorsque l'intérêt est réellement établi. Il ne vend pas le produit : il vend le rendez-vous.",
     summary:
@@ -243,7 +393,7 @@ export const caseStudies: CaseStudy[] = [
       { label: "Statut", value: "En pause" },
       { label: "Rôle", value: "Fondateur · conception et développement de bout en bout" },
       { label: "Période", value: "Mars 2026 – octobre 2026" },
-      { label: "Pour qui", value: "Les entrepreneurs ayant une audience" },
+      { label: "Pour qui est-ce", value: "Les entrepreneurs ayant une audience" },
       { label: "Expertises", value: "Agents IA · LangGraph · Évaluation" },
     ],
     metrics: [
@@ -320,6 +470,4 @@ export function getCaseStudy(slug: string): CaseStudy | undefined {
 
 /** Autres projets proposes en bas de page tant qu'il n'y a pas d'autres
     etudes de cas : ils renvoient vers les blocs produits de l'accueil. */
-export const otherProjects = [
-  { name: "Shootingpro", desc: "Portraits IA par fine-tuning LoRA de Flux 1", href: "/#produit-shootingpro" },
-];
+export const otherProjects: { name: string; desc: string; href: string }[] = [];

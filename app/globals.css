@@ -23,8 +23,9 @@
   body {
     font-family: var(--ff-sans);
     font-size: 15px;
+    font-weight: 450;
     line-height: 1.7;
-    letter-spacing: -.011em;
+    letter-spacing: -.03em;
     background: var(--c-paper);
     color: var(--fg);
     overflow-x: clip;
@@ -33,7 +34,10 @@
   }
 
   p, li, dd, label, input, textarea, button { font-family: var(--ff-sans); }
-  h1, h2, h3, h4, h5, h6 { font-family: var(--ff-display); }
+  /* Images non glissables (complete draggable={false} sur chaque <img>). */
+  img { -webkit-user-drag: none; user-select: none; }
+  h1, h2, h3 { font-family: var(--ff-serif); font-weight: 400; }
+  h4, h5, h6 { font-family: var(--ff-display); }
 
   /* ─── Liens du texte courant : soulignement « vague » qui se deroule ───
      Les composants d'action (boutons, cartes, lignes) le desactivent. */

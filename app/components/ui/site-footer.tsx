@@ -24,12 +24,26 @@ export default function SiteFooter() {
           <div className={s.identity}>
             <span className={s.company}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logos/deepagentic.png" alt="" width={32} height={32} />
+              <img draggable={false} src="/logos/deepagentic.png" alt="" width={32} height={32} />
               Julien Lucas · DeepAgenticAI
             </span>
             <Heading level={2} size="h3">
               Un problème à résoudre&nbsp;? <Muted>Parlons-en.</Muted>
             </Heading>
+            {/* Carte projet, calquee sur « Envie de travailler avec moi ? » d'amandinebart.fr. */}
+            <div className={s.projectCard}>
+              <div className={s.projectTop}>
+                <span className={s.projectLogo}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img draggable={false} src="/logos/deepagentic.png" alt="" width={22} height={22} />
+                  DeepAgenticAI
+                </span>
+                <p className={s.projectTitle}>Développer un système agentique</p>
+              </div>
+              <a href="mailto:contact@julienlucas.com?subject=Projet%20agentique" className={s.projectLink}>
+                Parler de mon projet
+              </a>
+            </div>
           </div>
           <ul className={s.contacts}>
             {contacts.map(({ href, Icon, label, external }) => (

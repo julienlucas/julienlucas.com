@@ -28,7 +28,7 @@ export function PageSummary({ items, note, className }: PageSummaryProps) {
       <div className={s.head}>
         <span className={s.brand}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logos/deepagentic.png" alt="" width={36} height={36} />
+          <img draggable={false} src="/logos/deepagentic.png" alt="" width={36} height={36} />
           DeepAgentic
         </span>
         <span className={s.sub}>Sur cette page</span>

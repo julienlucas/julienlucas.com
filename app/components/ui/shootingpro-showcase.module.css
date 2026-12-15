@@ -9,7 +9,6 @@
   .sp {
     padding: var(--sp-4);
     border-radius: var(--r-card);
-    border: 1px solid var(--line);
     background: var(--surface);
     box-shadow: var(--shadow-2);
   }
@@ -21,12 +20,12 @@
     flex: none;
     font-family: var(--ff-mono);
     font-size: 9.5px;
-    font-weight: var(--fw-bold);
+    font-weight: var(--fw-medium);
     letter-spacing: var(--tr-label-wide);
     text-transform: uppercase;
     color: var(--fg);
   }
-  .lab i { font-style: normal; font-weight: var(--fw-regular); font-size: 8.5px; letter-spacing: .1em; color: var(--fg-muted); }
+  .lab i { font-style: normal; font-weight: var(--fw-medium); font-size: 8.5px; letter-spacing: .1em; color: var(--fg-muted); }
   .labApres { flex-direction: row; align-items: baseline; gap: 9px; margin: 15px 0 9px; }
   .thumbs { display: flex; gap: 6px; }
   /* Les sources restent en retrait : c'est le rendu qui doit primer. */

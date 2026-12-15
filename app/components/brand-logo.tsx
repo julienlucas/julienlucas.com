@@ -10,7 +10,7 @@ export default function BrandLogo({ brand }: { brand: Brand }) {
     return (
       <span className={`${s.logo} ${s.prospable}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logos/prospable-mark.png" alt="" aria-hidden="true" />
+        <img draggable={false} src="/logos/prospable-mark.png" alt="" aria-hidden="true" />
         Prospable
       </span>
     );
@@ -29,7 +29,7 @@ export default function BrandLogo({ brand }: { brand: Brand }) {
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img
+    <img draggable={false}
       src="/logos/shootingpro.png"
       alt="Shootingpro"
       className={s.shootingpro}

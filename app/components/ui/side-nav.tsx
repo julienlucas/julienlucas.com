@@ -13,13 +13,12 @@ interface Item {
 
 const items: Item[] = [
   { id: "cover",          label: "Couverture",         tone: "light" },
-  { id: "aujourdhui",     label: "I. Aujourd'hui",     tone: "light" },
-  { id: "mes-produits",   label: "II. Mes produits",   tone: "light" },
-  { id: "parcours",       label: "III. Parcours & CV", tone: "dark" },
-  { id: "certifications", label: "IV. Certifications", tone: "light" },
-  { id: "pocs",           label: "V. POC",           tone: "light" },
-  { id: "youtube",        label: "VI. YouTube",        tone: "light" },
-  { id: "contact",        label: "VII. Contact",       tone: "light" },
+  { id: "mes-produits",   label: "I. Mes produits",    tone: "light" },
+  { id: "parcours",       label: "II. Parcours & CV",  tone: "dark" },
+  { id: "certifications", label: "III. Certifications", tone: "light" },
+  { id: "pocs",           label: "IV. POC",            tone: "light" },
+  { id: "youtube",        label: "V. YouTube",         tone: "light" },
+  { id: "contact",        label: "VI. Contact",        tone: "light" },
 ];
 
 /* Fonds sombres du kit (attribut data-tone pose par <Section> et <Panel>). */
@@ -30,6 +29,7 @@ export default function SideNav() {
   const [tone, setTone] = useState<"light" | "dark">("light");
   const [hidden, setHidden] = useState<boolean>(false);
   const ticking = useRef(false);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const compute = () => {
@@ -55,7 +55,11 @@ export default function SideNav() {
       //   - dark deep tones (Stack & Lieux)
       const probeX = Math.max(0, window.innerWidth - 100);
       const probeY = window.innerHeight / 2;
-      const hit = document.elementFromPoint(probeX, probeY);
+      // elementsFromPoint : on ignore la sidenav elle-meme (ses libelles
+      // couvrent le point de sonde) pour lire la section qui est dessous.
+      const hit = document
+        .elementsFromPoint(probeX, probeY)
+        .find((el) => !navRef.current?.contains(el));
       const toned = hit?.closest("[data-tone]");
       const bgTone: "light" | "dark" =
         toned && DARK_TONES.has(toned.getAttribute("data-tone") ?? "") ? "dark" : "light";
@@ -96,6 +100,7 @@ export default function SideNav() {
 
   return (
     <nav
+      ref={navRef}
       className={clsx(s.root, hidden && s.hidden, tone === "dark" && s.dark)}
       aria-label="Sections"
     >

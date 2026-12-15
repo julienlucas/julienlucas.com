@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 // En premier : globals.css fixe l'ordre des calques CSS (site-base < kit)
 // avant que le CSS d'un composant ne soit lu.
 import "./globals.css";
-import { Instrument_Serif, Inter, Newsreader, Sora, Space_Mono } from "next/font/google";
+import { Instrument_Serif, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 import Navigation from "./components/ui/navigation";
 import SideNav from "./components/ui/side-nav";
 import SiteFooter from "./components/ui/site-footer";
@@ -10,35 +11,16 @@ import SmoothScroll from "./components/smooth-scroll";
 import Reveal from "./components/ui/reveal";
 import Script from "next/script";
 
-// Typo : Newsreader (light, comme qapten.com) pour les titres, Sora pour les accroches,
-// Space Mono pour les labels, Inter pour le texte courant.
-// Instrument Serif ne sert qu'aux logos texte des produits.
-const sora = Sora({
-  variable: "--font-sora",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  axes: ["opsz"],
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  axes: ["opsz"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const spaceMono = Space_Mono({
-  variable: "--font-space-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
+// Typo : deux familles pour le site. Newsreader (serif) pour les titres et les italiques,
+// Satoshi (Fontshare, comme amandinebart.fr) pour tout le reste.
+// Exception : Instrument Serif italique, reservee au logo Prospable (sa police exacte).
+// Satoshi : police Fontshare (ITF Free Font License), hebergee dans app/fonts.
+const satoshi = localFont({
+  variable: "--font-satoshi",
+  src: [
+    { path: "./fonts/Satoshi-Variable.woff2", weight: "300 900", style: "normal" },
+    { path: "./fonts/Satoshi-VariableItalic.woff2", weight: "300 900", style: "italic" },
+  ],
   display: "swap",
 });
 
@@ -47,6 +29,14 @@ const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: ["400"],
   style: ["italic"],
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  axes: ["opsz"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -123,7 +113,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${sora.variable} ${inter.variable} ${newsreader.variable} ${spaceMono.variable} ${instrumentSerif.variable}`}
+      className={`${satoshi.variable} ${newsreader.variable} ${instrumentSerif.variable}`}
     >
       <body>
         <script

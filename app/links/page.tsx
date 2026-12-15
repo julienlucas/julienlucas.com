@@ -41,7 +41,7 @@ export default function LinksPage() {
         <header className={s["lk-hero"]}>
           <div className={s["lk-avatar"]}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/julienlucas.jpeg" alt="Julien Lucas" />
+            <img draggable={false} src="/julienlucas.jpeg" alt="Julien Lucas" />
           </div>
           <h1 className={s["lk-name"]}>Julien Lucas</h1>
           <p className={s["lk-bio"]}>

@@ -9,9 +9,9 @@ export function CertLine({ className }: { className?: string }) {
       <span>Certifié</span>
       <span className={s.logos}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/ibm.svg" alt="IBM" className={s.ibm} />
+        <img draggable={false} src="/ibm.svg" alt="IBM" className={s.ibm} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/deeplearning.png" alt="DeepLearning.AI" className={s.dlai} />
+        <img draggable={false} src="/deeplearning.png" alt="DeepLearning.AI" className={s.dlai} />
       </span>
     </p>
   );

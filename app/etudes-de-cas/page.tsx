@@ -32,10 +32,10 @@ export default function CaseStudiesPage() {
     <Section tone="paper">
       <Eyebrow items={["Études de cas", "En production"]} />
       <Stack gap={5}>
-        <Heading level={1} dot>
+        <Heading level={1} dot className={s.indexTitle}>
           Études de cas
         </Heading>
-        <Text size="lead" tone="secondary" className={s.lede}>
+        <Text size="lead" tone="secondary" className={`${s.lede} ${s.indexLede}`}>
           Des systèmes IA mis en production, racontés de bout en bout : le
           contexte, le défi, l&apos;approche, la stack et les résultats.
         </Text>
@@ -60,13 +60,13 @@ export default function CaseStudiesPage() {
               <Heading level={3} size="h4">
                 {c.title}
               </Heading>
-              <Text size="small" tone="secondary">
+              <Text size="small" tone="secondary" className={s.indexSummary}>
                 {c.summary}
               </Text>
               <StatRow
                 items={c.metrics}
                 variant="grid"
-                className={c.slug === FEATURED ? s.featuredStats : undefined}
+                className={c.slug === FEATURED ? `${s.indexStats} ${s.featuredStats}` : s.indexStats}
               />
               <ButtonText className={s.indexCta}>Lire l&apos;étude de cas</ButtonText>
             </Card>

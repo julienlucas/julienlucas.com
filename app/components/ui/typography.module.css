@@ -11,65 +11,67 @@
     flex-wrap: wrap;
     gap: 0 var(--sp-4);
     margin: 0 0 var(--sp-7);
-    font-family: var(--ff-mono);
+    font-family: var(--ff-mono); font-weight: var(--fw-semibold);
     font-size: 12px;
     letter-spacing: var(--tr-label-wide);
     text-transform: uppercase;
     color: var(--fg-2);
   }
-  .eyebrow > span:first-child { color: var(--link); font-weight: var(--fw-bold); }
+  .eyebrow > span:first-child { color: var(--link); }
   .eyebrowLink, .eyebrowLink:visited { color: inherit; transition: opacity var(--dur) var(--ease); }
   .eyebrowLink::before { display: none; }
   .eyebrowLink:hover { opacity: .7; }
-  .eyebrowSep { margin-right: var(--sp-4); color: var(--fg-2); font-weight: var(--fw-regular); }
+  .eyebrowSep { margin-right: var(--sp-4); color: var(--fg-2); font-weight: var(--fw-semibold); }
 
   /* ─── Heading ───
-     Sora 800 a toutes les tailles. La largeur max (--measure-*) et
+     h1, h2, h3 et accroches : Newsreader (400), tracking -.025em,
+     reglages de agentic-search.cc.
+     h4 (titres de carte) en Satoshi. La largeur max (--measure-*) et
      text-wrap: pretty decident des retours a la ligne. */
-  /* Test : titres en Sora 800, approche serree de jasondoesstuff.com.
-     Avant : Newsreader light (var(--ff-serif), 300), reglages de qapten.com. */
   .heading {
     margin: 0;
-    font-family: var(--ff-display);
-    font-weight: var(--fw-black);
+    font-family: var(--ff-serif);
+    font-weight: 400;
+    font-optical-sizing: auto;
     color: var(--fg);
     text-wrap: pretty;
   }
   .hero { font-size: var(--fs-hero); line-height: var(--lh-hero); letter-spacing: -.035em; }
-  .display { max-width: var(--measure-display); font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: -.028em; }
+  .display { max-width: var(--measure-display); font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: -.025em; }
   .h2 { max-width: var(--measure-h2); font-size: var(--fs-h2); line-height: var(--lh-heading); letter-spacing: -.025em; }
-  .h3 { max-width: var(--measure-h3); font-size: var(--fs-h3); line-height: 1.04; letter-spacing: -.02em; }
-  .h4 { font-size: calc(var(--fs-h4) * 1.1); font-weight: var(--fw-bold); line-height: var(--lh-snug); letter-spacing: -.015em; }
+  .h3 { max-width: var(--measure-h3); font-size: var(--fs-h3); line-height: 1.1; letter-spacing: -.02em; }
+  .h4 { font-family: var(--ff-display); font-size: calc(var(--fs-h4) * 1.1); font-weight: var(--fw-bold); line-height: var(--lh-snug); letter-spacing: -.015em; }
   .dot { color: var(--link); }
   .muted { color: var(--fg-muted); }
-  /* Partie accentuee d'un titre : meme serif en italique, comme qapten.com.
-     <Muted> ou <em> dans un <Heading>. */
-  /* Sora n'a pas d'italique : la partie accentuee ne se distingue que par la couleur. */
-  .heading .muted, .heading em { font-style: normal; }
+  /* Partie secondaire d'un titre (<Muted> ou <em>) : Newsreader italique,
+     meme graisse que le titre. */
+  .heading .muted, .heading em { font-style: italic; font-weight: inherit; }
+  /* Mot accentue : italique bleu, meme graisse que le titre. */
+  .accent { font-style: italic; font-weight: inherit; color: var(--accent-word); }
 
   /* ─── Text ─── */
   .text { margin: 0; text-wrap: pretty; }
-  /* lead : accroche en Inter light, sous les titres. */
+  /* lead : accroche en Satoshi light, sous les titres. */
   .text-lead {
     max-width: var(--measure-lead);
     font-family: var(--ff-sans);
     font-size: var(--fs-lead);
-    font-weight: 300;
+    font-weight: 350;
     line-height: var(--lh-snug);
-    letter-spacing: -.015em;
+    letter-spacing: -.032em;
   }
   .text-body {
     font-family: var(--ff-sans);
     font-size: var(--fs-body);
     line-height: var(--lh-body);
-    letter-spacing: -.011em;
+    letter-spacing: -.03em;
   }
-  .text-small { font-family: var(--ff-sans); font-size: var(--fs-small); line-height: 1.6; }
+  .text-small { font-family: var(--ff-sans); font-size: var(--fs-small); line-height: 1.6; letter-spacing: -.022em; }
   .tone-default { color: var(--fg-body); }
   .tone-secondary { color: var(--fg-2); }
   .tone-muted { color: var(--fg-muted); }
   .text strong { color: var(--fg); font-weight: var(--fw-bold); }
-  /* Lettrine : premiere lettre en Sora 800, sur ~3 lignes. */
+  /* Lettrine : premiere lettre en Satoshi 800, sur ~3 lignes. */
   .dropcap::first-letter {
     float: left;
     padding: .08em .14em 0 0;
@@ -85,14 +87,14 @@
     display: block;
     font-family: var(--ff-mono);
     font-size: var(--fs-label);
-    font-weight: var(--fw-bold);
+    font-weight: var(--fw-medium);
     letter-spacing: var(--tr-label-wide);
     text-transform: uppercase;
     color: var(--fg-muted);
   }
 
   /* ─── Num ─── */
-  .num { font-family: var(--ff-mono); font-weight: var(--fw-bold); color: var(--link); line-height: 1; }
+  .num { font-family: var(--ff-mono); font-weight: var(--fw-medium); color: var(--link); line-height: 1; }
   .num-sm { font-size: 12px; letter-spacing: .1em; }
   .num-lg { font-size: 26px; }
   @media (max-width: 680px) { .num-lg { font-size: 20px; } }
@@ -103,7 +105,7 @@
     flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--sp-3) var(--sp-6);
-    font-family: var(--ff-mono);
+    font-family: var(--ff-mono); font-weight: var(--fw-medium);
     font-size: 11.5px;
     letter-spacing: var(--tr-label-wide);
     text-transform: uppercase;

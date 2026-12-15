@@ -47,7 +47,7 @@
   }
   .brand img { width: 36px; height: 36px; border-radius: var(--r-ui); object-fit: cover; }
   .sub {
-    font-family: var(--ff-mono);
+    font-family: var(--ff-mono); font-weight: var(--fw-medium);
     font-size: var(--fs-label);
     letter-spacing: var(--tr-label);
     text-transform: uppercase;
@@ -65,10 +65,10 @@
     transition: color var(--dur) var(--ease);
   }
   .item::before { display: none; }
-  .num { flex: none; font-family: var(--ff-mono); font-size: 12px; letter-spacing: .04em; color: var(--b-accent); }
+  .num { flex: none; font-family: var(--ff-mono); font-weight: var(--fw-medium); font-size: 12px; letter-spacing: .04em; color: var(--b-accent); }
   .text { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; }
   .label {
-    font-family: var(--ff-mono);
+    font-family: var(--ff-mono); font-weight: var(--fw-medium);
     font-size: 10.5px;
     letter-spacing: var(--tr-label);
     text-transform: uppercase;
@@ -79,5 +79,5 @@
   .item:hover { color: var(--b-accent); }
   .item:hover .arrow { opacity: 1; transform: translateX(3px); }
 
-  .note { margin: 0; font-family: var(--ff-mono); font-size: 11px; line-height: 1.5; color: var(--b-ink-2); }
+  .note { margin: 0; font-family: var(--ff-mono); font-weight: var(--fw-medium); font-size: 11px; line-height: 1.5; color: var(--b-ink-2); }
 }
