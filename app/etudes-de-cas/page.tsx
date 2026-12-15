@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
   Accent,
   Badge,
@@ -10,12 +9,14 @@ import {
   CertLine,
   Eyebrow,
   Heading,
+  OfferCard,
   LogoTile,
   Section,
   Stack,
   StatRow,
   Text,
 } from "@/app/components/ui/kit";
+import { offerCards } from "@/app/content/home";
 import { caseStudies } from "./cases";
 import s from "./case.module.css";
 
@@ -31,12 +32,6 @@ const ordered = [
   ...caseStudies.filter((c) => c.slug === FEATURED),
   ...caseStudies.filter((c) => c.slug !== FEATURED),
 ];
-
-/* Cartes du hero : quatre projets en production ou en beta (Closechat, en pause, n'y figure pas). */
-const DECK = ["agentic-search", "prospable", "cvc-assistant", "shootingpro"];
-const deck = DECK.map((slug) => caseStudies.find((c) => c.slug === slug)).filter(
-  (c): c is (typeof caseStudies)[number] => Boolean(c),
-);
 
 export default function CaseStudiesPage() {
   return (
@@ -62,18 +57,11 @@ export default function CaseStudiesPage() {
               </ButtonGroup>
               <CertLine />
             </Stack>
-            {/* Quatre cartes inclinees, une par etude de cas, a la place d'une photo. */}
+            {/* Les cinq cartes de l'accueil, compactes et inclinees, vers chaque etude de cas. */}
             <ul className={s.deck} aria-label="Études de cas">
-              {deck.map((c) => (
-                <li key={c.slug} className={s.deckItem}>
-                  <Link href={`/etudes-de-cas/${c.slug}`} className={s.deckCard}>
-                    <span className={s.deckHead}>
-                      {c.logo && <LogoTile src={c.logo.src} text={c.logo.text} bg={c.logo.bg} size={36} />}
-                      <span className={s.deckName}>{c.client}</span>
-                    </span>
-                    <span className={s.deckMetric}>{c.metrics[0].value}</span>
-                    <span className={s.deckLabel}>{c.metrics[0].label}</span>
-                  </Link>
+              {offerCards.map((c) => (
+                <li key={c.key} className={s.deckItem}>
+                  <OfferCard card={c} compact />
                 </li>
               ))}
             </ul>

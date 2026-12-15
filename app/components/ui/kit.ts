@@ -8,6 +8,7 @@ export { Stack } from "./stack";
 export { Accent, accentize, Eyebrow, Heading, Muted, Text, Label, Num, MetaBar } from "./typography";
 export { Button, ButtonGroup, ButtonText } from "./button";
 export { Badge, Pill, PillList, Tag, TagList } from "./badge";
+export { OfferCard } from "./offer-card";
 export { Card, CardGrid } from "./card";
 export { Metric, MetricGrid, StatRow, Highlight, List, FactList, Panel, Callout } from "./data";
 export { LogoTile, LogoMarquee, type MarqueeItem } from "./logo";

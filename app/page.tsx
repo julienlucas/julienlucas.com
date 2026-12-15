@@ -13,8 +13,8 @@ import {
   MetaBar,
   Muted,
   Num,
+  OfferCard,
   Panel,
-  Pill,
   PillList,
   Section,
   Shot,
@@ -87,33 +87,8 @@ export default function Home() {
       <Section tone="soft" spacing="none" id="aujourdhui" className={s.offers}>
         <ul className={s.offerGrid}>
           {offerCards.map((c) => (
-            <li key={c.key} className={s.offer}>
-              <a href={c.href} className={s.offerMedia} tabIndex={-1} aria-hidden="true">
-                {c.cover ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img draggable={false} src={c.cover.src} alt="" loading="lazy" />
-                ) : (
-                  <span className={s.offerFallback}>{c.name}</span>
-                )}
-              </a>
-              <div className={s.offerBody}>
-                <div className={s.offerMain}>
-                  <div className={s.offerHead}>
-                    <Pill>{c.pill}</Pill>
-                    <h3 className={s.offerTitle}>
-                      <a href={c.href}>{c.name}</a>
-                    </h3>
-                  </div>
-                  <p className={s.offerText}>{c.teaser}</p>
-                </div>
-                <a
-                  href={c.link.href}
-                  {...(c.link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className={s.offerLink}
-                >
-                  {c.link.label}
-                </a>
-              </div>
+            <li key={c.key}>
+              <OfferCard card={c} />
             </li>
           ))}
         </ul>

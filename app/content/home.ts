@@ -140,6 +140,8 @@ export interface OfferCard {
   href: string;
   cover?: { src: string; alt: string };
   link: { label: string; href: string; external?: boolean };
+  /** Etude de cas du projet (cartes du hero de /etudes-de-cas). */
+  caseHref: string;
 }
 
 export const offerCards: OfferCard[] = [
@@ -151,6 +153,7 @@ export const offerCards: OfferCard[] = [
     href: `#${p.id}`,
     cover: p.card.cover,
     link: { label: p.site.label, href: p.site.href, external: true },
+    caseHref: p.caseStudy,
   })),
   {
     key: "cvc-assistant",
@@ -159,6 +162,7 @@ export const offerCards: OfferCard[] = [
     teaser: "Un agent de dépannage pour techniciens CVC qui suit les logigrammes constructeur et cite la page exacte de la notice.",
     href: "/etudes-de-cas/cvc-assistant",
     link: { label: "Voir l'étude de cas", href: "/etudes-de-cas/cvc-assistant" },
+    caseHref: "/etudes-de-cas/cvc-assistant",
   },
 ];
 
