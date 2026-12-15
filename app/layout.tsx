@@ -2,8 +2,7 @@ import type { Metadata, Viewport } from "next";
 // En premier : globals.css fixe l'ordre des calques CSS (site-base < kit)
 // avant que le CSS d'un composant ne soit lu.
 import "./globals.css";
-import { Instrument_Serif, Newsreader } from "next/font/google";
-import localFont from "next/font/local";
+import { DM_Sans, Instrument_Serif, Newsreader } from "next/font/google";
 import Navigation from "./components/ui/navigation";
 import SideNav from "./components/ui/side-nav";
 import SiteFooter from "./components/ui/site-footer";
@@ -12,15 +11,13 @@ import Reveal from "./components/ui/reveal";
 import Script from "next/script";
 
 // Typo : deux familles pour le site. Newsreader (serif) pour les titres et les italiques,
-// Satoshi (Fontshare, comme amandinebart.fr) pour tout le reste.
+// DM Sans (comme youaredoingokay.com) pour tout le reste.
+// Essai : Satoshi (Fontshare) reste dans app/fonts pour revenir en arriere.
 // Exception : Instrument Serif italique, reservee au logo Prospable (sa police exacte).
-// Satoshi : police Fontshare (ITF Free Font License), hebergee dans app/fonts.
-const satoshi = localFont({
-  variable: "--font-satoshi",
-  src: [
-    { path: "./fonts/Satoshi-Variable.woff2", weight: "300 900", style: "normal" },
-    { path: "./fonts/Satoshi-VariableItalic.woff2", weight: "300 900", style: "italic" },
-  ],
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+  axes: ["opsz"],
   display: "swap",
 });
 
@@ -113,8 +110,18 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${satoshi.variable} ${newsreader.variable} ${instrumentSerif.variable}`}
+      className={`${dmSans.variable} ${newsreader.variable} ${instrumentSerif.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* Theme pose avant l'affichage : pas de flash clair en mode sombre. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}",
+          }}
+        />
+      </head>
       <body>
         <script
           type="application/ld+json"

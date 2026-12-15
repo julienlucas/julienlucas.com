@@ -21,7 +21,7 @@
     padding: clamp(28px, 4vw, 44px);
     border: 1px solid var(--line);
     border-radius: 28px;
-    background: var(--c-white);
+    background: var(--c-card);
     box-shadow: var(--shadow-2);
   }
 

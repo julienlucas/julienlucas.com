@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Focus, Gauge, Layers } from "lucide-react";
+import { ArrowRight, CalendarCheck, Check, Focus, Gauge, Layers } from "lucide-react";
 import {
   Accent,
   CertLine,
@@ -12,7 +12,6 @@ import {
   Heading,
   Highlight,
   Label,
-  MetaBar,
   List,
   LogoMarquee,
   Num,
@@ -48,10 +47,9 @@ export default function MethodePage() {
       {/* ─────────────────────  HERO (meme cover que l'accueil)  ───────────────────── */}
       <Section tone="paper" spacing="none" width="full" className={s.cover}>
         <div className={s.coverGrid}>
-          <MetaBar items={["Méthode IA & mon offre", "Julien Lucas · DeepAgenticAI"]} />
-
           <div className={s.stage}>
             <Stack gap={6} className={s.stageText}>
+              <Eyebrow items={["Ma méthode en IA"]} className={s.heroEyebrow} />
               <Heading level={1} size="h2" className={s.heroTitle}>
                 D&apos;une idée IA à un service dont vos utilisateurs se servent{" "}
                 <Accent>vraiment.</Accent>
@@ -69,15 +67,34 @@ export default function MethodePage() {
               </ButtonGroup>
               <CertLine />
             </Stack>
-            <Figure
-              src="/jaimebien/IMG_7128.jpg"
-              alt="Julien Lucas, hiver"
-              ratio="4/5"
-              caption="Julien Lucas · hiver 2025"
-              captionInside
-              captionAt="bottom-right"
-              className={s.portrait}
-            />
+            {/* Carte « premier echange », calquee sur le hero de the-intelligence-partners.com. */}
+            <aside className={s.callCard}>
+              <span className={s.callIcon} aria-hidden="true">
+                <CalendarCheck size={20} strokeWidth={1.8} />
+              </span>
+              <h2 className={s.callTitle}>Diagnostic IA gratuit</h2>
+              <p className={s.callText}>
+                Un appel pour comprendre votre besoin, vos données et vos outils, et voir
+                ce qu&apos;un système IA en production peut changer chez vous.
+              </p>
+              <ul className={s.callList}>
+                <li>
+                  <Check size={16} strokeWidth={2} aria-hidden="true" />
+                  En visio, avec la personne qui construira
+                </li>
+                <li>
+                  <Check size={16} strokeWidth={2} aria-hidden="true" />
+                  Sans engagement
+                </li>
+                <li>
+                  <Check size={16} strokeWidth={2} aria-hidden="true" />
+                  Une première piste d&apos;architecture dès l&apos;échange
+                </li>
+              </ul>
+              <a href="#contact" className={s.callButton}>
+                Réserver un échange <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+              </a>
+            </aside>
           </div>
         </div>
       </Section>
@@ -96,10 +113,10 @@ export default function MethodePage() {
             </Text>
           </div>
           <Figure
-            src="/jaimebien/IMG_7104.jpg"
-            alt="Un doigt pointé vers l'horizon, au coucher du soleil"
+            src="/jaimebien/IMG_7128.jpg"
+            alt="Julien Lucas, hiver"
             ratio="16/11"
-            caption="Vaucluse · garder le cap"
+            caption="Julien Lucas · hiver 2025"
             colorOnHover
           />
         </div>

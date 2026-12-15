@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { Fragment, useEffect, useState } from "react";
 import clsx from "clsx";
+import ThemeToggle from "./theme-toggle";
 import s from "./navigation.module.css";
 
 interface NavItem {
@@ -110,6 +111,7 @@ export default function Navigation() {
             </Fragment>
           ))}
         </div>
+        <ThemeToggle className={s.theme} />
         <button
           type="button"
           className={clsx(s.burger, open && s.burgerOpen)}

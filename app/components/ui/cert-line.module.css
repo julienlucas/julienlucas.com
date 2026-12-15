@@ -19,5 +19,9 @@
   .logos { display: inline-flex; align-items: center; gap: var(--sp-3); }
   .logos img { display: block; width: auto; }
   .ibm { height: 18px; }
-  .dlai { height: 20px; }
+  .dlai { height: 30px; }
+  /* Logos en gris fonce, comme la section certifications de l'accueil ; inverses en mode sombre. */
+  .ibm { filter: grayscale(1); }
+  .dlai { filter: grayscale(1) brightness(.4); }
+  :global(html[data-theme="dark"]) .logos img { filter: grayscale(1) invert(1) brightness(1.1); }
 }

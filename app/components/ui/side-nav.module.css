@@ -16,7 +16,7 @@
     justify-content: center;
     gap: 2px;
     pointer-events: none;
-    color: var(--c-ink);
+    color: var(--fg);
     transition: opacity .25s ease, visibility 0s linear 0s, color .45s ease;
   }
   .root > * { pointer-events: auto; }
@@ -44,8 +44,8 @@
   .root a:hover .label { opacity: 1; transform: none; }
   .root a:hover .bar { width: 34px; }
   .root a.active { opacity: 1; }
-  .active .bar { width: 44px; background: var(--c-accent); }
-  .active .label { opacity: 1; transform: none; color: var(--c-accent); }
+  .active .bar { width: 44px; background: var(--link); }
+  .active .label { opacity: 1; transform: none; color: var(--link); }
   .dark .active .bar { background: var(--c-accent-soft); }
   .dark .active .label { color: var(--c-accent-soft); }
   @media (max-width: 1100px) { .root { display: none; } }

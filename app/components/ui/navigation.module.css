@@ -10,7 +10,7 @@
     top: 0;
     z-index: 50;
     border-bottom: 1px solid var(--line);
-    background: var(--c-white);
+    background: var(--c-card);
     backdrop-filter: blur(8px);
   }
   .inner {
@@ -50,6 +50,11 @@
   .link::before { display: none; }
   .link:hover, .active, .active:visited { background: var(--c-paper-2); color: var(--fg); }
 
+  /* Liens cales a droite, bouton du mode sombre juste apres (avant le burger sur mobile). */
+  .links { margin-left: auto; }
+  .theme { margin-left: calc(-1 * var(--sp-6) + var(--sp-3)); }
+  @media (max-width: 880px) { .theme { margin-left: auto; margin-right: var(--sp-2); } }
+
   .burger {
     display: none;
     flex-direction: column;
@@ -82,7 +87,7 @@
     padding: var(--sp-5) var(--sp-5) calc(32px + env(safe-area-inset-bottom));
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: var(--c-white);
+    background: var(--c-card);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-8px);

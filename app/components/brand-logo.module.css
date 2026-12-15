@@ -47,4 +47,7 @@
 
   /* Shootingpro : PNG blanc, inverse en noir comme sur leur en-tete. */
   .shootingpro { display: block; align-self: flex-start; width: auto; height: 30px; filter: invert(1); }
+  /* Mode sombre : texte Agentic Search eclairci, logo Shootingpro laisse en blanc. */
+  :global(html[data-theme="dark"]) .agentic { color: #E6E8EE; }
+  :global(html[data-theme="dark"]) .shootingpro { filter: none; }
 }

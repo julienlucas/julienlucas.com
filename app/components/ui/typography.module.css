@@ -39,7 +39,7 @@
   .hero { font-size: var(--fs-hero); line-height: var(--lh-hero); letter-spacing: -.035em; }
   .display { max-width: var(--measure-display); font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: -.025em; }
   .h2 { max-width: var(--measure-h2); font-size: var(--fs-h2); line-height: var(--lh-heading); letter-spacing: -.025em; }
-  .h3 { max-width: var(--measure-h3); font-size: var(--fs-h3); line-height: 1.1; letter-spacing: -.02em; }
+  .h3 { max-width: var(--measure-h3); font-size: var(--fs-h3); line-height: 1.06; letter-spacing: -.02em; }
   .h4 { font-family: var(--ff-display); font-size: calc(var(--fs-h4) * 1.1); font-weight: var(--fw-bold); line-height: var(--lh-snug); letter-spacing: -.015em; }
   .dot { color: var(--link); }
   .muted { color: var(--fg-muted); }
@@ -56,7 +56,7 @@
     max-width: var(--measure-lead);
     font-family: var(--ff-sans);
     font-size: var(--fs-lead);
-    font-weight: 350;
+    font-weight: 300;
     line-height: var(--lh-snug);
     letter-spacing: -.032em;
   }

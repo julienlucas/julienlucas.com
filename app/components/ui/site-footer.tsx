@@ -61,9 +61,7 @@ export default function SiteFooter() {
           <div className={s.col}>
             <h5>Explorer</h5>
             <Link href="/methode">Ma méthode</Link>
-            <Link href="/mon-offre">Mon offre</Link>
             <Link href="/etudes-de-cas">Études de cas</Link>
-            <Link href="/#mes-produits">Produits IA</Link>
             <Link href="/#parcours">Parcours</Link>
           </div>
 

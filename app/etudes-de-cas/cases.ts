@@ -27,6 +27,8 @@ export interface CaseStudy {
   status: string;
   /** Couleur du badge : vert en production, orange en beta, gris en pause. */
   statusTone?: "live" | "beta" | "paused";
+  /** Badge de la liste /etudes-de-cas : projet personnel (par defaut) ou mission client. */
+  kind?: "Projet personnel" | "Mission client";
   title: string;
   /** Mot du titre mis en italique bleu. */
   titleAccent?: string;
@@ -232,6 +234,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "cvc-assistant",
+    kind: "Mission client",
     client: "CVC Assistant",
     status: "En production",
     title: "CVC Assistant : un agent de dépannage qui lit les notices constructeur et cite la page",

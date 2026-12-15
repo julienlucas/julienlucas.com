@@ -42,16 +42,16 @@ export const products: Product[] = [
     tag: "Prospection IA et automatisée",
     name: "Prospable",
     tile: { src: "/prospable.png", bg: "#1F21D5" },
-    title: "Votre prospection email et LinkedIn sur signaux d'intentions",
+    title: "Votre prospection sur signaux d'intentions",
     titleAccent: "signaux",
     tagline:
       "La prospection automatisée sur signaux d'intention et ICP détectés sur LinkedIn, prospects enrichis, cold emails et MP LinkedIn écrits selon le signal. Chauffe des boîtes en continu. Achat de boîtes Google à 4,5€, domaines. Tout est là.",
     audience: "Les fondateurs, équipes B2B et indépendants",
     stats: [
-      { value: "20 à 100 signaux/jour", label: "Emails ciblés envoyés en autopilote" },
-      { value: "Envois auto chaque jour", label: "Offres d'emploi, nouveaux recrutements et autres signaux" },
+      { value: "Email + LinkedIn", label: "Offres d'emploi, nouveaux recrutements et autres signaux" },
+      { value: "20 à 300 envois/jour", label: "Emails ciblés envoyés en autopilote" },
     ],
-    site: { label: "Réserver une démo", href: "https://prospable.com" },
+    site: { label: "Voir l'application", href: "https://prospable.com" },
     caseStudy: "/etudes-de-cas/prospable",
     visual: { kind: "shot", src: "/prospable-c.jpg", alt: "Tableau de bord Prospable", width: 2013, height: 1158 },
     card: { sub: "SaaS · Fondateurs et équipes B2B", desc: "Cold email IA", status: "live",
@@ -75,10 +75,10 @@ export const products: Product[] = [
     ],
     audience: "Les équipes qui cherchent des réponses fiables dans leurs documents",
     stats: [
-      { value: "88,1 %", label: "De bonnes réponses sur FinanceBench, contre 46 % pour un RAG classique" },
-      { value: "12 000 pages", label: "84 rapports SEC indexés ensemble, 135 questions d'analystes" },
+      { value: "88,1 % sur FinanceBench", label: "12 000 pages, 84 rapports indexés ensemble, 135 questions" },
+      { value: "3 agents IA", label: "Outils de navigation : relancer la recherche, ouvrir un doc, lire la page entière" },
     ],
-    site: { label: "Essayer gratuitement", href: "https://agentic-search.cc" },
+    site: { label: "Voir l'application", href: "https://agentic-search.cc" },
     caseStudy: "/etudes-de-cas/agentic-search",
     visual: { kind: "shot", src: "/agentic-search.png", alt: "Chat Agentic Search avec réponse sourcée", width: 2039, height: 1238 },
     card: { sub: "SaaS · MCP et API REST", desc: "RAG agentique", status: "beta",
@@ -98,10 +98,10 @@ export const products: Product[] = [
       "Quelques selfies en entrée, une série de portraits professionnels en sortie — LinkedIn, CV, presse. Modèles Flux fine-tunés en LoRA, sur un pipeline d'inférence GPU.",
     audience: "Les personnes à la recherche d'un shooting professionnel",
     stats: [
-      { value: "Flux 1", label: "Fine-tuné en LoRA, un modèle par client" },
+      { value: "Finetuning Flux1", label: "Fine-tuné en LoRA, un modèle par client" },
       { value: "2025", label: "Mon premier produit IA" },
     ],
-    site: { label: "Visiter le site", href: "https://shootingpro.co" },
+    site: { label: "Voir l'application", href: "https://shootingpro.co" },
     caseStudy: "/etudes-de-cas/shootingpro",
     visual: { kind: "showcase" },
     card: { sub: "SaaS · Fine-tuning LoRA Flux 1", desc: "Portraits IA", status: "live",
@@ -119,13 +119,46 @@ export const products: Product[] = [
     tagline:
       "Un agent LangGraph/LangChain branché sur l'API Meta WhatsApp qui qualifie des leads dormants, encaisse les objections et pose le RDV directement dans le calendrier du commercial. Uniquement quand l'intérêt est réellement établi.",
     audience: "Les entrepreneurs ayant une audience",
-    stats: [{ value: "BANT", label: "Scoring et gates avant toute prise de RDV" }],
-    site: { label: "Visiter le site", href: "https://closechat.co" },
+    stats: [{ value: "Scoring BANT", label: "Scoring et gates avant toute prise de RDV" }],
+    site: { label: "Voir l'application", href: "https://closechat.co" },
     caseStudy: "/etudes-de-cas/closechat",
     visual: { kind: "panel", year: "2026" },
     card: { sub: "SaaS · En pause", desc: "Agent commercial", status: "paused",
       teaser: "Un agent WhatsApp qui qualifie les leads dormants et pose le RDV quand l'intérêt est établi.",
     },
+  },
+];
+
+/* Cartes sous le hero : les quatre produits, puis les projets qui n'ont pas
+   de bloc produit (ils renvoient vers leur etude de cas). */
+export interface OfferCard {
+  key: string;
+  name: string;
+  pill: string;
+  teaser: string;
+  /** Lien de l'image et du nom. */
+  href: string;
+  cover?: { src: string; alt: string };
+  link: { label: string; href: string; external?: boolean };
+}
+
+export const offerCards: OfferCard[] = [
+  ...products.map((p) => ({
+    key: p.id,
+    name: p.name,
+    pill: p.card.desc,
+    teaser: p.card.teaser,
+    href: `#${p.id}`,
+    cover: p.card.cover,
+    link: { label: p.site.label, href: p.site.href, external: true },
+  })),
+  {
+    key: "cvc-assistant",
+    name: "CVC Assistant",
+    pill: "Mission client",
+    teaser: "Un agent de dépannage pour techniciens CVC qui suit les logigrammes constructeur et cite la page exacte de la notice.",
+    href: "/etudes-de-cas/cvc-assistant",
+    link: { label: "Voir l'étude de cas", href: "/etudes-de-cas/cvc-assistant" },
   },
 ];
 

@@ -49,7 +49,7 @@
 }
 .company img { width: 32px; height: 32px; border-radius: var(--r-tile); object-fit: cover; }
 /* Meme taille que le chapeau du hero de /methode (.heroLead). */
-.tagline { max-width: 560px; color: var(--c-ink-2); font-size: clamp(17px, 1.6vw, 20px); font-weight: 400; }
+.tagline { max-width: 560px; color: var(--fg-2); font-size: clamp(17px, 1.6vw, 20px); font-weight: 350; }
 /* Le cadre epouse la photo : la legende reste dans l'image. */
 .portrait { align-self: center; overflow: hidden; }
 .portrait img { height: 100%; max-height: 80vh; min-height: 420px; object-position: 50% 30%; }
@@ -61,9 +61,11 @@
    (dans ses 76px de marge basse, sous la barre d'infos). */
 .offers { position: relative; z-index: 3; padding-block: 0 var(--sp-section-compact); }
 .offers .offerGrid { position: relative; top: -56px; margin-bottom: -56px; }
+/* Cinq cartes : la section s'elargit a 1400px (le reste du site reste a 1200px). */
+.offers > [data-reveal] { max-width: 1400px; }
 .offerGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 16px;
   margin: 0;
   padding: 0;
@@ -74,7 +76,7 @@
   flex-direction: column;
   overflow: hidden;
   border-radius: 24px;
-  background: var(--c-white);
+  background: var(--c-card);
   box-shadow: 0 4px 16px rgba(10, 10, 10, .05);
 }
 .offerMedia { display: block; flex: none; height: 200px; overflow: hidden; }
@@ -107,9 +109,9 @@
   font-family: var(--ff-serif);
   font-size: 32px;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.14;
   letter-spacing: -.02em;
-  color: var(--c-ink);
+  color: var(--fg);
 }
 .offerTitle a { color: inherit; text-decoration: none; }
 .offerText { margin: 0; font-size: 16px; line-height: 24px; color: var(--fg-2); }
@@ -117,7 +119,7 @@
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
-  color: var(--c-ink);
+  color: var(--fg);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -173,8 +175,6 @@
 
 /* ─── IV. Certifications ─── */
 .certTitle { white-space: nowrap; }
-/* Chapeau des certifications : meme taille que l'accroche du hero (20px max). */
-.certLead { font-size: clamp(17px, 1.6vw, 20px); font-weight: 400; }
 .certGrid {
   display: grid;
   grid-template-columns: 1fr 1.3fr;
@@ -188,6 +188,9 @@
 /* Logo DeepLearning.AI plus clair que celui d'IBM en gris : on le fonce un peu. */
 .certLogo[alt="DeepLearning.AI"] { filter: grayscale(1) brightness(.4); }
 .certLogo:hover { filter: none; }
+/* Mode sombre : logos gris inverses en clair pour rester lisibles. */
+:global(html[data-theme="dark"]) .certLogo,
+:global(html[data-theme="dark"]) .certLogo[alt="DeepLearning.AI"] { filter: grayscale(1) invert(1) brightness(1.1); }
 .certHead {
   display: flex;
   flex-wrap: wrap;
@@ -213,6 +216,9 @@
 .pocMedia { position: sticky; top: 104px; }
 
 /* ─── Responsive ─── */
+@media (max-width: 1280px) {
+  .offerGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 1024px) {
   .offerGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

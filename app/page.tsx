@@ -26,7 +26,7 @@ import {
 import BrandLogo from "@/app/components/brand-logo";
 import ShootingproShowcase from "@/app/components/ui/shootingpro-showcase";
 import YoutubeFeed from "@/app/components/ui/youtube-feed";
-import { careerTimeline, certifications, pocs, products } from "@/app/content/home";
+import { careerTimeline, certifications, offerCards, pocs, products } from "@/app/content/home";
 import s from "./home.module.css";
 
 const statusLabel = { live: "En prod", beta: "Bêta", paused: "En pause" } as const;
@@ -86,28 +86,32 @@ export default function Home() {
       {/* ─────────────────  I. MES PRODUITS IA  ───────────────── */}
       <Section tone="soft" spacing="none" id="aujourdhui" className={s.offers}>
         <ul className={s.offerGrid}>
-          {products.map((p) => (
-            <li key={p.id} className={s.offer}>
-              <a href={`#${p.id}`} className={s.offerMedia} tabIndex={-1} aria-hidden="true">
-                {p.card.cover ? (
+          {offerCards.map((c) => (
+            <li key={c.key} className={s.offer}>
+              <a href={c.href} className={s.offerMedia} tabIndex={-1} aria-hidden="true">
+                {c.cover ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img draggable={false} src={p.card.cover.src} alt="" loading="lazy" />
+                  <img draggable={false} src={c.cover.src} alt="" loading="lazy" />
                 ) : (
-                  <span className={s.offerFallback}>{p.name}</span>
+                  <span className={s.offerFallback}>{c.name}</span>
                 )}
               </a>
               <div className={s.offerBody}>
                 <div className={s.offerMain}>
                   <div className={s.offerHead}>
-                    <Pill>{p.card.desc}</Pill>
+                    <Pill>{c.pill}</Pill>
                     <h3 className={s.offerTitle}>
-                      <a href={`#${p.id}`}>{p.name}</a>
+                      <a href={c.href}>{c.name}</a>
                     </h3>
                   </div>
-                  <p className={s.offerText}>{p.card.teaser}</p>
+                  <p className={s.offerText}>{c.teaser}</p>
                 </div>
-                <a href={p.site.href} target="_blank" rel="noopener noreferrer" className={s.offerLink}>
-                  {p.site.label}
+                <a
+                  href={c.link.href}
+                  {...(c.link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className={s.offerLink}
+                >
+                  {c.link.label}
                 </a>
               </div>
             </li>
@@ -224,7 +228,7 @@ export default function Home() {
             <Heading level={2} className={`${s.certTitle} ${s.parcoursTitle}`}>
               Certifications <Accent>IA</Accent>
             </Heading>
-            <Text size="lead" tone="secondary" className={s.certLead}>
+            <Text tone="secondary">
               J&apos;ai eu envie d&apos;aller plus loin que l&apos;ingénierie
               logicielle. Parce qu&apos;on ne construit pas en confiance en IA ce
               qu&apos;on ne comprend pas.

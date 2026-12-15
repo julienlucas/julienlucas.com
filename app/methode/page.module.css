@@ -15,7 +15,7 @@
 }
 .coverGrid {
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: 1fr;
   gap: 14px;
   min-height: 100svh;
   padding: clamp(16px, 1.6vw, 24px) var(--gutter) 76px;
@@ -29,9 +29,75 @@
   padding-bottom: var(--sp-3);
 }
 .stageText { min-width: 0; }
+/* Surtitre du hero : colle au titre (annule la marge basse et une partie de l'espace du Stack). */
+.heroEyebrow { margin: 0 0 calc(-1 * var(--sp-3)); }
 .heroTitle { max-width: 18ch; font-size: clamp(36px, 5vw, 76px); }
 .heroLead { max-width: 560px; font-size: clamp(17px, 1.6vw, 20px); }
 .portrait { align-self: center; overflow: hidden; }
+/* Carte « premier echange » a droite du hero (the-intelligence-partners.com). */
+.callCard {
+  justify-self: center;
+  width: 100%;
+  max-width: 432px;
+  padding: 34px;
+  border-radius: 24px;
+  background: var(--c-card);
+  box-shadow: var(--shadow-1);
+}
+.callIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 22px;
+  border-radius: 10px;
+  background: var(--c-paper-2);
+  color: var(--link);
+}
+.callTitle {
+  margin: 0 0 10px;
+  font-family: var(--ff-sans);
+  font-size: 24px;
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  color: var(--fg);
+}
+.callText { margin: 0; font-size: 16px; line-height: 1.6; color: var(--fg-2); }
+.callList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 22px 0 30px;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  font-size: 15px;
+  color: var(--fg);
+}
+.callList li { display: flex; align-items: center; gap: 10px; }
+.callList svg { flex: none; color: var(--link); }
+.callButton,
+.callButton:visited {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 15px 20px;
+  border-radius: var(--r-full);
+  background: var(--c-accent);
+  color: var(--c-white);
+  font-size: 16px;
+  font-weight: var(--fw-semibold);
+  letter-spacing: -.01em;
+  text-decoration: none;
+  transition: background-color .2s ease;
+}
+.callButton::before { display: none; }
+.callButton:hover { background: var(--c-accent-hover); color: var(--c-white); }
+.callButton svg { transition: transform .25s var(--ease); }
+.callButton:hover svg { transform: translateX(3px); }
 .portrait img { height: 100%; max-height: 80vh; min-height: 420px; object-position: 50% 30%; }
 @media (max-width: 1024px) {
   .coverGrid { padding: 56px var(--gutter) 52px; }
@@ -85,7 +151,7 @@
 /* Dans un Highlight, le texte d'engagement est du texte courant, pas un titre. */
 /* Titres des engagements : un cran au-dessus du Highlight par defaut (17px, 600). */
 .commitment dd { max-width: 30ch; font-size: 20px; font-weight: var(--fw-bold); line-height: 1.35; }
-.commitmentBody { display: block; margin-top: var(--sp-2); font-size: var(--fs-small); font-weight: 450; line-height: 1.6; color: var(--fg-2); }
+.commitmentBody { display: block; margin-top: var(--sp-2); font-size: var(--fs-small); font-weight: 400; line-height: 1.6; color: var(--fg-2); }
 
 .faqHead { margin-bottom: clamp(32px, 4vw, 48px); }
 

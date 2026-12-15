@@ -25,8 +25,9 @@
     background: var(--c-paper);
     color: var(--fg);
   }
-  .sm { --logo: 40px; --gap: 64px; --name: 14px; }
-  .lg { --logo: 56px; --gap: 72px; --name: 16px; }
+  /* Nom des logos : meme taille et graisse que le titre du bandeau. */
+  .sm { --logo: 40px; --gap: 64px; --name: var(--fs-label); }
+  .lg { --logo: 56px; --gap: 72px; --name: var(--fs-label); }
 
   .title {
     margin: 0 var(--gutter) var(--sp-6);
@@ -98,8 +99,8 @@
   }
 
   @media (max-width: 680px) {
-    .sm { --logo: 32px; --gap: 40px; --name: 12px; }
-    .lg { --logo: 44px; --gap: 44px; --name: 13px; }
+    .sm { --logo: 32px; --gap: 40px; --name: var(--fs-label); }
+    .lg { --logo: 44px; --gap: 44px; --name: var(--fs-label); }
   }
   @media (prefers-reduced-motion: reduce) {
     .track { animation: none; }
