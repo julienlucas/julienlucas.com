@@ -87,7 +87,7 @@
   .highlight dt {
     font-family: var(--ff-mono);
     font-size: 10px;
-    font-weight: var(--fw-medium);
+    font-weight: var(--fw-bold);
     letter-spacing: var(--tr-label-wide);
     text-transform: uppercase;
     color: var(--fg-muted);
@@ -141,7 +141,7 @@
   .facts > div { padding: 14px 0; border-bottom: 1px solid var(--line); }
   .facts dt {
     margin-bottom: var(--sp-1);
-    font-family: var(--ff-mono); font-weight: var(--fw-medium);
+    font-family: var(--ff-mono); font-weight: var(--fw-bold);
     font-size: 10.5px;
     letter-spacing: var(--tr-label-wide);
     text-transform: uppercase;
@@ -169,7 +169,7 @@
     margin-bottom: 14px;
     font-family: var(--ff-mono);
     font-size: var(--fs-label);
-    font-weight: var(--fw-medium);
+    font-weight: var(--fw-bold);
     letter-spacing: var(--tr-label-wide);
     text-transform: uppercase;
     color: var(--fg-muted);

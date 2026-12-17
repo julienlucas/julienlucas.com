@@ -11,7 +11,7 @@
     flex-wrap: wrap;
     gap: 0 var(--sp-4);
     margin: 0 0 var(--sp-7);
-    font-family: var(--ff-mono); font-weight: var(--fw-semibold);
+    font-family: var(--ff-mono); font-weight: var(--fw-bold);
     font-size: 12px;
     letter-spacing: var(--tr-label-wide);
     text-transform: uppercase;
@@ -21,7 +21,7 @@
   .eyebrowLink, .eyebrowLink:visited { color: inherit; transition: opacity var(--dur) var(--ease); }
   .eyebrowLink::before { display: none; }
   .eyebrowLink:hover { opacity: .7; }
-  .eyebrowSep { margin-right: var(--sp-4); color: var(--fg-2); font-weight: var(--fw-semibold); }
+  .eyebrowSep { margin-right: var(--sp-4); color: var(--fg-2); font-weight: var(--fw-bold); }
 
   /* ─── Heading ───
      h1, h2, h3 et accroches : Newsreader (400), tracking -.025em,
@@ -60,11 +60,16 @@
     line-height: var(--lh-snug);
     letter-spacing: -.032em;
   }
+  /* Corps de texte : Poppins 400, 18px / 27px, #24244D, lissage antialiased
+     (reglages de seo-sans-migraine.fr). */
   .text-body {
-    font-family: var(--ff-sans);
+    font-family: var(--ff-body);
     font-size: var(--fs-body);
+    font-weight: 400;
     line-height: var(--lh-body);
-    letter-spacing: -.03em;
+    letter-spacing: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   .text-small { font-family: var(--ff-sans); font-size: var(--fs-small); line-height: 1.6; letter-spacing: -.022em; }
   .tone-default { color: var(--fg-body); }
@@ -87,7 +92,7 @@
     display: block;
     font-family: var(--ff-mono);
     font-size: var(--fs-label);
-    font-weight: var(--fw-medium);
+    font-weight: var(--fw-bold);
     letter-spacing: var(--tr-label-wide);
     text-transform: uppercase;
     color: var(--fg-muted);

@@ -13,6 +13,8 @@ export interface Offer {
   title: string;
   tagline: string;
   price: string;
+  /** Precisions sous le prix, en petites puces. */
+  priceNotes?: string[];
   body: string[];
   includes: string[];
   commitment: string;
@@ -45,6 +47,13 @@ export function OfferStack({
               <p className={s.price}>
                 <TodoText>{o.price}</TodoText>
               </p>
+              {o.priceNotes && (
+                <ul className={s.priceNotes}>
+                  {o.priceNotes.map((n) => (
+                    <li key={n}>{n}</li>
+                  ))}
+                </ul>
+              )}
             </div>
             <div className={s.right}>
               {o.body.map((p) => (

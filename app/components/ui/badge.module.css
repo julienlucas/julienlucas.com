@@ -16,20 +16,21 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 5px 11px;
+    /* 1px de plus en haut : les capitales de DM Sans tombent un peu haut. */
+    padding: 6px 11px 4px;
     border: 1px solid var(--line-strong);
     border-radius: var(--r-pill);
     background: transparent;
     font-family: var(--ff-mono);
     font-size: 10.5px;
-    font-weight: var(--fw-semibold);
+    font-weight: var(--fw-bold);
     letter-spacing: var(--tr-label);
     text-transform: uppercase;
     line-height: 1.2;
     color: var(--fg-2);
     white-space: nowrap;
   }
-  .dot { width: 7px; height: 7px; border-radius: var(--r-full); flex: none; }
+  .dot { width: 7px; height: 7px; margin-top: -2px; border-radius: var(--r-full); flex: none; }
   .badge[data-status="live"] .dot { background: var(--c-live); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-live) 18%, transparent); }
   .badge[data-status="beta"] .dot { background: var(--c-beta); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-beta) 20%, transparent); }
   .badge[data-status="paused"] .dot { background: var(--c-paused); }

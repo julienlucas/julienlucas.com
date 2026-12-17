@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import {
   Accent,
-  Badge,
   Button,
   ButtonGroup,
   ButtonText,
@@ -10,6 +9,7 @@ import {
   Eyebrow,
   Heading,
   OfferCard,
+  Pill,
   LogoTile,
   Section,
   Stack,
@@ -19,6 +19,8 @@ import {
 import { offerCards } from "@/app/content/home";
 import { caseStudies } from "./cases";
 import s from "./case.module.css";
+import { SmartImage } from "@/app/components/ui/smart-image";
+import BrandLogo from "@/app/components/brand-logo";
 
 export const metadata: Metadata = {
   title: "Études de cas | Julien Lucas",
@@ -26,12 +28,23 @@ export const metadata: Metadata = {
     "Des produits et systèmes IA mis en production : le contexte, l'approche, la stack et les résultats.",
 };
 
-/* Etude de cas mise en avant : pleine largeur, en tete de liste. */
-const FEATURED = "agentic-search";
+/* Deux etudes mises en avant, cote a cote en tete de liste ; les autres en dessous, par trois. */
+const FEATURED = ["prospable", "cvc-assistant"];
 const ordered = [
-  ...caseStudies.filter((c) => c.slug === FEATURED),
-  ...caseStudies.filter((c) => c.slug !== FEATURED),
+  ...FEATURED.map((slug) => caseStudies.find((c) => c.slug === slug)).filter(
+    (c): c is (typeof caseStudies)[number] => Boolean(c),
+  ),
+  ...caseStudies.filter((c) => !FEATURED.includes(c.slug)),
 ];
+
+/* Le nom est deja dans la vignette : le titre perd son prefixe « Nom : ». */
+const headline = (title: string, client: string) => {
+  const rest = title.startsWith(`${client} : `) ? title.slice(client.length + 3) : title;
+  return rest.charAt(0).toUpperCase() + rest.slice(1);
+};
+
+/* Visuel de chaque etude : celui de sa carte sur l'accueil (image ou panneau de couleur). */
+const visualOf = (slug: string) => offerCards.find((o) => o.caseHref === `/etudes-de-cas/${slug}`);
 
 export default function CaseStudiesPage() {
   return (
@@ -50,7 +63,7 @@ export default function CaseStudiesPage() {
                 chiffres mesurés à l&apos;appui.
               </Text>
               <ButtonGroup>
-                <Button href="#contact">Discuter de votre projet</Button>
+                <Button href="#contact">Prendre un rendez-vous</Button>
                 <Button href="#liste" variant="link">
                   Voir les études de cas
                 </Button>
@@ -73,22 +86,50 @@ export default function CaseStudiesPage() {
       <Section tone="paper" id="liste" className={s.listSection}>
       <ul className={s.indexList}>
         {ordered.map((c) => (
-          <li key={c.slug} className={c.slug === FEATURED ? s.featured : undefined}>
+          <li key={c.slug} className={FEATURED.includes(c.slug) ? s.featured : s.regular}>
             <Card
               href={`/etudes-de-cas/${c.slug}`}
               padding="lg"
               elevation="raised"
               className={s.indexCard}
             >
-              <Stack direction="row" align="center" gap={3} wrap>
-                {c.logo && <LogoTile src={c.logo.src} text={c.logo.text} bg={c.logo.bg} size={36} />}
-                <Heading level={2} size="h4" className={s.client}>
-                  {c.client}
-                </Heading>
-                <Badge>{c.kind ?? "Projet personnel"}</Badge>
-              </Stack>
+              {/* Vignette : image du projet (celle de sa carte d'accueil), nom et type dedans. */}
+              {(() => {
+                const v = visualOf(c.slug);
+                return (
+                  <div className={s.thumb} style={v?.panel ? { background: v.panel } : undefined}>
+                    {v?.cover && (
+                      <SmartImage
+                        src={v.cover.src}
+                        alt=""
+                        sizes="(max-width: 960px) 100vw, 50vw"
+                        quality={85}
+                        style={v.cover.position ? { objectPosition: v.cover.position } : undefined}
+                      />
+                    )}
+                    <span className={s.thumbKind}>
+                      <Pill>{c.kind ?? "Projet personnel"}</Pill>
+                    </span>
+                    <span className={s.thumbName}>
+                      {c.brand === "closechat" ? (
+                        // Closechat : son logo, le nom sur fond vert.
+                        <span role="img" aria-label={c.client}>
+                          <BrandLogo brand="closechat" />
+                        </span>
+                      ) : (
+                        <>
+                          {c.logo && <LogoTile src={c.logo.src} text={c.logo.text} bg={c.logo.bg} size={36} />}
+                          <Heading level={2} size="h4" className={s.thumbTitle}>
+                            {c.client}
+                          </Heading>
+                        </>
+                      )}
+                    </span>
+                  </div>
+                );
+              })()}
               <Heading level={3} size="h4">
-                {c.title}
+                {headline(c.title, c.client)}
               </Heading>
               <Text size="small" tone="secondary" className={s.indexSummary}>
                 {c.summary}
@@ -96,7 +137,7 @@ export default function CaseStudiesPage() {
               <StatRow
                 items={c.metrics}
                 variant="grid"
-                className={c.slug === FEATURED ? `${s.indexStats} ${s.featuredStats}` : s.indexStats}
+                className={s.indexStats}
               />
               <ButtonText className={s.indexCta}>Lire l&apos;étude de cas</ButtonText>
             </Card>

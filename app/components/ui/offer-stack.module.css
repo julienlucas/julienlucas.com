@@ -59,6 +59,16 @@
     letter-spacing: -.03em;
     color: var(--fg);
   }
+  .priceNotes {
+    margin: var(--sp-2) 0 0;
+    padding-left: 18px;
+    font-family: var(--ff-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--fg-2);
+  }
+  .priceNotes li { list-style: disc; }
+  .priceNotes li::marker { color: var(--link); }
 
   .right {
     display: flex;

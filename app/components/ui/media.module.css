@@ -52,6 +52,8 @@
     box-shadow: var(--shadow-2);
   }
   .shot img { display: block; width: 100%; height: auto; }
+  /* Cadre a format impose : l'image remplit le cadre, centree, bords rognes. */
+  .shotCrop img { height: 100%; object-fit: cover; object-position: center top; }
 
   /* ─── LinkRows ─── */
   .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }

@@ -7,6 +7,7 @@ import { Fragment, useEffect, useState } from "react";
 import clsx from "clsx";
 import ThemeToggle from "./theme-toggle";
 import s from "./navigation.module.css";
+import Image from "next/image";
 
 interface NavItem {
   href: string;
@@ -77,13 +78,16 @@ export default function Navigation() {
     <nav className={s.nav}>
       <div className={s.inner}>
         <Link href="/" className={s.logo} onClick={close}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img draggable={false}
+          <Image
+            draggable={false}
             src="/julienlucas.jpeg"
             alt="Julien Lucas"
             className={s.avatar}
             width={28}
             height={28}
+            sizes="28px"
+            quality={80}
+            loading="eager"
           />
           <span>
             julienlucas<span className={s.dot}>.</span>com

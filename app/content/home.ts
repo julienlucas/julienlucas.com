@@ -18,12 +18,15 @@ export interface Product {
   taglineStrong?: [string, string, string];
   audience: string;
   stats: { value: string; label: string }[];
-  site: { label: string; href: string };
+  /** Application publique ; absente pour une mission client. */
+  site?: { label: string; href: string };
   caseStudy: string;
   visual:
-    | { kind: "shot"; src: string; alt: string; width: number; height: number }
+    | { kind: "shot"; src: string; alt: string; width: number; height: number; ratio?: string }
     | { kind: "showcase" }
-    | { kind: "panel"; year: string };
+    | { kind: "panel"; year: string }
+    /** Panneau de couleur au nom du produit en Instrument Serif italique (comme sa carte). */
+    | { kind: "brand"; bg: string };
   card: {
     sub: string;
     desc: string;
@@ -31,7 +34,11 @@ export interface Product {
     /** Texte court de la carte sous le hero. */
     teaser: string;
     /** Visuel de la carte ; absent : panneau sombre au nom du produit. */
-    cover?: { src: string; alt: string };
+    cover?: { src: string; alt: string; position?: string };
+    /** Couleur de ce panneau (noir par defaut). */
+    panel?: string;
+    /** Nom du panneau en Instrument Serif italique (comme le logo Prospable). */
+    panelBrand?: boolean;
   };
 }
 
@@ -53,10 +60,31 @@ export const products: Product[] = [
     ],
     site: { label: "Voir l'application", href: "https://prospable.com" },
     caseStudy: "/etudes-de-cas/prospable",
-    visual: { kind: "shot", src: "/prospable-c.jpg", alt: "Tableau de bord Prospable", width: 2013, height: 1158 },
+    visual: { kind: "shot", src: "/prospable-c.jpg", alt: "Tableau de bord Prospable", width: 2013, height: 1158, ratio: "5/4" },
     card: { sub: "SaaS · Fondateurs et équipes B2B", desc: "Cold email IA", status: "live",
       teaser: "Prospection email et LinkedIn déclenchée par les signaux d'intention, messages écrits par l'IA selon le signal.",
       cover: { src: "/prospable-c.jpg", alt: "Tableau de bord Prospable" },
+    },
+  },
+  {
+    id: "produit-cvc-assistant",
+    tag: "Mission client · Agent RAG",
+    name: "CVC Assistant",
+    tile: { src: "/logos/cvc-assistant.svg", bg: "#3795af" },
+    title: "Agent dépannage RAG pour pompes à chaleur et autres",
+    titleAccent: "dépannage",
+    tagline:
+      "Un assistant pour les techniciens de terrain : ils décrivent la panne, l'agent cherche dans les notices constructeur et la fiche de la machine, suit le logigramme de diagnostic du fabricant et cite chaque source à la page près.",
+    audience: "Les techniciens de terrain qui dépannent des pompes à chaleur",
+    stats: [
+      { value: "94,5 % de réponses justes", label: "Avec la méthode de diagnostic en 5 phases" },
+      { value: "5 000 documents", label: "Indexation de notices, livres de référence, DTU et abaques" },
+    ],
+    caseStudy: "/etudes-de-cas/cvc-assistant",
+    visual: { kind: "shot", src: "/cvc.jpg", alt: "Couverture d'un guide constructeur de pompe à chaleur", width: 822, height: 1173 },
+    card: { sub: "Mission client", desc: "Mission client", status: "live",
+      teaser: "Un agent de dépannage pour techniciens CVC qui suit les logigrammes constructeur et cite la page exacte de la notice.",
+      cover: { src: "/cvc.jpg", alt: "Couverture d'un guide constructeur de pompe à chaleur", position: "center 18%" },
     },
   },
   {
@@ -67,12 +95,8 @@ export const products: Product[] = [
     tile: { src: "/logos/agentic-search.png", bg: "#ED3108" },
     title: "La recherche agentique sur vos données",
     titleAccent: "agentique",
-    tagline: "",
-    taglineStrong: [
-      "Un agent qui répond sur vos documents (PDF, rapports, contrats, Drive, Notion, Slack) en citant la page exacte. Plutôt que de lui servir des extraits découpés à l'avance, ",
-      "j'ai développé des outils de navigation que l'agent utilise lui-même",
-      " : relancer la recherche, ouvrir un document, lire la page entière, regarder le contexte autour. Serveur MCP et API REST.",
-    ],
+    tagline:
+      "Un agent qui répond sur vos documents (PDF, rapports, contrats, Drive, Notion, Slack) en citant la page exacte. Plutôt que de lui servir des extraits découpés à l'avance, j'ai développé des outils de navigation que l'agent utilise lui-même : relancer la recherche, ouvrir un document, lire la page entière, regarder le contexte autour. Serveur MCP et API REST.",
     audience: "Les équipes qui cherchent des réponses fiables dans leurs documents",
     stats: [
       { value: "88,1 % sur FinanceBench", label: "12 000 pages, 84 rapports indexés ensemble, 135 questions" },
@@ -80,10 +104,10 @@ export const products: Product[] = [
     ],
     site: { label: "Voir l'application", href: "https://agentic-search.cc" },
     caseStudy: "/etudes-de-cas/agentic-search",
-    visual: { kind: "shot", src: "/agentic-search.png", alt: "Chat Agentic Search avec réponse sourcée", width: 2039, height: 1238 },
+    visual: { kind: "shot", src: "/agentic-search.jpg", alt: "Chat Agentic Search avec réponse sourcée", width: 2039, height: 1238, ratio: "5/4" },
     card: { sub: "SaaS · MCP et API REST", desc: "RAG agentique", status: "beta",
       teaser: "Un agent qui navigue dans vos documents et répond en citant la page exacte. 88,1 % sur FinanceBench.",
-      cover: { src: "/agentic-search.png", alt: "Chat Agentic Search avec réponse sourcée" },
+      cover: { src: "/agentic-search.png", alt: "Agentic Search : une réponse sourcée à la page du rapport annuel AMD" },
     },
   },
   {
@@ -122,15 +146,17 @@ export const products: Product[] = [
     stats: [{ value: "Scoring BANT", label: "Scoring et gates avant toute prise de RDV" }],
     site: { label: "Voir l'application", href: "https://closechat.co" },
     caseStudy: "/etudes-de-cas/closechat",
-    visual: { kind: "panel", year: "2026" },
+    visual: { kind: "brand", bg: "#0d7a3e" },
     card: { sub: "SaaS · En pause", desc: "Agent commercial", status: "paused",
       teaser: "Un agent WhatsApp qui qualifie les leads dormants et pose le RDV quand l'intérêt est établi.",
+      panel: "#0d7a3e",
+      panelBrand: true,
     },
   },
 ];
 
-/* Cartes sous le hero : les quatre produits, puis les projets qui n'ont pas
-   de bloc produit (ils renvoient vers leur etude de cas). */
+/* Cartes sous le hero : une par produit (lien vers l'application, ou vers
+   l'etude de cas pour une mission client). */
 export interface OfferCard {
   key: string;
   name: string;
@@ -138,7 +164,12 @@ export interface OfferCard {
   teaser: string;
   /** Lien de l'image et du nom. */
   href: string;
-  cover?: { src: string; alt: string };
+  /** position : cadrage CSS de l'image (object-position), « 50% 0% » par defaut. */
+  cover?: { src: string; alt: string; position?: string };
+  /** Couleur du panneau du haut quand il n'y a pas d'image (noir par defaut). */
+  panel?: string;
+  /** Nom du panneau en Instrument Serif italique, comme le logo Prospable. */
+  panelBrand?: boolean;
   link: { label: string; href: string; external?: boolean };
   /** Etude de cas du projet (cartes du hero de /etudes-de-cas). */
   caseHref: string;
@@ -152,18 +183,14 @@ export const offerCards: OfferCard[] = [
     teaser: p.card.teaser,
     href: `#${p.id}`,
     cover: p.card.cover,
-    link: { label: p.site.label, href: p.site.href, external: true },
+    panel: p.card.panel,
+    panelBrand: p.card.panelBrand,
+    // Sans application publique (mission client), la carte renvoie a l'etude de cas.
+    link: p.site
+      ? { label: p.site.label, href: p.site.href, external: true }
+      : { label: "Voir l'étude de cas", href: p.caseStudy },
     caseHref: p.caseStudy,
   })),
-  {
-    key: "cvc-assistant",
-    name: "CVC Assistant",
-    pill: "Mission client",
-    teaser: "Un agent de dépannage pour techniciens CVC qui suit les logigrammes constructeur et cite la page exacte de la notice.",
-    href: "/etudes-de-cas/cvc-assistant",
-    link: { label: "Voir l'étude de cas", href: "/etudes-de-cas/cvc-assistant" },
-    caseHref: "/etudes-de-cas/cvc-assistant",
-  },
 ];
 
 export const careerTimeline: TimelineItem[][] = [
@@ -176,7 +203,7 @@ export const careerTimeline: TimelineItem[][] = [
     { label: "Total", period: "5 ans", total: true },
   ],
   [
-    { label: "DeepAgenticAI", logo: { src: "/logos/deepagentic.png" }, period: "2025" },
+    { label: "DeepAgenticAI", logo: { src: "/logos/deepagentic.jpg" }, period: "2025" },
   ],
 ];
 
@@ -190,7 +217,7 @@ export const certifications = [
     body: "Vision par ordinateur et architectures CNN, NLP, fine-tuning, optimisation de modèles, PyTorch Lightning et Optuna, déploiements ONNX et MLflow.",
   },
   {
-    logo: { src: "/ibm.svg", alt: "IBM", height: 32 },
+    logo: { src: "/ibm.svg", alt: "IBM", height: 29 },
     org: "Coursera × IBM",
     date: "juin 2025 — sept. 2025",
     title: "AI Engineering Professional Certificate",

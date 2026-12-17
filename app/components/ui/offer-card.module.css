@@ -27,6 +27,15 @@
     letter-spacing: -.02em;
     color: var(--c-white);
   }
+  /* Nom en Instrument Serif italique, la police du logo Prospable. */
+  .fallbackBrand {
+    font-family: var(--font-instrument), "Instrument Serif", serif;
+    font-size: 34px;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -.4px;
+  }
+  .compact .fallbackBrand { font-size: 28px; }
   .body {
     display: flex;
     flex: 1;
@@ -39,6 +48,8 @@
   }
   .main { display: flex; flex-direction: column; align-items: center; gap: 16px; }
   .head { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  /* Cartes de l'accueil (sous le hero) : titre un peu plus bas sous la pastille. */
+  .main > .head { gap: 10px; }
   .title {
     margin: 0;
     font-family: var(--ff-serif);

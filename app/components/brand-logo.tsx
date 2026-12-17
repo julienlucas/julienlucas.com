@@ -3,7 +3,7 @@ import s from "./brand-logo.module.css";
 /* Logos texte des produits, tels que sur leurs propres sites.
    Ce sont des identites de marque : leurs couleurs et polices sont
    volontairement hors des tokens du UI kit. */
-export type Brand = "prospable" | "agentic-search" | "shootingpro";
+export type Brand = "prospable" | "agentic-search" | "shootingpro" | "closechat";
 
 export default function BrandLogo({ brand }: { brand: Brand }) {
   if (brand === "prospable") {
@@ -14,6 +14,9 @@ export default function BrandLogo({ brand }: { brand: Brand }) {
         Prospable
       </span>
     );
+  }
+  if (brand === "closechat") {
+    return <span className={`${s.logo} ${s.closechat}`}>Closechat</span>;
   }
   if (brand === "agentic-search") {
     return (

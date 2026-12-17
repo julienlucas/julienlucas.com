@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import {
   Accent,
@@ -23,6 +24,9 @@ import {
 import BrandLogo from "@/app/components/brand-logo";
 import { caseStudies, getCaseStudy, otherProjects } from "../cases";
 import s from "../case.module.css";
+import { SmartImage } from "@/app/components/ui/smart-image";
+import ShootingproShowcase from "@/app/components/ui/shootingpro-showcase";
+import { ChatMock } from "../chat-mock";
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -41,10 +45,10 @@ export async function generateMetadata({
   };
 }
 
-const sections = [
+const sectionsBase = [
   { id: "contexte", label: "Contexte" },
   { id: "defi", label: "Le défi" },
-  { id: "approche", label: "Mon approche" },
+  { id: "approche", label: "Les actions" },
   { id: "resultats", label: "Résultats" },
   { id: "stack", label: "Stack technique" },
 ];
@@ -57,6 +61,40 @@ export default async function CaseStudyPage({
   const cs = getCaseStudy((await params).slug);
   if (!cs) notFound();
 
+  const sections = sectionsBase.map((sec) =>
+    sec.id === "contexte" && cs.contextLabel ? { ...sec, label: cs.contextLabel } : sec,
+  );
+
+  // Image a droite du hero : capture mobile (phone) ou capture d'ecran (visual).
+  const heroShot = !cs.phone && cs.visual ? cs.visual : null;
+  const heroShowcase = !cs.phone && !heroShot && cs.showcase === "shootingpro";
+  const heroChat = !cs.phone && !heroShot && !heroShowcase ? cs.chat : undefined;
+  const sideImage = Boolean(cs.phone || heroShot || heroShowcase || heroChat);
+
+  const facts = (
+    <FactList
+      className={sideImage ? s.factsGrid : undefined}
+      items={cs.facts.map((f) => ({
+        label: f.label,
+        value:
+          f.label === "Expertises" ? (
+            <ul className={s.skills}>
+              {f.value.split(" · ").map((skill) => (
+                <li key={skill} className={s.skill}>
+                  <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                    <path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <TodoText>{f.value}</TodoText>
+          ),
+      }))}
+    />
+  );
+
   return (
     <>
       {/* ─────────────────────  HERO  ───────────────────── */}
@@ -65,7 +103,15 @@ export default async function CaseStudyPage({
           Toutes les études de cas
         </Button>
 
-        <div className={s.heroGrid}>
+        <div
+          className={
+            cs.phone || heroChat
+              ? `${s.heroGrid} ${s.heroGridPhone}`
+              : heroShot || heroShowcase
+                ? `${s.heroGrid} ${s.heroGridShot}`
+                : s.heroGrid
+          }
+        >
           <Stack gap={5}>
             <Stack direction="row" align="center" gap={4} wrap>
               {cs.brand ? (
@@ -78,7 +124,7 @@ export default async function CaseStudyPage({
                   </Heading>
                 </>
               )}
-              <Badge status={cs.statusTone ?? "live"}>{cs.status}</Badge>
+              <Badge status={cs.statusTone ?? "live"} className={s.statusBadge}>{cs.status}</Badge>
             </Stack>
             <Heading level={1} size="h3" className={s.title}>
               {accentize(cs.title, cs.titleAccent)}
@@ -95,14 +141,32 @@ export default async function CaseStudyPage({
                 ))}
               </ButtonGroup>
             )}
+            {sideImage && facts}
           </Stack>
 
-          <FactList
-            items={cs.facts.map((f) => ({
-              label: f.label,
-              value: <TodoText>{f.value}</TodoText>,
-            }))}
-          />
+          {cs.phone ? (
+            <figure className={s.phone}>
+              <div className={s.phoneFrame}>
+                <SmartImage src={cs.phone.src} alt={cs.phone.alt} sizes="340px" quality={85} priority />
+              </div>
+            </figure>
+          ) : heroShot ? (
+            <figure className={s.heroShot}>
+              <SmartImage src={heroShot.src} alt={heroShot.alt} sizes="(max-width: 960px) 100vw, 45vw" quality={85} priority />
+            </figure>
+          ) : heroChat ? (
+            <figure className={s.phone}>
+              <div className={s.phoneFrame}>
+                <ChatMock chat={heroChat} />
+              </div>
+            </figure>
+          ) : heroShowcase ? (
+            <div className={s.heroShowcase}>
+              <ShootingproShowcase />
+            </div>
+          ) : (
+            facts
+          )}
         </div>
 
         <Label as="h2" className={s.metricsLabel}>
@@ -110,15 +174,9 @@ export default async function CaseStudyPage({
         </Label>
         <MetricGrid items={cs.metrics} columns={4} />
 
-        {cs.visual && (
+        {cs.visual && !heroShot && (
           <figure className={s.visual}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img draggable={false}
-              src={cs.visual.src}
-              alt={cs.visual.alt}
-              width={cs.visual.width}
-              height={cs.visual.height}
-            />
+            <SmartImage src={cs.visual.src} alt={cs.visual.alt} sizes="(max-width: 1320px) 100vw, 1200px" quality={85} />
           </figure>
         )}
       </Section>
@@ -127,7 +185,7 @@ export default async function CaseStudyPage({
       <Section tone="soft">
         <div className={s.layout}>
           <nav className={s.toc} aria-label="Sommaire">
-            <Label>Sommaire</Label>
+            <Label className={s.tocLabel}>Sommaire</Label>
             <ol>
               {sections.map((sec, i) => (
                 <li key={sec.id}>
@@ -143,7 +201,7 @@ export default async function CaseStudyPage({
           <div className={s.content}>
             <section id="contexte" className={s.block}>
               <Heading level={2} size="h3">
-                <Accent>Contexte</Accent>
+                {cs.contextLabel ? accentize(cs.contextLabel, "État des lieux") : <Accent>Contexte</Accent>}
               </Heading>
               {cs.context.map((p, i) => (
                 <Text key={p} dropcap={i === 0}>
@@ -161,13 +219,26 @@ export default async function CaseStudyPage({
 
             <section id="approche" className={s.block}>
               <Heading level={2} size="h3">
-                Mon <Accent>approche</Accent>
+                Les <Accent>actions</Accent>
               </Heading>
-              {cs.approach.map((a) => (
-                <Text key={a.lead}>
-                  <strong>{a.lead}</strong> <TodoText>{a.body}</TodoText>
-                </Text>
-              ))}
+              <div className={s.prose}>
+                {cs.approach.map((a, i) => (
+                  <Fragment key={a.lead}>
+                    {a.image && (
+                      <figure className={`${s.inlineShot} ${a.image.side === "left" ? s.shotLeft : s.shotRight}`}>
+                        <div className={s.shotFrame}>
+                          <SmartImage src={a.image.src} alt={a.image.alt} sizes="240px" quality={85} />
+                        </div>
+                        {a.image.caption && <figcaption className={s.shotCaption}>{a.image.caption}</figcaption>}
+                      </figure>
+                    )}
+                    <Text>
+                      <span className={s.actionNum} aria-hidden="true">{i + 1}</span>
+                      <strong>{a.lead}</strong> <TodoText>{a.body}</TodoText>
+                    </Text>
+                  </Fragment>
+                ))}
+              </div>
             </section>
 
             <section id="resultats" className={s.block}>
@@ -175,8 +246,15 @@ export default async function CaseStudyPage({
                 <Accent>Résultats</Accent>
               </Heading>
               <List
+                className={s.resultsList}
                 marker="check"
-                items={cs.results.map((r) => <TodoText key={r}>{r}</TodoText>)}
+                items={cs.results.map((r) => (
+                  <Fragment key={r}>
+                    {r.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+                      i % 2 ? <strong key={i}>{part}</strong> : <TodoText key={i}>{part}</TodoText>,
+                    )}
+                  </Fragment>
+                ))}
               />
             </section>
 
@@ -188,17 +266,21 @@ export default async function CaseStudyPage({
               <Heading level={2} size="h3">
                 Stack <Accent>technique</Accent>
               </Heading>
-              <TagList items={cs.stack.map((t) => <TodoText key={t}>{t}</TodoText>)} />
+              <TagList className={s.stackTags} items={cs.stack.map((t) => <TodoText key={t}>{t}</TodoText>)} />
             </section>
 
             <div className={s.author}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img draggable={false} src="/julienlucas.jpeg" alt="Julien Lucas" width={64} height={64} />
+              <SmartImage src="/julienlucas.jpeg" alt="Julien Lucas" sizes="64px" />
               <Stack gap={1}>
-                <Label>Conçu et construit par</Label>
+                <Label className={s.tocLabel}>Conçu et construit par</Label>
                 <Heading level={3} size="h4">
                   Julien Lucas
                 </Heading>
+                <span className={s.studio}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img draggable={false} src="/logos/deepagentic.jpg" alt="" width={16} height={16} />
+                  DeepAgenticAI
+                </span>
                 <Text size="small" tone="secondary">
                   AI Engineer · Fullstack
                 </Text>

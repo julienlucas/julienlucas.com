@@ -60,7 +60,7 @@ export default function MethodePage() {
                 l&apos;autre.
               </Text>
               <ButtonGroup>
-                <Button href="#contact">Discuter de votre projet</Button>
+                <Button href="#contact">Prendre un rendez-vous</Button>
                 <Button href="#offre" variant="link">
                   Voir mon offre
                 </Button>

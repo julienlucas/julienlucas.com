@@ -24,7 +24,7 @@ export default function SiteFooter() {
           <div className={s.identity}>
             <span className={s.company}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img draggable={false} src="/logos/deepagentic.png" alt="" width={32} height={32} />
+              <img draggable={false} src="/logos/deepagentic.jpg" alt="" width={32} height={32} />
               Julien Lucas · DeepAgenticAI
             </span>
             <Heading level={2} size="h3">
@@ -35,7 +35,7 @@ export default function SiteFooter() {
               <div className={s.projectTop}>
                 <span className={s.projectLogo}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img draggable={false} src="/logos/deepagentic.png" alt="" width={22} height={22} />
+                  <img draggable={false} src="/logos/deepagentic.jpg" alt="" width={22} height={22} />
                   DeepAgenticAI
                 </span>
                 <p className={s.projectTitle}>Développer un système agentique</p>
@@ -60,7 +60,7 @@ export default function SiteFooter() {
         <div className={s.grid}>
           <div className={s.col}>
             <h5>Explorer</h5>
-            <Link href="/methode">Ma méthode</Link>
+            <Link href="/methode">Ma méthode et mon offre</Link>
             <Link href="/etudes-de-cas">Études de cas</Link>
             <Link href="/#parcours">Parcours</Link>
           </div>
@@ -78,7 +78,11 @@ export default function SiteFooter() {
 
         <div className={s.bottom}>
           <div>© {new Date().getFullYear()} Julien Lucas · DeepAgenticAI · Avignon</div>
-          <div>Tous droits réservés</div>
+          <div className={s.legal}>
+            <Link href="/mentions-legales">Mentions légales</Link>
+            <Link href="/politique-donnees">Politique de données</Link>
+            <span>Tous droits réservés</span>
+          </div>
         </div>
       </div>
     </footer>

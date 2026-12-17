@@ -2,6 +2,7 @@ import clsx from "clsx";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import s from "./media.module.css";
+import { SmartImage } from "./smart-image";
 
 /* ─── Figure : photo du site (noir et blanc) avec legende mono ─── */
 interface FigureProps {
@@ -16,6 +17,10 @@ interface FigureProps {
   captionInside?: boolean;
   /** Coin de la legende posee sur l'image. */
   captionAt?: "bottom-left" | "bottom-right";
+  /** Image visible au chargement (LCP) : chargee tout de suite. */
+  priority?: boolean;
+  /** Largeur affichee, pour servir la bonne taille. */
+  sizes?: string;
   className?: string;
 }
 
@@ -27,12 +32,13 @@ export function Figure({
   colorOnHover = false,
   captionInside = false,
   captionAt = "bottom-left",
+  priority = false,
+  sizes = "(max-width: 960px) 100vw, 50vw",
   className,
 }: FigureProps) {
   return (
     <figure className={clsx(s.figure, ratio === "fill" && s.fill, colorOnHover && s.hoverColor, className)}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img draggable={false} src={src} alt={alt} style={ratio === "fill" ? undefined : { aspectRatio: ratio }} loading="lazy" />
+      <SmartImage src={src} alt={alt} sizes={sizes} priority={priority} style={ratio === "fill" ? undefined : { aspectRatio: ratio }} />
       {caption && (
         <figcaption className={captionInside ? clsx(s.captionInside, captionAt === "bottom-right" && s.captionRight) : s.caption}>
           {caption}
@@ -43,11 +49,24 @@ export function Figure({
 }
 
 /* ─── Shot : capture d'ecran produit dans un cadre ─── */
-export function Shot({ src, alt, width, height }: { src: string; alt: string; width: number; height: number }) {
+export function Shot({
+  src,
+  alt,
+  ratio,
+  sizes = "(max-width: 960px) 100vw, 50vw",
+}: {
+  src: string;
+  alt: string;
+  /** Dimensions intrinseques : lues dans app/content/image-sizes.ts, gardees pour compatibilite. */
+  width?: number;
+  height?: number;
+  /** Format impose au cadre (ex. « 4/3 ») : l'image est recadree, bords rognes. */
+  ratio?: string;
+  sizes?: string;
+}) {
   return (
-    <div className={s.shot}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img draggable={false} src={src} alt={alt} width={width} height={height} loading="lazy" />
+    <div className={clsx(s.shot, ratio && s.shotCrop)} style={ratio ? { aspectRatio: ratio } : undefined}>
+      <SmartImage src={src} alt={alt} sizes={sizes} quality={85} />
     </div>
   );
 }

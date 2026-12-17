@@ -49,14 +49,14 @@ export default function Home() {
               </Heading>
               <span className={s.company}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img draggable={false} src="/logos/deepagentic.png" alt="" width={32} height={32} />
+                <img draggable={false} src="/logos/deepagentic.jpg" alt="" width={32} height={32} />
                 DeepAgentic
               </span>
               <PillList variant="outline" items={["IA appliquée", "Fullstack", "Spécialisé agents IA et RAG"]} />
               <Text size="lead" tone="secondary" className={s.tagline}>
-                Cinq ans d&apos;ingénierie front/fullstack en startups/scaleups.
+                Cinq ans d&apos;ingénierie front/fullstack en startups et scaleups.
                 Aujourd&apos;hui je construis des systèmes IA de la R&amp;D,
-                jusqu&apos;à la prod et à l&apos;échelle. Quatre systèmes IA en production déjà.
+                jusqu&apos;à la prod et à l&apos;échelle. Cinq systèmes IA en production déjà.
               </Text>
               <ButtonGroup>
                 <Button href="#contact">Discuter d&apos;un projet</Button>
@@ -69,6 +69,8 @@ export default function Home() {
               caption="Julien Lucas · salut maman"
               captionInside
               captionAt="bottom-right"
+              priority
+              sizes="(max-width: 960px) 100vw, 40vw"
               className={s.portrait}
             />
           </div>
@@ -99,12 +101,11 @@ export default function Home() {
         <Eyebrow items={["Partie I", "Mes produits"]} />
         <Stack gap={5} className={s.productsHead}>
           <Heading level={2} dot>
-            Quatre produits IA <Accent>développés</Accent>
+            Cinq produits IA <Accent>développés</Accent>
           </Heading>
           <Text tone="secondary" className="kit-measure-text">
-            Chacun est parti d&apos;un problème que j&apos;avais sous les yeux —
-            modèle, back, front, paiement, monitoring. Construits seul, de bout
-            en bout.
+            Mes projets personnels et missions clients — système IA, back, front, paiement, évaluation de confiance IA aux points
+            clés. Construits seul, de bout en bout.
           </Text>
         </Stack>
 
@@ -136,17 +137,30 @@ export default function Home() {
               <StatRow items={p.stats} className={s.productStats} />
               <ButtonGroup>
                 <Button href={p.caseStudy}>Voir l&apos;étude de cas</Button>
-                <Button href={p.site.href} external variant="link">
-                  {p.site.label}
-                </Button>
+                {p.site && (
+                  <Button href={p.site.href} external variant="link">
+                    {p.site.label}
+                  </Button>
+                )}
               </ButtonGroup>
             </Stack>
 
             <div className={s.productVisual}>
               {p.visual.kind === "shot" && (
-                <Shot src={p.visual.src} alt={p.visual.alt} width={p.visual.width} height={p.visual.height} />
+                <Shot
+                  src={p.visual.src}
+                  alt={p.visual.alt}
+                  width={p.visual.width}
+                  height={p.visual.height}
+                  ratio={p.visual.ratio}
+                />
               )}
               {p.visual.kind === "showcase" && <ShootingproShowcase />}
+              {p.visual.kind === "brand" && (
+                <div className={s.productBrand} style={{ background: p.visual.bg }}>
+                  {p.name}
+                </div>
+              )}
               {p.visual.kind === "panel" && (
                 <Panel tone="accent" className={s.productPanel}>
                   <Label>

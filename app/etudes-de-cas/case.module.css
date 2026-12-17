@@ -10,13 +10,143 @@
   gap: 40px clamp(40px, 6vw, 96px);
   align-items: start;
 }
+/* Variante avec capture mobile : texte + fiche a gauche, telephone a droite. */
+.heroGridPhone {
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 26vw, 340px);
+  align-items: center;
+}
+.factsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--sp-6);
+  margin-top: var(--sp-3);
+}
+/* Le dernier libelle seul sur sa rangee prend toute la largeur. */
+.factsGrid > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.phone { margin: 0; justify-self: end; width: 100%; }
+/* Variante capture d'ecran : texte + fiche a gauche, capture a droite, legerement inclinee comme le telephone. */
+.heroGridShot {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+}
+.heroShot {
+  overflow: hidden;
+  margin: 0;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow:
+    0 40px 80px -20px rgba(10, 10, 10, .3),
+    0 12px 28px rgba(10, 10, 10, .1);
+  transform: rotate(1.5deg);
+}
+.heroShot img { display: block; width: 100%; height: auto; }
+/* Bloc avant / apres de l'accueil (Shootingpro), meme inclinaison que les captures. */
+.heroShowcase { transform: rotate(1.5deg); }
+.phoneFrame {
+  position: relative;
+  padding: 10px;
+  border-radius: 48px;
+  background: var(--c-ink, #0a0a0a);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, .06) inset,
+    0 40px 80px -20px rgba(10, 10, 10, .35),
+    0 12px 28px rgba(10, 10, 10, .12);
+  transform: rotate(2deg);
+}
+.phoneFrame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 38px;
+}
+/* Fiche : expertises en badges, coche accent devant chaque libelle. */
+.skills { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 4px 0 0; padding: 0; list-style: none; }
+.skill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.skill svg { flex: none; color: var(--link); }
+/* Resultats : puces en bleu, un cran plus grosses et plus grasses. */
+.resultsList li { font-size: 20px; font-weight: var(--fw-medium); color: var(--link); }
+/* Seul le resultat qui compte est en gras. */
+.resultsList li strong { font-weight: 800; color: var(--link); }
+.resultsList li { padding-left: 44px; }
+/* Rond bleu, et coche aux angles vifs qui deborde du rond en haut a droite. */
+.resultsList li::before {
+  content: "";
+  top: calc(var(--sp-4) + 3px);
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-full);
+  background: var(--link);
+}
+.resultsList li::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--sp-4) + 6px);
+  left: 3px;
+  width: 20px;
+  height: 17px;
+  background: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22'%3E%3Cpath d='M2 12.5 9 19 24 2' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22'%3E%3Cpath d='M2 12.5 9 19 24 2' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* Approche : texte en flux normal pour que les captures mobiles flottent. */
+.prose { display: flow-root; }
+/* Numero de l'action : rond bleu en tete de paragraphe. */
+.actionNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 10px;
+  border-radius: var(--r-full);
+  background: var(--link);
+  font-family: var(--ff-sans);
+  font-size: 14px;
+  font-weight: var(--fw-bold, 700);
+  line-height: 1;
+  color: var(--surface);
+  vertical-align: 2px;
+}
+.prose > p { margin: 0 0 var(--sp-5); }
+.prose > p:last-child { margin-bottom: 0; }
+.inlineShot {
+  clear: both;
+  width: 230px;
+  margin: 6px 0 var(--sp-5);
+}
+.shotFrame {
+  padding: 7px;
+  border-radius: 34px;
+  background: var(--c-ink, #0a0a0a);
+  box-shadow: 0 24px 50px -16px rgba(10, 10, 10, .3), 0 6px 16px rgba(10, 10, 10, .08);
+}
+.shotCaption { margin-top: 12px; font-size: 14px; line-height: 1.4; text-align: center; color: var(--fg-2); }
+.inlineShot img { display: block; width: 100%; height: auto; border-radius: 27px; }
+.shotLeft { float: left; margin-right: clamp(24px, 3vw, 40px); }
+.shotRight { float: right; margin-left: clamp(24px, 3vw, 40px); }
 .client { font-size: 17px; }
+/* Fiche du hero : libelles (Type, Role, Periode...) en gras. */
+.heroGrid dt { font-weight: var(--fw-bold); }
+.statusBadge { color: color-mix(in srgb, var(--fg-muted) 65%, var(--fg-2)); }
 .title { max-width: 22ch; }
 .lede { max-width: 62ch; }
 /* Page liste : corps de texte des cartes un cran au-dessus (resume 15 -> 16.5px, legendes 13.5 -> 15px). */
 .indexSummary { font-size: 16.5px; }
 .indexStats [class*="statLabel"] { font-size: 15px; }
-.metricsLabel { margin: clamp(56px, 7vw, 96px) 0 18px; }
+/* Badges de la stack technique en gras. */
+.stackTags span { font-weight: var(--fw-bold); }
+.metricsLabel { margin: clamp(56px, 7vw, 96px) 0 18px; font-weight: var(--fw-bold); }
 .visual {
   overflow: hidden;
   margin: clamp(40px, 5vw, 72px) 0 0;
@@ -29,7 +159,7 @@
 /* ─── Detail : corps (sommaire colle + texte) ─── */
 .layout {
   display: grid;
-  grid-template-columns: 220px minmax(0, 760px);
+  grid-template-columns: 240px minmax(0, 760px);
   gap: clamp(40px, 7vw, 120px);
 }
 .toc { position: sticky; top: 96px; align-self: start; }
@@ -39,16 +169,20 @@
   gap: var(--sp-3);
   padding: 6px 0;
   font-family: var(--ff-sans);
-  font-size: 15px;
+  font-size: 17px;
   font-weight: var(--fw-medium);
   color: var(--fg-2);
 }
 .toc a::before { display: none; }
-.toc a span { padding-top: 3px; font-family: var(--ff-mono); font-weight: var(--fw-medium); font-size: 11px; color: var(--link); }
+.tocLabel { font-weight: var(--fw-bold); }
+/* Numeros a largeur fixe : chaque intitule demarre au meme endroit. */
+.toc a span { flex: none; width: 18px; padding-top: 4px; font-family: var(--ff-mono); font-weight: var(--fw-medium); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--link); }
 .toc a:hover { color: var(--link); }
 
 .content { display: flex; flex-direction: column; gap: clamp(56px, 6vw, 88px); }
 .block { display: flex; flex-direction: column; gap: var(--sp-5); scroll-margin-top: 96px; }
+/* Titres de section sur une ligne : pas de largeur max en caracteres. */
+.block > h2 { max-width: none; }
 
 .author {
   display: flex;
@@ -57,10 +191,13 @@
   padding-top: 28px;
   border-top: 1px solid var(--line-strong);
 }
-.author img { width: 64px; height: 64px; border-radius: var(--r-full); object-fit: cover; flex: none; }
+.author > img { width: 64px; height: 64px; border-radius: var(--r-full); object-fit: cover; flex: none; }
+/* DeepAgenticAI en petit, sous le nom. */
+.studio { display: inline-flex; align-items: center; gap: 6px; margin-top: -5px; font-family: var(--ff-sans); font-size: 14px; font-weight: var(--fw-semibold); color: var(--fg); }
+.studio img { width: 16px; height: 16px; border-radius: 4px; flex: none; }
 
 /* ─── Detail : autres projets ─── */
-.relatedLabel { margin-bottom: 20px; }
+.relatedLabel { margin-bottom: 20px; font-weight: var(--fw-bold); }
 .related { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .related a {
   display: grid;
@@ -123,10 +260,10 @@
 }
 .deckItem > * { box-shadow: 0 14px 40px rgba(10, 10, 10, .12), 0 2px 6px rgba(10, 10, 10, .05); }
 .deckItem:nth-child(1) { top: 0;   left: 2%;  transform: rotate(-6deg); z-index: 1; }
-.deckItem:nth-child(2) { top: 3%;  right: 2%; transform: rotate(5deg);  z-index: 2; }
+.deckItem:nth-child(2) { top: 3%;  right: 16%; transform: rotate(5deg);  z-index: 2; }
 .deckItem:nth-child(3) { top: 26%; left: 30%; transform: rotate(-2deg); z-index: 3; }
 .deckItem:nth-child(4) { top: 50%; left: 0;   transform: rotate(4deg);  z-index: 4; }
-.deckItem:nth-child(5) { top: 52%; right: 0;  transform: rotate(-5deg); z-index: 5; }
+.deckItem:nth-child(5) { top: 52%; right: 14%; transform: rotate(-5deg); z-index: 5; }
 .deckItem:hover { z-index: 6; transform: rotate(0deg) translateY(-6px); }
 .listSection { padding-top: 0; scroll-margin-top: 80px; }
 /* Page liste : apparition en fondu seul, sans montee de 20px (hero et liste). */
@@ -138,30 +275,67 @@
   .deck { height: 660px; max-width: 560px; width: 100%; justify-self: center; }
 }
 
+/* Grille sur 6 colonnes : les deux etudes mises en avant en prennent 3,
+   les autres 2 (trois par rangee). */
 .indexList {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 20px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.indexCard { height: 100%; gap: var(--sp-4); border: none; }
+.indexCard { --pad: clamp(26px, 2.8vw, 40px); height: 100%; gap: var(--sp-4); overflow: hidden; border: none; padding: var(--pad); }
+/* Vignette pleine largeur en haut de carte : image recadree, degrade sombre
+   en bas pour lire le nom, type de projet en haut a gauche. */
+.thumb {
+  position: relative;
+  height: 200px;
+  margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) var(--sp-2);
+  overflow: hidden;
+  background: var(--c-ink);
+}
+.featured .thumb { height: 260px; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .5s var(--ease); }
+.indexCard:hover .thumb img { transform: scale(1.03); }
+.thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0) 35%, rgba(10, 10, 10, .72) 100%);
+  pointer-events: none;
+}
+.thumbKind { position: absolute; top: 16px; left: 18px; z-index: 1; }
+.thumbName {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.thumbTitle { color: var(--c-white); font-size: 22px; }
 .indexCta { margin-top: auto; }
-/* Carte mise en avant : toute la largeur, chiffres sur une seule rangee. */
-.featured { grid-column: 1 / -1; }
-.featuredStats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.featured { grid-column: span 3; }
+.regular { grid-column: span 2; }
 
 @media (max-width: 1180px) {
-  .indexList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .regular { grid-column: span 3; }
 }
+
 @media (max-width: 960px) {
-  .featuredStats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .heroGrid, .layout { grid-template-columns: minmax(0, 1fr); }
+  .phone { justify-self: center; max-width: 300px; }
+  .heroShot, .heroShowcase { transform: none; }
   .toc { display: none; }
   .indexList { grid-template-columns: 1fr; }
+  .featured, .regular { grid-column: auto; }
 }
 @media (max-width: 600px) {
+  .inlineShot { float: none; width: min(240px, 70%); margin: var(--sp-2) auto var(--sp-5); }
+  .factsGrid { grid-template-columns: minmax(0, 1fr); }
   .related a { grid-template-columns: minmax(0, 1fr) auto; }
   .related a > p { grid-column: 1; }
   .relatedArrow { grid-row: 1; grid-column: 2; }

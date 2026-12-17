@@ -22,6 +22,19 @@
   }
   .prospable img { width: 23px; height: 19px; }
 
+  /* Closechat : le nom en Instrument Serif italique blanc sur son vert de marque. */
+  .closechat {
+    padding: 4px 13px 5px;
+    border-radius: 4px;
+    background: #0d7a3e;
+    color: #FFFFFF;
+    font-family: var(--font-instrument), "Instrument Serif", serif;
+    font-size: 24px;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -.01em;
+  }
+
   /* Agentic Search : carre « As » orange + sans / serif italique. */
   .agentic {
     gap: .35em;

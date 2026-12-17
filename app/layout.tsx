@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 // En premier : globals.css fixe l'ordre des calques CSS (site-base < kit)
 // avant que le CSS d'un composant ne soit lu.
 import "./globals.css";
-import { DM_Sans, Instrument_Serif, Newsreader } from "next/font/google";
+import { DM_Sans, Instrument_Serif, Newsreader, Poppins } from "next/font/google";
 import Navigation from "./components/ui/navigation";
 import SideNav from "./components/ui/side-nav";
 import SiteFooter from "./components/ui/site-footer";
@@ -21,12 +21,23 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+// Corps de texte : Poppins, repris de seo-sans-migraine.fr.
+const poppins = Poppins({
+  variable: "--font-poppins",
+  subsets: ["latin"],
+  // 400 pour le texte, 700 pour le gras (<strong>) : la graisse 600 n'est jamais utilisee.
+  weight: ["400", "700"],
+  display: "swap",
+});
+
 const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument",
   subsets: ["latin"],
   weight: ["400"],
   style: ["italic"],
   display: "swap",
+  // Seulement pour le nom Prospable : pas prechargee, elle ne retarde pas la page.
+  preload: false,
 });
 
 const newsreader = Newsreader({
@@ -92,7 +103,7 @@ const jsonLd = {
     "@type": "Organization",
     name: "DeepAgentic",
     url: "https://www.julienlucas.com",
-    logo: "https://www.julienlucas.com/logos/deepagentic.png",
+    logo: "https://www.julienlucas.com/logos/deepagentic.jpg",
     sameAs: ["https://www.deepagenticai.co"],
     founder: { "@type": "Person", name: "Julien Lucas" },
   },
@@ -110,7 +121,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${dmSans.variable} ${newsreader.variable} ${instrumentSerif.variable}`}
+      className={`${dmSans.variable} ${poppins.variable} ${newsreader.variable} ${instrumentSerif.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -130,7 +141,7 @@ export default function RootLayout({
         <Script
           async
           src={`https://www.googletagmanager.com/gtag/js?id=G-LZL71FQRRE`}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         <Script
           id="gtag-init"
@@ -144,7 +155,7 @@ export default function RootLayout({
           });
         `,
           }}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         <SmoothScroll>
           <Navigation />

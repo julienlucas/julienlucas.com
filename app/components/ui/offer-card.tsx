@@ -3,6 +3,7 @@ import clsx from "clsx";
 import type { OfferCard as OfferCardData } from "@/app/content/home";
 import { Pill } from "./badge";
 import s from "./offer-card.module.css";
+import { SmartImage } from "@/app/components/ui/smart-image";
 
 /* Carte projet (calquee sur amandinebart.fr) : visuel, pastille, nom, texte
    court et lien. Accueil : lien en bas. Hero de /etudes-de-cas : variante
@@ -18,10 +19,20 @@ export function OfferCard({
   className?: string;
 }) {
   const media = card.cover ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img draggable={false} src={card.cover.src} alt="" loading="lazy" />
+    <SmartImage
+      src={card.cover.src}
+      alt=""
+      sizes="(max-width: 600px) 100vw, 360px"
+      quality={85}
+      style={card.cover.position ? { objectPosition: card.cover.position } : undefined}
+    />
   ) : (
-    <span className={s.fallback}>{card.name}</span>
+    <span
+      className={clsx(s.fallback, card.panelBrand && s.fallbackBrand)}
+      style={card.panel ? { background: card.panel } : undefined}
+    >
+      {card.name}
+    </span>
   );
 
   if (compact) {

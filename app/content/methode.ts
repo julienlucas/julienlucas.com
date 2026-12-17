@@ -124,7 +124,8 @@ export const offer = {
   stage: "Mission",
   title: "Stratégie & plateforme IA de bout en bout",
   tagline: "Le conseil et la construction, dans une même mission.",
-  price: "À partir de 5 000 € TTC par mois",
+  price: "À partir de 5 000 € TTC selon le projet",
+  priceNotes: ["Un POC en 15 jours", "Ou un projet découpé en lots"],
   body: [
     "Je cadre avec vous la stratégie IA, puis je conçois et je mets en production la plateforme, intégrée à vos outils et à vos données.",
   ],
@@ -138,6 +139,6 @@ export const offer = {
     "Optimisation des coûts IA : routage de modèles, caching, architecture IA à bas coûts",
   ],
   commitment: "une plateforme qui vous appartient : code, prompts, évaluations et infrastructure dans vos comptes.",
-  cta: "Discuter de votre projet",
+  cta: "Prendre un rendez-vous",
   href: "#contact",
 };

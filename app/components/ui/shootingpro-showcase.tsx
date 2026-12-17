@@ -1,5 +1,6 @@
 import { ArrowDown } from "lucide-react";
 import s from "./shootingpro-showcase.module.css";
+import { SmartImage } from "@/app/components/ui/smart-image";
 
 /**
  * Avant / après Shootingpro : les selfies amateur fournis en entrée, puis les
@@ -19,8 +20,7 @@ export default function ShootingproShowcase() {
         </span>
         <span className={s.thumbs}>
           {sources.map((src) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img draggable={false} key={src} src={src} alt="" aria-hidden="true" />
+            <SmartImage key={src} src={src} alt="" aria-hidden sizes="64px" />
           ))}
         </span>
         <span className={s.arrow} aria-hidden="true">
@@ -34,9 +34,9 @@ export default function ShootingproShowcase() {
 
       <div className={s.gen}>
         {rendus.map((src, i) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img draggable={false}
+          <SmartImage
             key={src}
+            sizes="(max-width: 960px) 50vw, 240px"
             src={src}
             alt={
               i === 0

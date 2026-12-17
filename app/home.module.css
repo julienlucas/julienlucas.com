@@ -78,11 +78,9 @@
 /* ─── II. Produits ─── */
 /* Texte sous « Pour qui est-ce » : un cran au-dessus du Highlight par defaut (17px). */
 .audience dd { font-size: 18px; }
-/* Numero et label des blocs produit : meme graisse que les surtitres (600). */
-.productTag > * { font-weight: var(--fw-semibold); }
-/* Pareil pour « Pour qui est-ce » et les legendes des chiffres. */
-.audience dt,
-.productStats [class*="statLabel"] { font-weight: var(--fw-semibold); }
+/* Numero et label des blocs produit : etiquettes, meme graisse que les surtitres (700).
+   « Pour qui est-ce » suit la regle du kit (700), les legendes des chiffres restent en 500. */
+.productTag > * { font-weight: var(--fw-bold); }
 /* Titres produit : un cran sous h3 (54px max). */
 .productTitle { font-size: clamp(26px, 3.4vw, 48px); }
 .productsHead { margin-bottom: clamp(48px, 6vw, 88px); }
@@ -106,6 +104,22 @@
   justify-content: space-between;
   gap: var(--sp-6);
   aspect-ratio: 4 / 3;
+}
+
+/* Panneau de marque (Closechat) : meme rendu que sa carte sous le hero,
+   au format 5/4 des captures recadrees. */
+.productBrand {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 4;
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-2);
+  font-family: var(--font-instrument), "Instrument Serif", serif;
+  font-size: clamp(32px, 3.4vw, 48px);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -.01em;
+  color: var(--c-white);
 }
 
 /* ─── III. Parcours ─── */
@@ -185,3 +199,6 @@
   .certTitle { white-space: normal; }
   .offerGrid { grid-template-columns: 1fr; }
 }
+
+/* Certifications : organisme en gras (la date reste normale). */
+.certHead > *:first-child { font-weight: var(--fw-bold); }
