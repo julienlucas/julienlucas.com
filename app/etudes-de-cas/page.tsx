@@ -28,14 +28,10 @@ export const metadata: Metadata = {
     "Des produits et systèmes IA mis en production : le contexte, l'approche, la stack et les résultats.",
 };
 
-/* Deux etudes mises en avant, cote a cote en tete de liste ; les autres en dessous, par trois. */
-const FEATURED = ["prospable", "cvc-assistant"];
-const ordered = [
-  ...FEATURED.map((slug) => caseStudies.find((c) => c.slug === slug)).filter(
-    (c): c is (typeof caseStudies)[number] => Boolean(c),
-  ),
-  ...caseStudies.filter((c) => !FEATURED.includes(c.slug)),
-];
+/* Essai : la mission client seule sur sa rangee, en tete ; les projets personnels
+   en dessous, deux par rangee. */
+const isClient = (c: (typeof caseStudies)[number]) => c.kind === "Mission client";
+const ordered = [...caseStudies.filter(isClient), ...caseStudies.filter((c) => !isClient(c))];
 
 /* Le nom est deja dans la vignette : le titre perd son prefixe « Nom : ». */
 const headline = (title: string, client: string) => {
@@ -86,7 +82,7 @@ export default function CaseStudiesPage() {
       <Section tone="paper" id="liste" className={s.listSection}>
       <ul className={s.indexList}>
         {ordered.map((c) => (
-          <li key={c.slug} className={FEATURED.includes(c.slug) ? s.featured : s.regular}>
+          <li key={c.slug} className={isClient(c) ? s.client : s.featured}>
             <Card
               href={`/etudes-de-cas/${c.slug}`}
               padding="lg"
@@ -108,7 +104,7 @@ export default function CaseStudiesPage() {
                       />
                     )}
                     <span className={s.thumbKind}>
-                      <Pill>{c.kind ?? "Projet personnel"}</Pill>
+                      <Pill>{c.status}</Pill>
                     </span>
                     <span className={s.thumbName}>
                       {c.brand === "closechat" ? (
@@ -128,7 +124,7 @@ export default function CaseStudiesPage() {
                   </div>
                 );
               })()}
-              <Heading level={3} size="h4">
+              <Heading level={3} size="h4" className={s.indexTitle}>
                 {headline(c.title, c.client)}
               </Heading>
               <Text size="small" tone="secondary" className={s.indexSummary}>

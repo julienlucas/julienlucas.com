@@ -3,6 +3,7 @@ import clsx from "clsx";
 import { List } from "./data";
 import { TodoText } from "./todo-text";
 import s from "./offer-stack.module.css";
+import { ArrowRight } from "lucide-react";
 
 /* ─── OfferStack : offres numerotees en cartes qui s'empilent ───
    Chaque carte reste collee sous la nav pendant le defilement, la suivante
@@ -66,7 +67,7 @@ export function OfferStack({
                 <strong>Mon engagement :</strong> {o.commitment}
               </p>
               <Link href={o.href ?? "/#contact"} className={s.cta}>
-                {o.cta} <span aria-hidden="true">→</span>
+                {o.cta} <ArrowRight size="1em" strokeWidth={2} className="icon-arrow" aria-hidden="true" />
               </Link>
             </div>
           </article>

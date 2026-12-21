@@ -77,8 +77,8 @@
     padding-left: clamp(32px, 5vw, 56px);
     border-left: 1px solid var(--line);
   }
-  .body { margin: 0; font-family: var(--ff-sans); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--fg-2); }
-  .commitment { margin: 0; font-family: var(--ff-sans); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--fg); }
+  .body { margin: 0; font-family: var(--ff-sans); font-size: var(--body-size); font-weight: 400; line-height: var(--body-lh); letter-spacing: var(--tr-body); color: var(--fg-2); }
+  .commitment { margin: 0; font-family: var(--ff-sans); font-size: var(--body-size); font-weight: 400; line-height: var(--body-lh); letter-spacing: var(--tr-body); color: var(--fg); }
   .commitment strong { font-weight: var(--fw-semibold); }
   .cta, .cta:visited {
     display: inline-flex;

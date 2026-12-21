@@ -35,6 +35,48 @@
     letter-spacing: -.03em;
     color: var(--fg);
   }
+  /* Autre etude de cas (pages d'etude de cas) : rangee pleine largeur sous le bloc contact,
+     sans vignette. Nom a gauche, resume au centre, fleche a droite. */
+  .otherCase, .otherCase:visited {
+    display: grid;
+    grid-template-columns: minmax(200px, 320px) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--sp-3) var(--sp-7);
+    padding: clamp(24px, 3vw, 36px) 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .otherCase::before { display: none; }
+  .otherHead { display: flex; flex-direction: column; gap: 6px; }
+  .otherLabel {
+    font-family: var(--ff-mono);
+    font-size: 10.5px;
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    color: var(--link);
+  }
+  .otherTitle {
+    font-family: var(--ff-serif);
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    transition: color .2s ease;
+  }
+  .otherSummary {
+    max-width: 68ch;
+    font-family: var(--ff-sans); font-size: var(--body-size); font-weight: 400; line-height: var(--body-lh); letter-spacing: var(--tr-body);
+    color: var(--fg-2);
+  }
+  .otherArrow { font-size: 22px; color: var(--link); transition: transform .3s var(--ease); }
+  .otherCase:hover .otherTitle { color: var(--link); }
+  .otherCase:hover .otherArrow { transform: translateX(6px); }
+  @media (max-width: 760px) {
+    .otherCase { grid-template-columns: minmax(0, 1fr) auto; }
+    .otherSummary { grid-column: 1 / -1; grid-row: 2; }
+  }
   .company img { width: 32px; height: 32px; border-radius: var(--r-tile); object-fit: cover; }
   /* Carte projet : 322px, fond noir, coins 16px, contenu en colonne. */
   .projectCard {
@@ -50,6 +92,9 @@
     background: var(--c-black);
     color: var(--c-white);
   }
+  /* Les deux cartes cote a cote (projet, methode), l'une sous l'autre sur petit ecran. */
+  .projectCards { display: flex; flex-wrap: wrap; gap: var(--sp-4); }
+  .methodCard { background: var(--c-accent); }
   .projectTop { display: flex; flex-direction: column; gap: 8px; }
   .projectLogo {
     display: inline-flex;

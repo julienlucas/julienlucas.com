@@ -28,11 +28,11 @@ export const commitments = [
     body: "Le périmètre est écrit, les livrables listés et les critères de réussite validés ensemble avant la première ligne de code.",
   },
   {
-    title: "Un socle (« votre harnais ») qui vous reste",
+    title: "Un harnais finement conçu",
     body: "Le code, les prompts, les jeux de données, les évaluations, l'infrastructure et la documentation restent dans vos comptes. Chaque mission laisse une base réutilisable, pas une dépendance.",
   },
   {
-    title: "La maîtrise dès la conception et l'évaluation IA en continu",
+    title: "L'évaluation IA en continu avec baseline chiffrée",
     body: "Accès, traçabilité et contrôle humain sont traités dès le cadrage. Chaque changement d'un agent ou d'un RAG est évalué sur des jeux de données pour en mesurer l'effet réel. Pas de boîte noire.",
   },
 ];

@@ -36,7 +36,7 @@ const stepIcons = [
 ];
 
 export const metadata: Metadata = {
-  title: "Méthode & mon offre — De l'idée IA au service en production | Julien Lucas",
+  title: "Méthode & mon offre - De l'idée IA au service en production | Julien Lucas",
   description:
     "Cadrer, architecturer, mesurer : une méthode en trois temps et un socle technique (agents, RAG, évaluation, intégration fullstack) pour faire passer un cas d'usage IA du prototype à la production.",
 };
@@ -131,7 +131,7 @@ export default function MethodePage() {
         <Eyebrow items={["Le socle", "Du cloud à l'usage"]} />
         <div className={s.split}>
           <Heading level={2} size="h3" dot>
-            Cinq couches pour rendre l&apos;IA fonctionnelle et <Accent>maîtrisée</Accent> en production
+            Cinq couches pour rendre l&apos;IA fonctionnelle et <Accent>maîtrisée en production</Accent>
           </Heading>
           <Text tone="secondary">
             Un modèle seul ne fait pas un service. Chaque usage repose sur
@@ -193,7 +193,7 @@ export default function MethodePage() {
       <Section tone="mid" watermark="03" id="engagements">
         <Eyebrow items={["Mes engagements", "Le cadre"]} />
         <Heading level={2} size="h3" dot className={s.soloTitle}>
-          Un cadre <Accent>clair</Accent>, avant même la première ligne de code
+          <Accent>Un cadre clair</Accent>, avant même la première ligne de code
         </Heading>
         <div className={s.commitments}>
           {commitments.map((c, i) => (

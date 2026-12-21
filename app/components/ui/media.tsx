@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import s from "./media.module.css";
 import { SmartImage } from "./smart-image";
+import { ArrowRight } from "lucide-react";
 
 /* ─── Figure : photo du site (noir et blanc) avec legende mono ─── */
 interface FigureProps {
@@ -117,14 +118,14 @@ export function LinkRows({ items, className }: { items: LinkRowItem[]; className
               >
                 {it.aside.label}
                 <span className={s.asideArrow} aria-hidden="true">
-                  →
+                  <ArrowRight size="1em" strokeWidth={2} className="icon-arrow" aria-hidden="true" />
                 </span>
               </a>
             )}
             {/* Avec un bouton a droite, la fleche vit dans le bouton. */}
             {!it.aside && (
               <span className={s.rowArrow} aria-hidden="true">
-                →
+                <ArrowRight size="1em" strokeWidth={2} className="icon-arrow" aria-hidden="true" />
               </span>
             )}
           </li>

@@ -13,7 +13,7 @@ import {
 import s from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Julien Lucas — Tous mes liens",
+  title: "Julien Lucas - Tous mes liens",
   description:
     "Retrouvez tout au même endroit : ma chaîne YouTube, mon LinkedIn et mes produits IA en prod.",
 };

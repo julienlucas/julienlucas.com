@@ -49,7 +49,7 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "Julien Lucas — Applied AI Engineer, des agents et RAG en prod de bout en bout",
+  title: "Julien Lucas - Applied AI Engineer, des agents et RAG en prod de bout en bout",
   description:
     "Julien Lucas. Cinq ans à coder pour des scale-ups. Une bascule fin 2024 vers l'IA. Aujourd'hui ingénieur en IA appliquée.",
   authors: [{ name: "Julien Lucas", url: "https://www.julienlucas.com" }],
@@ -121,6 +121,8 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
+      // Next coupe le defilement doux le temps d'un changement de page (pas de remontee animee).
+      data-scroll-behavior="smooth"
       className={`${dmSans.variable} ${poppins.variable} ${newsreader.variable} ${instrumentSerif.variable}`}
       suppressHydrationWarning
     >

@@ -27,8 +27,12 @@
   .full { max-width: none; }
   .bleed { padding-inline: 0; }
 
-  /* Filigrane : meme couleur que le texte, a tres faible opacite. */
-  .root :global(.section-watermark) { color: var(--fg); }
+  /* Filigrane : texte tres legerement bleute (encre teintee de bleu accent), a tres faible opacite.
+     Sections sombres : couleur du texte, comme avant. */
+  .root :global(.section-watermark) { color: color-mix(in srgb, var(--fg) 55%, var(--link)); }
+  .deep :global(.section-watermark),
+  .black :global(.section-watermark),
+  .accent :global(.section-watermark) { color: var(--fg); }
   .deep :global(.section-watermark),
   .black :global(.section-watermark),
   .accent :global(.section-watermark) { opacity: .07; }

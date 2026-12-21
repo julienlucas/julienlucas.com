@@ -114,9 +114,7 @@
   }
   .rowLink:hover .rowTitle { color: var(--link); }
   .rowMeta {
-    font-family: var(--ff-sans);
-    font-size: var(--fs-small);
-    line-height: 1.5;
+    font-family: var(--ff-sans); font-size: var(--body-size); font-weight: 400; line-height: var(--body-lh); letter-spacing: var(--tr-body);
     color: var(--fg-2);
   }
   .rowAside,

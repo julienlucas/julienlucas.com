@@ -2,6 +2,7 @@ import clsx from "clsx";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import s from "./button.module.css";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 interface ButtonProps {
   /** Lien. Sans href, le composant rend un <button> (formulaire). */
@@ -36,13 +37,13 @@ export function Button({
     <>
       {arrow === "back" && (
         <span className={s.arrow} aria-hidden="true">
-          ←
+          <ArrowLeft size="1em" strokeWidth={2} className="icon-arrow" aria-hidden="true" />
         </span>
       )}
       <span>{children}</span>
       {arrow === "forward" && (
         <span className={s.arrow} aria-hidden="true">
-          →
+          <ArrowRight size="1em" strokeWidth={2} className="icon-arrow" aria-hidden="true" />
         </span>
       )}
     </>
@@ -93,7 +94,7 @@ export function ButtonText({
     <span className={clsx(s.root, s[variant], className)}>
       <span>{children}</span>
       <span className={s.arrow} aria-hidden="true">
-        →
+        <ArrowRight size="1em" strokeWidth={2} className="icon-arrow" aria-hidden="true" />
       </span>
     </span>
   );

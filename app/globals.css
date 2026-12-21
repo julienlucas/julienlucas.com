@@ -36,6 +36,8 @@
   p, li, dd, label, input, textarea, button { font-family: var(--ff-sans); }
   /* Images non glissables (complete draggable={false} sur chaque <img>). */
   img { -webkit-user-drag: none; user-select: none; }
+  /* Fleches (icones lucide en 1em) : calees sur la ligne de texte, comme un caractere. */
+  .icon-arrow { display: inline-block; flex: none; vertical-align: -.125em; }
   h1, h2, h3 { font-family: var(--ff-serif); font-weight: 400; }
   h4, h5, h6 { font-family: var(--ff-display); }
 

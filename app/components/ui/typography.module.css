@@ -56,22 +56,22 @@
     max-width: var(--measure-lead);
     font-family: var(--ff-sans);
     font-size: var(--fs-lead);
-    font-weight: 300;
+    font-weight: 400; /* meme graisse que le corps de texte */
     line-height: var(--lh-snug);
     letter-spacing: -.032em;
   }
-  /* Corps de texte : Poppins 400, 18px / 27px, #24244D, lissage antialiased
-     (reglages de seo-sans-migraine.fr). */
+  /* Corps de texte : meme style que les legendes de chiffres (.metricLabel) :
+     DM Sans 400, var(--body-size) / 1.5, approche -.03em. */
   .text-body {
-    font-family: var(--ff-body);
-    font-size: var(--fs-body);
+    font-family: var(--ff-sans);
+    font-size: var(--body-size);
     font-weight: 400;
-    line-height: var(--lh-body);
-    letter-spacing: normal;
+    line-height: var(--body-lh);
+    letter-spacing: var(--tr-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  .text-small { font-family: var(--ff-sans); font-size: var(--fs-small); line-height: 1.6; letter-spacing: -.022em; }
+  .text-small { font-family: var(--ff-sans); font-size: var(--body-size); font-weight: 400; line-height: var(--body-lh); letter-spacing: var(--tr-body); }
   .tone-default { color: var(--fg-body); }
   .tone-secondary { color: var(--fg-2); }
   .tone-muted { color: var(--fg-muted); }
@@ -79,6 +79,8 @@
   /* Lettrine : premiere lettre en Satoshi 800, sur ~3 lignes. */
   .dropcap::first-letter {
     float: left;
+    /* Remontee d'un poil (marge negative) pour caler le haut de la lettre sur la premiere ligne. */
+    margin-top: -.05em;
     padding: .08em .14em 0 0;
     font-family: var(--ff-display);
     font-size: 5em;

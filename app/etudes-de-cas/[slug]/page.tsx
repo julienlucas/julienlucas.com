@@ -21,12 +21,29 @@ import {
   Text,
   TodoText,
 } from "@/app/components/ui/kit";
-import BrandLogo from "@/app/components/brand-logo";
+import BrandLogo, { type Brand } from "@/app/components/brand-logo";
 import { caseStudies, getCaseStudy, otherProjects } from "../cases";
+import { offerCards } from "@/app/content/home";
 import s from "../case.module.css";
 import { SmartImage } from "@/app/components/ui/smart-image";
 import ShootingproShowcase from "@/app/components/ui/shootingpro-showcase";
 import { ChatMock } from "../chat-mock";
+import { ArrowRight } from "lucide-react";
+
+/* Section « Autres projets » en bas des etudes de cas : masquee pour l'instant. */
+const SHOW_RELATED = false;
+
+/* Une rangee de « Autres projets » : vignette facultative (image ou panneau + logo). */
+type RelatedItem = {
+  name: string;
+  desc: string;
+  href: string;
+  status?: string;
+  cover?: { src: string; position?: string };
+  panel?: string;
+  brand?: Brand;
+  logo?: { src?: string; text?: string; bg?: string };
+};
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -40,7 +57,7 @@ export async function generateMetadata({
   const cs = getCaseStudy((await params).slug);
   if (!cs) return {};
   return {
-    title: `${cs.client} — Étude de cas | Julien Lucas`,
+    title: `${cs.client} - Étude de cas | Julien Lucas`,
     description: cs.summary,
   };
 }
@@ -172,7 +189,8 @@ export default async function CaseStudyPage({
         <Label as="h2" className={s.metricsLabel}>
           Chiffres clés
         </Label>
-        <MetricGrid items={cs.metrics} columns={4} />
+        {/* Autant de colonnes que de chiffres (3 ou 4) : pas de case vide. */}
+        <MetricGrid items={cs.metrics} columns={cs.metrics.length === 3 ? 3 : 4} />
 
         {cs.visual && !heroShot && (
           <figure className={s.visual}>
@@ -293,37 +311,72 @@ export default async function CaseStudyPage({
       {/* ─────────────────────  CTA  ───────────────────── */}
 
       {/* ─────────────────────  AUTRES PROJETS  ───────────────────── */}
+      {/* Desactivee pour l'instant (pas supprimee) : repasser SHOW_RELATED a true pour la reafficher. */}
+      {SHOW_RELATED && (
       <Section tone="paper">
         <Label as="h2" className={s.relatedLabel}>
           Autres projets
         </Label>
         <ul className={s.related}>
-          {[
+          {([
             ...caseStudies
               .filter((c) => c.slug !== cs.slug)
-              .map((c) => ({
-                name: c.client,
-                desc: c.summary,
-                href: `/etudes-de-cas/${c.slug}`,
-              })),
+              .map((c): RelatedItem => {
+                // Vignette : le visuel de la carte d'accueil (image, ou panneau de couleur + logo).
+                const v = offerCards.find((o) => o.caseHref === `/etudes-de-cas/${c.slug}`);
+                return {
+                  name: c.client,
+                  desc: c.summary,
+                  href: `/etudes-de-cas/${c.slug}`,
+                  status: c.status,
+                  cover: v?.cover,
+                  panel: v?.panel,
+                  brand: c.brand,
+                  logo: c.logo,
+                };
+              }),
             ...otherProjects,
-          ].map((p) => (
+          ] as RelatedItem[]).map((p) => (
             <li key={p.href}>
               <Link href={p.href}>
-                <Heading level={3} size="h4">
-                  {p.name}
-                </Heading>
-                <Text size="small" tone="secondary">
-                  {p.desc}
-                </Text>
+                <span
+                  className={s.relatedThumb}
+                  style={p.panel ? { background: p.panel } : undefined}
+                  aria-hidden="true"
+                >
+                  {p.cover ? (
+                    <SmartImage
+                      src={p.cover.src}
+                      alt=""
+                      sizes="240px"
+                      quality={80}
+                      style={p.cover.position ? { objectPosition: p.cover.position } : undefined}
+                    />
+                  ) : p.brand ? (
+                    // Sans image : le vrai logo de la marque (Closechat : son nom en serif).
+                    <BrandLogo brand={p.brand} />
+                  ) : p.logo ? (
+                    <LogoTile src={p.logo.src} text={p.logo.text} bg={p.logo.bg} size={48} />
+                  ) : null}
+                </span>
+                <span className={s.relatedBody}>
+                  {p.status && <span className={s.relatedStatus}>{p.status}</span>}
+                  <Heading level={3} size="h4" className={s.relatedTitle}>
+                    {p.name}
+                  </Heading>
+                  <Text size="small" tone="secondary" className={s.relatedDesc}>
+                    {p.desc}
+                  </Text>
+                </span>
                 <span className={s.relatedArrow} aria-hidden="true">
-                  →
+                  <ArrowRight size="1em" strokeWidth={2} className="icon-arrow" aria-hidden="true" />
                 </span>
               </Link>
             </li>
           ))}
         </ul>
       </Section>
+      )}
     </>
   );
 }

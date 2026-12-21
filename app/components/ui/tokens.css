@@ -81,6 +81,11 @@
   --tr-display: -.035em;
   --tr-heading: -.03em;
   --tr-tight: -.015em;
+  /* Corps de texte, partout (cartes, etapes, FAQ, listes, offre) :
+     DM Sans 400, 17px / 1.5, approche -.03em. */
+  --body-size: 17px;
+  --body-lh: 1.5;
+  --tr-body: -.03em;
   --tr-label: .14em;
   --tr-label-wide: .24em;
 

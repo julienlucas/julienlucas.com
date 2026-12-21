@@ -31,15 +31,13 @@
   .metricValue {
     font-family: var(--ff-display);
     font-weight: var(--fw-bold);
-    font-size: clamp(28px, 3vw, 42px);
+    font-size: clamp(24px, 2.4vw, 32px);
     line-height: 1;
     letter-spacing: -.03em;
     color: var(--link);
   }
   .metricLabel {
-    font-family: var(--ff-sans);
-    font-size: var(--fs-small);
-    line-height: 1.5;
+    font-family: var(--ff-sans); font-size: var(--body-size); font-weight: 400; line-height: var(--body-lh); letter-spacing: var(--tr-body);
     color: var(--fg-2);
   }
 
@@ -74,10 +72,7 @@
   .statGrid .statValue { font-size: clamp(24px, 2.2vw, 30px); }
   .statGrid .statLabel {
     margin-top: 6px;
-    font-family: var(--ff-sans);
-    font-size: 13.5px;
-    line-height: 1.45;
-    letter-spacing: 0;
+    font-family: var(--ff-sans); font-size: var(--body-size); font-weight: 400; line-height: var(--body-lh); letter-spacing: var(--tr-body);
     text-transform: none;
     color: var(--fg-2);
   }
@@ -117,9 +112,7 @@
     position: relative;
     padding: var(--sp-4) 0 var(--sp-4) var(--sp-6);
     border-top: 1px solid var(--line);
-    font-family: var(--ff-sans);
-    font-size: var(--fs-body);
-    line-height: 1.55;
+    font-family: var(--ff-sans); font-size: var(--body-size); font-weight: 400; line-height: var(--body-lh); letter-spacing: var(--tr-body);
     color: var(--fg);
   }
   .list li::before {

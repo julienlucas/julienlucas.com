@@ -8,6 +8,7 @@ import clsx from "clsx";
 import ThemeToggle from "./theme-toggle";
 import s from "./navigation.module.css";
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
 interface NavItem {
   href: string;
@@ -155,7 +156,7 @@ export default function Navigation() {
               rel="noopener noreferrer"
               onClick={close}
             >
-              {it.label} <span aria-hidden="true">↗</span>
+              {it.label} <ArrowUpRight size="1em" strokeWidth={2} className="icon-arrow" aria-hidden="true" />
             </a>
           ))}
         </div>

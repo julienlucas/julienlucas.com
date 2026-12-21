@@ -44,10 +44,10 @@
     justify-content: center;
     width: 44px;
     height: 44px;
-    border: 1px solid var(--link);
     border-radius: var(--r-full);
-    background: transparent;
-    color: var(--link);
+    /* Pastille pleine bleue, icone blanche. */
+    background: var(--c-accent);
+    color: var(--c-white);
   }
   .icon svg { width: 22px; height: 22px; }
   .label {
@@ -61,14 +61,16 @@
   .title {
     margin: 0;
     font-family: var(--ff-display);
-    font-size: var(--fs-h4);
-    font-weight: var(--fw-bold);
+    /* Meme taille et graisse que les titres des couches du socle (h4 du kit, 750). */
+    font-size: calc(var(--fs-h4) * 1.1);
+    font-weight: 750;
     line-height: var(--lh-snug);
     letter-spacing: var(--tr-tight);
     color: var(--fg);
   }
-  .body { margin: 0; font-family: var(--ff-sans); font-size: var(--fs-small); line-height: 1.6; color: var(--fg-2); }
-  .subtitle { margin: calc(-1 * var(--sp-1)) 0 0; font-family: var(--ff-sans); font-size: 20px; font-weight: var(--fw-medium); line-height: 1.45; color: var(--link); }
+  .body { margin: 0; font-family: var(--ff-sans); font-size: var(--body-size); font-weight: 400; line-height: var(--body-lh); letter-spacing: var(--tr-body); color: var(--fg-2); }
+  /* Colle au titre : annule presque tout l'ecart de la colonne (12px -> 2px). */
+  .subtitle { margin: -10px 0 0; font-family: var(--ff-sans); font-size: 20px; font-weight: var(--fw-medium); line-height: 1.45; color: var(--link); }
   .extra { margin-top: var(--sp-2); }
   /* Le resultat se cale en bas : les colonnes s'alignent quelle que soit
      la longueur du texte au-dessus. */
@@ -76,9 +78,7 @@
     margin: auto 0 0;
     padding-top: var(--sp-4);
     border-top: 1px solid var(--line-strong);
-    font-family: var(--ff-sans);
-    font-size: var(--fs-small);
-    line-height: 1.55;
+    font-family: var(--ff-sans); font-size: var(--body-size); font-weight: 400; line-height: var(--body-lh); letter-spacing: var(--tr-body);
     color: var(--fg-2);
   }
   .result strong { color: var(--fg); }

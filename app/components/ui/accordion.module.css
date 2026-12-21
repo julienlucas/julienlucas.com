@@ -52,9 +52,7 @@
   .answer {
     max-width: 68ch;
     padding: 0 0 var(--sp-5) calc(48px + var(--sp-4));
-    font-family: var(--ff-sans);
-    font-size: var(--fs-body);
-    line-height: var(--lh-body);
+    font-family: var(--ff-sans); font-size: var(--body-size); font-weight: 400; line-height: var(--body-lh); letter-spacing: var(--tr-body);
     color: var(--fg-2);
   }
   @keyframes open { from { height: 0; } to { height: var(--radix-accordion-content-height); } }

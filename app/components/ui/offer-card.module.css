@@ -60,7 +60,7 @@
     color: var(--fg);
   }
   .title a { color: inherit; text-decoration: none; }
-  .text { margin: 0; font-size: 16px; line-height: 24px; color: var(--fg-2); }
+  .text { margin: 0; font-family: var(--ff-sans); font-size: var(--body-size); font-weight: 400; line-height: var(--body-lh); letter-spacing: var(--tr-body); color: var(--fg-2); }
   .link {
     font-size: 16px;
     font-weight: 500;

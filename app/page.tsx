@@ -28,6 +28,7 @@ import ShootingproShowcase from "@/app/components/ui/shootingpro-showcase";
 import YoutubeFeed from "@/app/components/ui/youtube-feed";
 import { careerTimeline, certifications, offerCards, pocs, products } from "@/app/content/home";
 import s from "./home.module.css";
+import { ArrowUpRight } from "lucide-react";
 
 const statusLabel = { live: "En prod", beta: "Bêta", paused: "En pause" } as const;
 
@@ -240,7 +241,7 @@ export default function Home() {
                   </div>
                   <Heading level={3} size="h4">
                     <a href={c.href} target="_blank" rel="noopener noreferrer" className={s.certLink}>
-                      {c.title} <span aria-hidden="true">↗</span>
+                      {c.title} <ArrowUpRight size="1em" strokeWidth={2} className="icon-arrow" aria-hidden="true" />
                     </a>
                   </Heading>
                   <Text size="small" tone="secondary">

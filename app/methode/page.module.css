@@ -29,7 +29,7 @@
 .stageText { min-width: 0; }
 /* Surtitre du hero : colle au titre (annule la marge basse et une partie de l'espace du Stack). */
 .heroEyebrow { margin: 0 0 calc(-1 * var(--sp-3)); }
-.heroTitle { max-width: 18ch; font-size: clamp(36px, 5vw, 76px); }
+.heroTitle { max-width: 18ch; font-size: clamp(34px, 4.6vw, 68px); }
 .heroLead { max-width: 560px; font-size: clamp(17px, 1.6vw, 20px); }
 .portrait { align-self: center; overflow: hidden; }
 /* Carte « premier echange » a droite du hero (the-intelligence-partners.com). */
@@ -61,7 +61,7 @@
   letter-spacing: -.03em;
   color: var(--fg);
 }
-.callText { margin: 0; font-size: 16px; line-height: 1.6; color: var(--fg-2); }
+.callText { margin: 0; font-family: var(--ff-sans); font-size: var(--body-size); font-weight: 400; line-height: var(--body-lh); letter-spacing: var(--tr-body); color: var(--fg-2); }
 .callList {
   display: flex;
   flex-direction: column;
@@ -148,8 +148,33 @@
 }
 /* Dans un Highlight, le texte d'engagement est du texte courant, pas un titre. */
 /* Titres des engagements : un cran au-dessus du Highlight par defaut (17px, 600). */
-.commitment dd { max-width: 30ch; font-size: 20px; font-weight: var(--fw-bold); line-height: 1.35; }
-.commitmentBody { display: block; margin-top: var(--sp-2); font-size: var(--fs-small); font-weight: 400; line-height: 1.6; color: var(--fg-2); }
+/* Meme taille et graisse que les titres des couches du socle et des etapes (h4 du kit, 750). */
+.commitment dt { color: var(--link); }
+.commitment dd { position: relative; max-width: calc(30ch + 40px); padding-left: 40px; font-size: calc(var(--fs-h4) * 1.1); font-weight: 750; line-height: var(--lh-snug); }
+/* Rond bleu et coche blanche devant le titre, comme les resultats des etudes de cas. */
+.commitment dd::before {
+  content: "";
+  position: absolute;
+  top: .15em;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-full);
+  background: var(--link);
+}
+.commitment dd::after {
+  content: "";
+  position: absolute;
+  top: calc(.15em + 3px);
+  left: 3px;
+  width: 20px;
+  height: 17px;
+  background: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22'%3E%3Cpath d='M2 12.5 9 19 24 2' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22'%3E%3Cpath d='M2 12.5 9 19 24 2' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* Description ferree a gauche, au niveau du rond coche (annule le retrait du titre). */
+.commitmentBody { display: block; margin-top: var(--sp-2); margin-left: -40px; font-family: var(--ff-sans); font-size: var(--body-size); font-weight: 400; line-height: var(--body-lh); letter-spacing: var(--tr-body); color: var(--fg-2); }
 
 .faqHead { margin-bottom: clamp(32px, 4vw, 48px); }
 

@@ -76,7 +76,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Prospable",
     status: "En production",
     title:
-      "Prospable : la prospection B2B en autopilote sur signaux d'achat",
+      "Prospable : la prospection B2B en autopilote sur signaux d'intention",
     titleAccent: "autopilote",
     lede:
       "Un SaaS de prospection conçu et construit seul, de bout en bout : détection de signaux d'achat et d'ICP sur LinkedIn, enrichissement des prospects, cold emails et messages LinkedIn rédigés par IA à partir du signal, et toute l'infrastructure d'envoi (domaines, boîtes Google, chauffe continue).",
@@ -91,10 +91,9 @@ export const caseStudies: CaseStudy[] = [
       { label: "Expertises", value: "Agents IA · Fullstack · Délivrabilité" },
     ],
     metrics: [
-      { value: "300 / jour", label: "emails ciblés envoyés en autopilote" },
+      { value: "30 à 300", label: "emails ciblés envoyés en autopilote et autant de signaux d'intention détectés chaque jour" },
       { value: "2 canaux", label: "cold email et messages LinkedIn, rédigés selon le signal" },
-      { value: "4,5 €", label: "la boîte Google achetée directement depuis l'outil" },
-      { value: "1 personne", label: "produit, back, front, paiement et monitoring construits seul" },
+      { value: "4,5 €", label: "la boîte Google achetée directement depuis l'outil" }
     ],
     visual: {
       src: "/prospable-c.jpg",
@@ -103,47 +102,46 @@ export const caseStudies: CaseStudy[] = [
       height: 1151,
     },
     context: [
-      "Pour un fondateur ou une petite équipe B2B, la prospection mange un temps énorme : trouver les bons comptes, au bon moment, écrire un message qui ne sonne pas comme un template, puis gérer l'envoi sans griller ses domaines.",
-      "Les outils existants découpent le problème en morceaux : une base de données d'un côté, un outil d'enrichissement de l'autre, un séquenceur, un service de chauffe des boîtes. Prospable réunit toute la chaîne dans un seul produit, pensé pour être utilisé sans compétence technique.",
+      "Pour un fondateur B2B, la prospection mange un temps énorme : trouver les bons comptes au bon moment, écrire un message qui ne sonne pas comme un template, envoyer sans griller ses domaines. Les outils existants découpent le problème en morceaux ; Prospable réunit toute la chaîne dans un seul produit, sans compétence technique requise.",
     ],
     challenges: [
-      "Détecter le bon moment : repérer les signaux d'achat (offres d'emploi, nouveaux recrutements, décideur récemment en poste) et ne garder que les comptes qui correspondent à l'ICP.",
-      "Personnaliser à l'échelle : un message par prospect, qui part du signal détecté, sans retomber dans le template générique.",
-      "Tenir la délivrabilité : envoyer jusqu'à 300 emails par jour sans finir en spam, ce qui impose domaines dédiés, boîtes multiples et chauffe continue.",
-      "Rester simple : tout le pipeline doit tourner en autopilote, dans un seul outil, pour un utilisateur non technique.",
+      "Détecter le bon moment : des signaux d'achat, filtrés sur l'ICP.",
+      "Personnaliser à l'échelle : un message par prospect, parti du signal détecté.",
+      "Tenir la délivrabilité : jusqu'à 300 emails par jour sans finir en spam.",
+      "Rester simple : tout en autopilote, dans un seul outil, sans technique.",
     ],
     approach: [
       {
         lead: "Des signaux, pas des listes.",
-        body: "On part d'un événement, pas d'un fichier : offre d'emploi des dernières 24 h, décideur en poste depuis moins de 120 jours, levée de fonds, engagement sur un post. L'ICP est filtré gratuitement (pays, effectif, secteur) avant tout scraping payant.",
+        body: "Offre d'emploi récente, nouveau décideur, levée de fonds ; l'ICP est filtré gratuitement avant tout scraping payant.",
       },
       {
         lead: "Un enrichissement automatique.",
-        body: "Chaque prospect est enrichi avant d'entrer en campagne, et chaque email vérifié : un email invalide n'est jamais stocké. FullEnrich complète les adresses manquantes, Pappers les données des entreprises françaises.",
+        body: "Chaque email est vérifié avant la campagne, jamais stocké s'il est invalide ; FullEnrich et Pappers complètent les données.",
       },
       {
         lead: "Une rédaction par IA qui part du signal.",
-        body: "Cold email, relances et message LinkedIn par Claude Sonnet 4.6, un prompt par type de signal ; le tri sur Haiku 4.5. Le prompt mis en cache divise par dix le coût de lecture dès le deuxième prospect.",
+        body: "Claude Sonnet 4.6, un prompt par type de signal ; le cache divise par dix le coût de lecture dès le deuxième prospect.",
       },
       {
         lead: "L'infrastructure d'envoi intégrée.",
-        body: "Domaines et boîtes Google à 4,5 € achetés depuis l'outil, chauffe continue, rotation des envois. Sur LinkedIn, des actions à heures tirées au sort pour ne pas ressembler à un robot.",
+        body: "Boîtes Google à 4,5 € achetées depuis l'outil, chauffe continue, rotation des envois, actions LinkedIn à heures aléatoires.",
       },
       {
         lead: "Un tableau de bord unique.",
-        body: "Prospects, envois, réponses et intentions au même endroit. Les réponses sont classées par l'IA derrière deux seuils de confiance : l'alerte « réponse positive » ne part que si le modèle est sûr.",
+        body: "Prospects, envois et réponses au même endroit ; une réponse n'est signalée positive que si l'IA est sûre d'elle.",
       },
       {
         lead: "Construit seul, de bout en bout.",
-        body: "Modèle, back, front, paiement et monitoring conçus, développés et mis en production par une seule personne.",
+        body: "Modèle, back, front, paiement et monitoring, conçus et mis en production par une seule personne.",
       },
     ],
     results: [
-      "Un produit **en production**, ouvert aux clients sur prospable.com.",
-      "**Jusqu'à 300 emails ciblés par jour** en autopilote, en cold email et sur LinkedIn.",
-      "Coût de lecture du prompt **divisé par dix** dès le deuxième prospect grâce au cache.",
-      "**Aucun email invalide stocké** : chaque adresse est vérifiée avant la campagne.",
-      "**Toute la chaîne dans un seul outil** : signaux, enrichissement, rédaction, envoi, suivi.",
+      "Un produit **en production** sur prospable.com.",
+      "**30 à 300 emails ciblés par jour**, en autopilote.",
+      "Coût de lecture du prompt **divisé par dix** grâce au cache.",
+      "**Aucun email invalide stocké** : chaque adresse est vérifiée.",
+      "**Toute la chaîne dans un seul outil**, du signal au suivi.",
     ],
     takeaway:
       "Le volume ne fait pas la réponse. Le volume est important. Mais c'est le bon signal, au bon moment, dans les 48 heures après son apparition, qui génère une conversation utile.",
@@ -171,7 +169,7 @@ export const caseStudies: CaseStudy[] = [
       "Agentic Search : un agent qui navigue dans vos documents et cite la page exacte",
     titleAccent: "navigue",
     lede:
-      "Un moteur de RAG agentique, actuellement en bêta ouverte. Plutôt que de servir au modèle des extraits découpés à l'avance, j'ai développé des outils de navigation que l'agent utilise lui-même : relancer la recherche, ouvrir un document, lire la page entière, regarder le contexte autour. Accessible en serveur MCP et en API REST.",
+      "Un moteur de RAG agentique, actuellement en bêta ouverte. Plutôt que de servir au modèle des extraits découpés à l'avance, j'ai développé des outils de navigation que l'agent utilise lui-même : relancer la recherche, ouvrir un document, lire la page entière, regarder le contexte autour.",
     summary:
       "RAG agentique en bêta : l'agent navigue dans vos documents et cite la page exacte. 88,1 % de bonnes réponses sur FinanceBench, contre 46 % pour un RAG classique.",
     logo: { src: "/logos/agentic-search.png", bg: "#ED3108" },
@@ -185,9 +183,9 @@ export const caseStudies: CaseStudy[] = [
     ],
     metrics: [
       { value: "88,1 %", label: "de bonnes réponses sur le benchmark FinanceBench" },
-      { value: "46 %", label: "pour un RAG classique sur les mêmes questions" },
-      { value: "12 000 pages", label: "84 rapports SEC indexés ensemble" },
-      { value: "135", label: "questions d'analystes financiers pour l'évaluation" },
+      { value: "46 %", label: "pour un RAG naïf sur les mêmes questions" },
+      { value: "3 agents", label: "recherche dans les documents, vérification de la pertinence des passages, vérification de chaque affirmation citée" },
+      { value: "4 outils", label: "recherche exacte d'un terme, lecture de la page entière, plan du document, accès direct à une section" },
     ],
     visual: {
       src: "/agentic-search.jpg",
@@ -196,46 +194,45 @@ export const caseStudies: CaseStudy[] = [
       height: 1238,
     },
     context: [
-      "Les équipes passent un temps considérable à chercher des réponses dans leurs documents : PDF, rapports, contrats, mais aussi Drive, Notion ou Slack. Les assistants IA promettent de le faire à leur place, mais sur des documents longs et denses, leurs réponses restent trop souvent approximatives, et invérifiables.",
-      "Agentic Search est né de ce constat. Le produit est aujourd'hui en bêta ouverte : il est utilisable et gratuit à l'essai, et il évolue encore à partir des retours des premiers utilisateurs.",
+      "Les équipes perdent un temps considérable à chercher dans leurs documents. Les assistants IA promettent de le faire à leur place, mais sur des documents longs et denses, leurs réponses restent souvent approximatives et invérifiables. Agentic Search est né de ce constat ; il est aujourd'hui en bêta ouverte.",
     ],
     challenges: [
-      "Les documents longs cassent le RAG classique : la bonne réponse tient souvent à un tableau, une note de bas de page ou la page d'à côté, que le découpage en extraits fait disparaître.",
-      "Une réponse n'est utile que si on peut la vérifier : chaque affirmation doit renvoyer à la page exacte du document source.",
-      "Chercher dans beaucoup de documents à la fois : 84 rapports indexés ensemble, sans confondre les entreprises ni les exercices.",
-      "Mesurer plutôt qu'affirmer : prouver le gain face à un RAG classique sur un benchmark public, pas sur une démo choisie.",
+      "Documents longs : la réponse tient souvent à un tableau ou à la page d'à côté.",
+      "Réponses vérifiables : chaque affirmation renvoie à la page exacte de la source.",
+      "84 rapports indexés ensemble, sans confondre entreprises ni exercices.",
+      "Prouver le gain sur un benchmark public, pas sur une démo choisie.",
     ],
     approach: [
       {
         lead: "Un agent qui cherche, pas un pipeline qui découpe.",
-        body: "Au lieu d'extraits découpés à l'avance, l'agent navigue lui-même : il relance une recherche, ouvre un document, lit la page entière et son contexte. Un analyste qui feuillette, pas un moteur qui pioche.",
+        body: "Il relance une recherche, ouvre un document, lit la page entière : un analyste qui feuillette.",
       },
       {
         lead: "Des réponses sourcées à la page près.",
-        body: "Chaque réponse cite sa page exacte, vérifiable en un clic : décisif là où l'erreur coûte cher, en finance, juridique ou conformité.",
+        body: "Chaque affirmation cite sa page, vérifiable en un clic : décisif en finance, juridique ou conformité.",
       },
       {
         lead: "Toutes vos sources au même endroit.",
-        body: "OCR Mistral, index Qdrant en recherche hybride avec Cohere Embed v4, passages triés par Cohere Rerank 4 Pro. Une vingtaine de connecteurs : Google Drive, Notion, SharePoint, Confluence, GitHub, Slack, Gmail…",
+        body: "OCR Mistral, recherche hybride Qdrant, rerank Cohere, et une vingtaine de connecteurs : Drive, Notion, Slack…",
       },
       {
         lead: "Évalué sur un benchmark public.",
-        body: "FinanceBench : 84 rapports SEC, 12 000 pages, 135 questions d'analystes. 88,1 % de bonnes réponses contre 46 % pour un RAG classique, notées par un juge LLM selon le protocole officiel et recalibrées en production sur les votes 👍 / 👎.",
+        body: "FinanceBench : 135 questions d'analystes sur 12 000 pages, 88,1 % de bonnes réponses contre 46 % pour un RAG naïf.",
       },
       {
         lead: "Branché là où vous travaillez.",
-        body: "En chat, depuis tout client compatible MCP grâce au serveur MCP, ou dans vos applications via l'API REST.",
+        body: "En chat, en serveur MCP depuis Claude ou Cursor, ou dans vos applications via l'API REST.",
       },
       {
         lead: "Une bêta assumée.",
-        body: "Ouverte pour confronter l'approche à de vrais documents avant la v1. Prochaine étape : OAuth sur le serveur MCP, pour se brancher aux connecteurs de Claude.ai.",
+        body: "Ouverte pour confronter l'approche à de vrais documents avant la v1 ; prochaine étape : OAuth sur le serveur MCP.",
       },
     ],
     results: [
-      "**88,1 % de bonnes réponses** sur FinanceBench, **contre 46 %** pour un RAG classique sur les mêmes questions.",
+      "**88,1 % de bonnes réponses**, contre 46 % pour un RAG naïf.",
       "Des réponses **sourcées à la page exacte**, vérifiables en un clic.",
-      "**Bêta ouverte** et gratuite à l'essai sur agentic-search.cc, en chat, en **serveur MCP** et en **API REST**.",
-      "**~0,07 $ par question** sur le benchmark, pour près de 18 000 tokens lus.",
+      "**Bêta ouverte**, en chat, en **serveur MCP** et en **API REST**.",
+      "**~0,07 $ par question** sur le benchmark.",
     ],
     takeaway:
       "Dans un RAG, toutes les parties du pipeline sont importantes : modèle, reranker. Mais donner des outils à l'agent pour naviguer dans les documents permet la meilleure pertinence de réponses, au prix d'un peu plus de tokens consommés. Un dilemme intéressant parfois.",
@@ -265,11 +262,11 @@ export const caseStudies: CaseStudy[] = [
     lede:
       "La reprise d'un assistant de dépannage pour les techniciens d'une entreprise de chauffage. J'ai refait sa chaîne de recherche et son agent : il retrouve la bonne page parmi 5 000 documents constructeur, suit le logigramme du fabricant et cite chaque source à la page près.",
     summary:
-      "Reprise d'un agent de dépannage pour techniciens CVC : pipeline RAG refait (métadonnées, recherche hybride, reranker), six outils de recherche, diagnostic en cinq phases. De 83 % à 94,5 % de réponses justes, 5 000 documents indexés, ~0,05 € par message.",
+      "Reprise d'un agent de dépannage pour techniciens CVC : pipeline RAG refait, création agent diagnostic en cinq phases, six outils de recherche.",
     logo: { src: "/logos/cvc-assistant.svg", bg: "#3795af" },
     facts: [
       { label: "Type", value: "Mission client · reprise d'un projet livré" },
-      { label: "Rôle", value: "AI Engineer · reprise du code, refonte du RAG et de l'agent" },
+      { label: "Rôle", value: "Agentic AI Engineer / Fullstack" },
       { label: "Période", value: "2026 – en cours" },
       { label: "Pour qui est-ce", value: "Les techniciens de terrain qui dépannent des pompes à chaleur" },
       { label: "Expertises", value: "RAG · Agents IA · Évaluation · Fullstack" },
@@ -282,27 +279,26 @@ export const caseStudies: CaseStudy[] = [
     },
     metrics: [
       { value: "94,5 %", label: "de réponses justes avec la page citée, contre 83 % à la reprise" },
-      { value: "75 → 93 %", label: "des pages attendues parmi les 6 extraits servis à l'agent" },
+      { value: "Top 15 → Top 6", label: "93% des passages pertinents passés dans les 6 premiers extraits servis à l'agent" },
       { value: "5 000", label: "documents constructeur indexés, natifs ou scannés" },
       { value: "11 s", label: "de latence moyenne par réponse, ~0,05 € par message" },
     ],
     contextLabel: "État des lieux de mon client",
     context: [
-      "Un technicien qui dépanne une pompe à chaleur a rarement la bonne notice sous la main : codes d'erreur propres à chaque marque, logigrammes enfouis dans des PDF de centaines de pages, souvent scannés, parfois en anglais.",
-      "L'entreprise voulait un assistant qui retrouve la bonne page, conduit le diagnostic étape par étape et ne répond jamais sans source.",
-      "À la reprise, mi-novembre 2026, le code livré par un premier prestataire n'avait qu'un outil de recherche, testé sur une seule notice. Sur tout le corpus : 75 % des pages retrouvées, 77 réponses justes sur 93. Assez pour une démo, pas pour le terrain.",
+      "Un technicien qui dépanne une pompe à chaleur a rarement la bonne notice sous la main. L'entreprise voulait un assistant qui retrouve la bonne page et conduit le diagnostic, sources à l'appui. À la reprise, le code d'un premier prestataire n'avait qu'un outil de recherche, testé sur une seule notice : assez pour une démo, pas pour le terrain.",
     ],
     challenges: [
-      "Reprendre un code livré sans casser la production, et savoir d'abord où il en est : mesurer avant de toucher.",
-      "Exploiter des notices hétérogènes : PDF natifs ou scannés, tableaux de codes d'erreur, schémas, plusieurs langues.",
-      "Ne jamais inventer : sur un dépannage, une valeur fausse (débit, référence de pièce, température) coûte cher. Chaque réponse doit citer sa page.",
-      "Suivre la méthode de diagnostic du fabricant plutôt qu'improviser : un logigramme se déroule branche par branche, avec les retours du technicien.",
-      "Tenir la précision et les coûts quand le corpus passe de quelques dizaines de notices à des milliers de documents.",
+      "Reprendre un code livré sans casser la production : mesurer avant de toucher.",
+      "Exploiter des notices hétérogènes : PDF natifs ou scannés, tableaux, schémas.",
+      "Ne jamais inventer : une valeur fausse coûte cher, chaque réponse cite sa page.",
+      "Suivre le logigramme du fabricant, branche par branche, plutôt qu'improviser.",
+      "Tenir la précision en passant de 17 notices à 5 000 documents.",
+      "Garder les coûts très bas : moins de 0,1 € par réponse, même en dépannage.",
     ],
     approach: [
       {
         lead: "Mesurer avant de toucher.",
-        body: "Un banc de 100 cas tirés de citations vérifiées, sur quatre paliers : récupération, réponses, diagnostics complets, choix des outils. Coût et latence suivis dans LangSmith ; un manqué se corrige dans la recherche, jamais dans le prompt.",
+        body: "Un banc de 100 cas vérifiés ; un manqué se corrige dans la recherche, jamais dans le prompt.",
       },
       {
         lead: "Des extraits structurés en métadonnées.",
@@ -312,51 +308,51 @@ export const caseStudies: CaseStudy[] = [
           alt: "Lecture de la plaque signalétique par photo : marque Panasonic et modèle WH-ADC0309J3E5 reconnus, à vérifier avant de continuer",
           side: "left",
         },
-        body: "Document, section, page, langue, marque, gamme, machines : chaque extrait est étiqueté. La recherche part de la machine puis s'élargit à sa gamme et à sa marque. Titre et section entrent dans le vecteur, et une référence exacte remonte la page qui l'imprime.",
+        body: "Marque, gamme, machine, page : la recherche part de la machine puis s'élargit.",
       },
       {
         lead: "Une recherche hybride, BM25 et vecteurs.",
-        body: "BM25 pour les codes d'erreur et les références, vecteurs pour le sens de la question, d'une langue à l'autre.",
+        body: "BM25 pour les codes d'erreur et les références, vecteurs pour le sens, d'une langue à l'autre.",
       },
       {
         lead: "Un reranker Cohere en bout de chaîne.",
-        body: "Il reclasse 15 candidats et n'en sert que 6 à l'agent : la précision du top 15, au coût du top 6, avec 2 300 tokens de moins par recherche.",
+        body: "15 candidats reclassés, 6 servis à l'agent : 2 300 tokens de moins par recherche.",
       },
       {
         lead: "Six outils, chacun son déclencheur.",
-        body: "L'outil unique de départ lisait tout le corpus : un DTU pouvait répondre à la place du constructeur. Six outils, un par source : l'agent classe la demande, le serveur filtre les documents.",
+        body: "Un outil par source au lieu d'un seul : un DTU ne répond plus à la place du constructeur.",
       },
       {
         lead: "Un diagnostic en cinq phases.",
-        body: "Symptômes, première hypothèse sourcée, test et réparation, vérification, consignation. Le code tient la phase, et une hypothèse sans page citée est refusée.",
+        body: "Symptômes, hypothèse, test, vérification, consignation ; une hypothèse sans page citée est refusée.",
       },
       {
-        lead: "5 000 documents ingérés.",
+        lead: "5 000 documents ingérés.",
         image: {
           src: "/cvc/IMG_7989.jpg",
           caption: "5 000 documents, notices et autres, indexés dans le RAG",
           alt: "L'écran Documents de l'application mobile : 5 078 documents indexés, notices et abaques",
           side: "right",
         },
-        body: "De 17 notices à 5 000 documents : notices, manuels de maintenance, catalogues, DTU, abaques. Texte natif extrait, pages scannées et schémas lus par un modèle de vision, contrôle humain en fin d'ingestion.",
+        body: "Notices, catalogues, DTU, abaques ; pages scannées lues par un modèle de vision.",
       },
       {
         lead: "Une architecture libre de ses fournisseurs.",
-        body: "Modèle, reranker, stockage et recherche derrière des ports : changer de fournisseur ne touche pas au métier. Chaque entreprise est cloisonnée par la sécurité des lignes PostgreSQL.",
+        body: "Modèle, reranker et stockage derrière des ports ; chaque entreprise cloisonnée dans PostgreSQL.",
       },
       {
         lead: "Le terrain aussi.",
-        body: "Une application mobile pour le technicien : plaque signalétique lue par photo, fiches clients et interventions, compte rendu en PDF.",
+        body: "Une application mobile : plaque signalétique lue par photo, interventions, compte rendu en PDF.",
       },
     ],
     results: [
-      "Pages attendues retrouvées dans les 6 extraits : **de 75 % à 93 %**.",
-      "Réponses justes avec la page citée : **de 83 % à 94,5 %**, et **aucune réponse inventée**.",
-      "Bon groupe de documents choisi : **de 34 % à 94 %** avec un outil par source au lieu d'un seul.",
-      "**6 extraits au lieu de 15** servis à l'agent grâce au reranker : **~2 300 tokens de moins** par recherche.",
-      "**88 % des diagnostics complets** réussis au premier passage.",
-      "**11 s de latence moyenne** sur 5 000 documents, **~0,05 € par message**.",
-      "Un assistant **en production**, remis au client avec son code et sa documentation.",
+      "Pages attendues dans les 6 extraits : **de 75 % à 93 %**.",
+      "Réponses justes avec page citée : **de 83 % à 94,5 %**.",
+      "Bon groupe de documents choisi : **de 34 % à 94 %**.",
+      "**~2 300 tokens de moins** par recherche grâce au reranker.",
+      "**88 % des diagnostics complets** réussis du premier coup.",
+      "**11 s de latence**, **~0,05 € par message**, sur 5 000 documents.",
+      "**En production**, remis avec son code et sa documentation.",
     ],
     takeaway:
       "Sur un outil de terrain, la confiance se gagne à la page citée : un technicien suit l'agent parce qu'il peut vérifier chaque réponse dans la notice. Ici, le RAG extrêmement bien découpé en métadonnées et vecteurs permet d'atteindre une précision de 94 %, même parmi des milliers de documents.",
@@ -396,39 +392,37 @@ export const caseStudies: CaseStudy[] = [
     metrics: [
       { value: "Flux 1", label: "modèle de génération d'images fine-tuné en LoRA" },
       { value: "1 modèle", label: "entraîné par client, à partir de ses propres selfies" },
-      { value: "2025", label: "mon premier produit IA mis en production" },
-      { value: "1 personne", label: "modèle, back, front, paiement et monitoring construits seul" },
+      { value: "2025", label: "mon premier produit IA mis en production" }
     ],
     showcase: "shootingpro",
     context: [
-      "Un portrait professionnel compte pour un profil LinkedIn, un CV ou une page presse. Un vrai shooting photo coûte cher, demande de se déplacer et de bloquer du temps, et beaucoup de gens repoussent indéfiniment.",
-      "Shootingpro remplace le shooting par quelques selfies pris au téléphone : le client envoie ses photos, un modèle apprend son visage, puis génère une série de portraits professionnels.",
+      "Un portrait professionnel compte pour LinkedIn, un CV ou la presse, mais un vrai shooting coûte cher et prend du temps. Shootingpro le remplace par quelques selfies : un modèle apprend le visage du client, puis génère une série de portraits professionnels.",
     ],
     challenges: [
-      "Garder la ressemblance : un portrait généré qui ne ressemble pas tout à fait au client est inutilisable.",
-      "Partir de selfies amateur : lumière, angle et qualité variables en entrée, rendu de studio attendu en sortie.",
+      "Garder la ressemblance : un portrait qui ne ressemble pas est inutilisable.",
+      "Partir de selfies amateurs pour un rendu de studio.",
       "Entraîner un modèle par client sans que le coût GPU ne mange la marge.",
-      "Livrer vite : un modèle entraîné et 20 portraits prêts en une dizaine de minutes, sans garder les photos du client.",
+      "Livrer 20 portraits en dix minutes, sans garder les photos du client.",
     ],
     approach: [
       {
         lead: "Un modèle par client, fine-tuné en LoRA.",
-        body: "Chaque client a son propre modèle : une LoRA entraînée sur Flux 1 à partir de 7 à 12 selfies, avec le fast-flux-trainer de Replicate (1 000 étapes, environ 3 minutes). Les photos d'entraînement sont supprimées dès la fin.",
+        body: "Une LoRA sur Flux 1 entraînée en 3 minutes sur 7 à 12 selfies, supprimés dès la fin.",
       },
       {
         lead: "Un pipeline d'inférence GPU.",
-        body: "Un shooting, c'est 20 portraits répartis sur les thèmes choisis, générés par des tâches Celery sur les GPU de Replicate : Flux 1 dev avec la LoRA du client et des LoRA de style maison (Harcourt, influenceur), puis étalonnage OpenCV. Retouches par Flux Kontext, upscale 4x Topaz. Prêt en 8 à 10 minutes.",
+        body: "20 portraits générés en tâches Celery sur Replicate, avec LoRA de style, retouche Flux Kontext et upscale Topaz.",
       },
       {
         lead: "Construit seul, de bout en bout.",
-        body: "Modèle, back-end, front-end, paiement et monitoring : toute la chaîne a été conçue, développée et mise en production par une seule personne.",
+        body: "Modèle, back, front, paiement et monitoring, conçus et mis en production par une seule personne.",
       },
     ],
     results: [
       "Produit **en production** sur shootingpro.co.",
       "**20 portraits pour 19 €**, contre 300 à 400 € chez un photographe.",
-      "Un shooting **prêt en 8 à 10 minutes**, entraînement du modèle compris.",
-      "**7 à 12 selfies suffisent**, supprimés dès la fin de l'entraînement.",
+      "Un shooting **prêt en 8 à 10 minutes**, entraînement compris.",
+      "**7 à 12 selfies suffisent**, supprimés après l'entraînement.",
     ],
     takeaway:
       "Sur un produit d'images, le modèle ne suffit pas : la ressemblance et le rendu studio se jouent dans les réglages, les LoRA de style et la retouche autour.",
@@ -451,7 +445,7 @@ export const caseStudies: CaseStudy[] = [
     status: "En pause",
     statusTone: "paused",
     title:
-      "Closechat : un agent WhatsApp qui qualifie vos leads et ne propose le rendez-vous qu'au bon moment",
+      "Closechat : un agent WhatsApp qui qualifie vos leads et propose le rendez-vous au bon moment",
     titleAccent: "bon moment",
     lede:
       "Un agent commercial sur WhatsApp, construit seul de bout en bout. Il relance les leads dormants, comprend ce qu'ils répondent, encaisse les objections et ne pose le rendez-vous dans l'agenda que lorsque l'intérêt est réellement établi. Il ne vend pas le produit : il vend le rendez-vous.",
@@ -488,36 +482,35 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     context: [
-      "Un entrepreneur qui a une audience génère des leads par ses formulaires, ses publicités, ses webinaires ou LinkedIn. Beaucoup laissent un numéro puis ne donnent plus de nouvelles. Les rappeler un par un coûte un temps considérable, et un lead qu'on relance mal, ou trop tôt, est perdu.",
-      "Closechat reprend ces leads là où ils répondent : sur WhatsApp. L'agent mène la conversation, qualifie le besoin et ne propose un rendez-vous que lorsque l'intérêt est établi. Le produit a été construit, mis en production, puis mis en pause.",
+      "Un entrepreneur génère des leads par ses formulaires, publicités ou webinaires, mais beaucoup laissent un numéro puis disparaissent. Closechat les reprend sur WhatsApp : l'agent mène la conversation, qualifie le besoin et ne propose le rendez-vous qu'au bon moment. Construit et mis en production, le produit est aujourd'hui en pause.",
     ],
     challenges: [
-      "Converser comme un humain sur WhatsApp, sans forcer la main : un prospect poussé trop tôt vers un rendez-vous décroche.",
-      "Proposer le rendez-vous au bon moment seulement : qualifier le besoin, le décideur et le calendrier avant de le proposer.",
-      "Respecter les règles de WhatsApp : un premier message passe obligatoirement par un modèle approuvé par Meta.",
-      "Ne jamais inventer : l'agent ne doit dire que des choses vraies sur le produit du client.",
-      "Pouvoir faire évoluer l'agent sans casser ce qui marche, en mesurant chaque version avant la mise en production.",
+      "Converser comme un humain sur WhatsApp, sans forcer la main.",
+      "Proposer le rendez-vous au bon moment, une fois le besoin qualifié.",
+      "Respecter WhatsApp : premier message sur modèle approuvé par Meta.",
+      "Ne jamais inventer : rien que du vrai sur le produit du client.",
+      "Faire évoluer l'agent en mesurant chaque version avant la production.",
     ],
     approach: [
       {
         lead: "Un graphe d'agents, pas un prompt unique.",
-        body: "Un pipeline LangGraph : un routeur (Haiku 4.5) lit l'intention et la température du prospect, un agent de raisonnement (Sonnet 4.6) rédige un brief privé, l'agent commercial répond, un relecteur valide ou réécrit avant l'envoi.",
+        body: "Un routeur lit l'intention, un agent rédige un brief, le commercial répond, un relecteur valide.",
       },
       {
         lead: "Une qualification par phases.",
-        body: "Un score fait avancer le prospect en cinq phases, du premier contact au rendez-vous obtenu, sur les signaux BANT et des seuils à franchir avant toute proposition.",
+        body: "Un score sur les signaux BANT fait avancer le prospect en cinq phases, jusqu'au rendez-vous.",
       },
       {
         lead: "Le rendez-vous posé directement dans l'agenda.",
-        body: "Le créneau est réservé dans l'agenda du commercial (Cal.com, Calendly) et le lead synchronisé dans le CRM (HubSpot, Pipedrive). Relances automatiques, messages hors horaires rattrapés.",
+        body: "Créneau réservé sur Cal.com ou Calendly, lead synchronisé dans HubSpot ou Pipedrive.",
       },
       {
         lead: "Chaque client branche son propre WhatsApp.",
-        body: "Via l'API WhatsApp Cloud de Meta, chaque client connecte son compte Business en quelques clics. Premiers messages sur modèles approuvés par Meta.",
+        body: "Son compte Business connecté en quelques clics via l'API WhatsApp Cloud de Meta.",
       },
       {
         lead: "Un agent développé par l'évaluation.",
-        body: "Quatre juges LLM relisent chaque message en production : compréhension, ton, pertinence, vérité sur le produit. Avant chaque mise en prod : 84 messages étiquetés et 14 scénarios face à un faux prospect, notés par Mistral Large 4 pour ne pas favoriser Claude. Traces dans Langfuse.",
+        body: "Quatre juges LLM sur chaque message, et 14 scénarios rejoués avant chaque mise en production.",
       },
       {
         lead: "Des tests qui bloquent la mise en production.",
@@ -525,9 +518,9 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     results: [
-      "Un agent **en production** sur l'API WhatsApp Cloud de Meta, avec agenda et CRM branchés.",
-      "**Quatre juges sur chaque vrai message**, pour **~0,025 $ par message**.",
-      "Une batterie d'évaluation **rejouable avant chaque changement**, pour **~1,30 $** (3,30 $ avec la mesure de convergence sur 42 conversations).",
+      "Un agent **en production** sur WhatsApp, agenda et CRM branchés.",
+      "**Quatre juges sur chaque message**, pour **~0,025 $**.",
+      "Une évaluation **rejouable avant chaque changement**, **~1,30 $**.",
       "Un produit aujourd'hui en pause.",
     ],
     takeaway:
