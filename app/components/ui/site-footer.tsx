@@ -32,6 +32,14 @@ function OtherCase({ pathname }: { pathname: string }) {
   );
 }
 
+/* Les quatre applications en ligne (la mission CVC n'a pas de site public). */
+const apps = [
+  { label: "Prospable", href: "https://prospable.com" },
+  { label: "Agentic Search", href: "https://agentic-search.cc" },
+  { label: "Shootingpro", href: "https://shootingpro.co" },
+  { label: "Closechat", href: "https://closechat.co" },
+];
+
 const contacts = [
   { href: "tel:+33676095805", Icon: Phone, label: "06 76 09 58 05" },
   { href: "mailto:contact@julienlucas.com", Icon: Mail, label: "contact@julienlucas.com" },
@@ -106,6 +114,15 @@ export default function SiteFooter() {
             <Link href="/methode">Ma méthode et mon offre</Link>
             <Link href="/etudes-de-cas">Études de cas</Link>
             <Link href="/#parcours">Parcours</Link>
+          </div>
+
+          <div className={s.col}>
+            <h5>Mes produits</h5>
+            {apps.map((a) => (
+              <a key={a.href} href={a.href} target="_blank" rel="noopener noreferrer">
+                {a.label}
+              </a>
+            ))}
           </div>
 
           <div className={s.col}>
