@@ -25,12 +25,12 @@
   --c-deep: #141414;
   --c-black: #0A0A0A;
   /* Accent : bleu nuit. */
-  --c-accent: #193073;
-  --c-accent-hover: #14265C;
-  --c-accent-soft: #E8EDF7;
+  --c-accent: #08378B;
+  --c-accent-hover: #062C6F;
+  --c-accent-soft: #E7EDF8;
   /* Meme teinte que l'accent, assez claire pour ressortir sur fond sombre. */
-  --c-accent-bright: #4D6FD6;
-  --c-accent-rgb: 25, 48, 115;
+  --c-accent-bright: #4C86E8;
+  --c-accent-rgb: 8, 55, 139;
   --c-live: #1F9D55;
   --c-beta: #E07B00;
   --c-paused: #8A8A8A;
