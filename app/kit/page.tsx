@@ -225,7 +225,7 @@ function Showcase({ tone }: { tone: Tone }) {
 export default function KitPage() {
   return (
     <>
-      <Section tone="paper">
+      <Section tone="paper" reveal={false}>
         <Eyebrow items={["UI kit", "Référence"]} />
         <Stack gap={7}>
           <Heading level={1} dot>

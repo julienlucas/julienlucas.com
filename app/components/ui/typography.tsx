@@ -53,11 +53,7 @@ interface HeadingProps {
 export function Heading({ level, size, dot = false, className, children }: HeadingProps) {
   const Tag = `h${level}` as ElementType;
   return (
-    <Tag
-      className={clsx(s.heading, s[size ?? defaultSize[level]], className)}
-      // Titre geant : chaque ligne apparait a son tour (cf. reveal.tsx).
-      data-reveal-group={size === "hero" ? "" : undefined}
-    >
+    <Tag className={clsx(s.heading, s[size ?? defaultSize[level]], className)}>
       {children}
       {dot && <span className={s.dot}>.</span>}
     </Tag>

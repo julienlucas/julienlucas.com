@@ -52,7 +52,7 @@ export default function MethodePage() {
   return (
     <>
       {/* ─────────────────────  HERO (meme cover que l'accueil)  ───────────────────── */}
-      <Section tone="paper" spacing="none" width="full" className={s.cover}>
+      <Section tone="paper" spacing="none" width="full" reveal={false} className={s.cover}>
         <div className={s.coverGrid}>
           <div className={s.stage}>
             <Stack gap={6} className={s.stageText}>

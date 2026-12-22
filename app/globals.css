@@ -117,7 +117,7 @@
 }
 /* Conteneur pas encore decoupe en blocs (avant l'hydratation). Si le JS
    n'arrive jamais, il s'affiche tout seul au bout de 4 s. */
-.reveal-ready [data-reveal]:not([data-reveal-split]) {
+.reveal-ready [data-reveal]:not([data-reveal-split]) > :not([data-reveal-skip]) {
   opacity: 0;
   animation: reveal-failsafe .4s 4s forwards;
 }
@@ -132,5 +132,5 @@
 [data-reveal-curtain][data-reveal-item="1"] { --reveal-delay: .18s; }
 [data-reveal-curtain][data-reveal-item="2"] { --reveal-delay: .26s; }
 @media print {
-  .reveal-ready [data-reveal], .reveal-ready [data-reveal-item] { opacity: 1 !important; animation: none !important; }
+  .reveal-ready [data-reveal] > *, .reveal-ready [data-reveal-item] { opacity: 1 !important; animation: none !important; }
 }

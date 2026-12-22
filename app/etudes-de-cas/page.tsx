@@ -46,7 +46,7 @@ export default function CaseStudiesPage() {
   return (
     <>
       {/* ─────────────────────  HERO (meme couverture que /methode)  ───────────────────── */}
-      <Section tone="paper" spacing="none" width="full" className={s.cover}>
+      <Section tone="paper" spacing="none" width="full" reveal={false} className={s.cover}>
         <div className={s.coverGrid}>
           <div className={s.stage}>
             <Stack gap={6} className={s.stageText}>

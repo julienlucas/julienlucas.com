@@ -38,7 +38,7 @@ export default function LinksPage() {
     <section className={s["lk-page"]}>
       <div className={s["lk-col"]} data-reveal>
         {/* ─────────────  HEADER  ───────────── */}
-        <header className={s["lk-hero"]}>
+        <header className={s["lk-hero"]} data-reveal-skip>
           <div className={s["lk-avatar"]}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img draggable={false} src="/julienlucas.jpeg" alt="Julien Lucas" />

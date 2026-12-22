@@ -17,6 +17,8 @@ interface SectionProps {
   watermark?: string;
   /** Hauteur du filigrane dans la section (a placer dans une zone libre). */
   watermarkAt?: "center" | "top" | "bottom";
+  /** false : affichee d'emblee, sans apparition au defilement (hero des pages). */
+  reveal?: boolean;
   id?: string;
   "aria-label"?: string;
   /** Mise en page uniquement (marges, grille) : jamais de style visuel. */
@@ -30,6 +32,7 @@ export function Section({
   spacing = "default",
   watermark,
   watermarkAt = "center",
+  reveal = true,
   id,
   className,
   children,
@@ -43,7 +46,7 @@ export function Section({
       {...rest}
     >
       {watermark && <SectionWatermark>{watermark}</SectionWatermark>}
-      <div className={clsx(s.inner, s[width])} data-reveal>
+      <div className={clsx(s.inner, s[width])} data-reveal={reveal ? "" : undefined}>
         {children}
       </div>
     </section>

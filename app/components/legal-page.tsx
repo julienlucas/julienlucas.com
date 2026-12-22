@@ -22,7 +22,7 @@ function Block({ block }: { block: LegalBlock }) {
 
 export default function LegalPage({ content }: { content: LegalPageContent }) {
   return (
-    <Section tone="paper" width="narrow">
+    <Section tone="paper" width="narrow" reveal={false}>
       <div className={s.page}>
         <Heading level={1} size="h2" className={s.title}>
           {accentize(content.title, content.titleAccent)}
@@ -36,7 +36,7 @@ export default function LegalPage({ content }: { content: LegalPageContent }) {
           ))}
         </div>
         {content.sections.map((sec) => (
-          <section key={sec.title} className={s.section}>
+          <section key={sec.title} className={s.section} data-reveal>
             <Heading level={2} size="h4">
               {sec.title}
             </Heading>

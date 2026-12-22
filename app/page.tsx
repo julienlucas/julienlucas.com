@@ -36,7 +36,7 @@ export default function Home() {
   return (
     <>
       {/* ─────────────────────  COVER  ───────────────────── */}
-      <Section tone="paper" spacing="none" width="full" id="cover" className={s.cover}>
+      <Section tone="paper" spacing="none" width="full" reveal={false} id="cover" className={s.cover}>
         <div className={s.coverGrid}>
           <MetaBar items={["Fullstack / AI Engineer", "Avignon, France"]} />
 

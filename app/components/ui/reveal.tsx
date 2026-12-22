@@ -11,7 +11,8 @@ import { useLayoutEffect } from "react";
      decoupe en blocs ici ; chacun recoit data-reveal-item="0…3" (son retard).
    - [data-reveal-group] : ses enfants directs deviennent des blocs a leur tour.
      Valeur « curtain » : version ample (24px, .8s), pour une citation.
-   - [data-reveal-skip] : jamais anime (photo a fond perdu).
+   - Le hero de chaque page n'est jamais anime : <Section reveal={false}>.
+   - [data-reveal-skip] : jamais anime (photo a fond perdu, en-tete de /links).
    - Tout est cache avant le premier affichage par la classe reveal-ready, posee
      dans layout.tsx. Sans JS ou avec « reduire les animations », rien n'est cache.
    Styles : app/globals.css. */

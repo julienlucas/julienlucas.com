@@ -115,7 +115,7 @@ export default async function CaseStudyPage({
   return (
     <>
       {/* ─────────────────────  HERO  ───────────────────── */}
-      <Section tone="paper" className={s.hero}>
+      <Section tone="paper" reveal={false} className={s.hero}>
         <Button href="/etudes-de-cas" variant="link" arrow="back" className={s.back}>
           Toutes les études de cas
         </Button>
