@@ -9,6 +9,8 @@ interface ButtonProps {
   href?: string;
   type?: "button" | "submit";
   disabled?: boolean;
+  /** Action au clic, sans href uniquement. */
+  onClick?: () => void;
   /**
    * primary : action principale (fond accent, halo) — une par ecran.
    * secondary : action alternative (contour).
@@ -27,6 +29,7 @@ export function Button({
   href,
   type = "button",
   disabled = false,
+  onClick,
   variant = "primary",
   external = false,
   arrow = "forward",
@@ -52,7 +55,7 @@ export function Button({
 
   if (!href) {
     return (
-      <button type={type} disabled={disabled} className={cls}>
+      <button type={type} disabled={disabled} onClick={onClick} className={cls}>
         {content}
       </button>
     );

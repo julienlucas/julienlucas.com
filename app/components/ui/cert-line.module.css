@@ -16,6 +16,10 @@
     margin: 0;
     color: var(--fg-muted);
   }
+  /* Capitales sans jambages : centrees sur la boite de ligne, elles paraissent
+     trop hautes. Ligne a 1 et leger decalage vers le bas pour les caler sur
+     le centre des logos. */
+  .line > span:first-child { line-height: 1; transform: translateY(.12em); }
   .logos { display: inline-flex; align-items: center; gap: var(--sp-3); }
   .logos img { display: block; width: auto; }
   .ibm { height: 18px; }

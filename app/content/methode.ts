@@ -3,22 +3,28 @@
 
 export const steps = [
   {
-    title: "Cadrer avant de construire",
+    title: "Cadrer",
     subtitle: "Faire les bons choix, dès le départ.",
     body: "Comprendre vos enjeux, évaluer votre maturité et ne retenir que les cas d'usage qui justifient l'investissement.",
     result: "une feuille de route claire et des objectifs mesurables.",
   },
   {
-    title: "Architecturer la solution",
+    title: "Architecturer",
     subtitle: "La plus simple qui tienne en production.",
     body: "Agents, RAG ou simple automatisation : je conçois l'architecture à partir de vos données et de vos outils, avec les accès, la traçabilité et les coûts pensés dès le départ.",
     result: "une architecture intégrable à votre SI, chiffrée avant d'être construite.",
   },
   {
-    title: "Mesurer les implémentations",
-    subtitle: "Aucune mise en production sans preuve.",
+    title: "Mesurer",
+    subtitle: "Aucune mise en production sans confiance envers l'IA.",
     body: "Chaque agent et chaque RAG est évalué sur des jeux de données construits avec vos experts : qualité des réponses, coûts, régressions à chaque changement.",
     result: "des décisions fondées sur des chiffres, pas sur l'intuition.",
+  },
+  {
+    title: "Déployer en continu",
+    subtitle: "Toutes les semaines, et sous contrôle.",
+    body: "Un déploiement chaque semaine, par petites évolutions. Chacune passe par les évaluations avant d'arriver chez vos utilisateurs.",
+    result: "une solution qui progresse chaque semaine, sans mauvaise surprise.",
   },
 ];
 
@@ -124,8 +130,8 @@ export const offer = {
   stage: "Mission",
   title: "Stratégie & plateforme IA de bout en bout",
   tagline: "Le conseil et la construction, dans une même mission.",
-  price: "À partir de 5 000 € TTC selon le projet",
-  priceNotes: ["Un POC en 15 jours", "Ou un projet découpé en lots"],
+  price: "À partir de 2 500 € TTC selon le projet",
+  priceNotes: ["Pour un POC en 15 jours", "Ou un projet découpé en lots de 15 jours"],
   body: [
     "Je cadre avec vous la stratégie IA, puis je conçois et je mets en production la plateforme, intégrée à vos outils et à vos données.",
   ],
@@ -139,6 +145,6 @@ export const offer = {
     "Optimisation des coûts IA : routage de modèles, caching, architecture IA à bas coûts",
   ],
   commitment: "une plateforme qui vous appartient : code, prompts, évaluations et infrastructure dans vos comptes.",
-  cta: "Prendre un rendez-vous",
+  cta: "Prendre un rendez-vous conseil",
   href: "#contact",
 };

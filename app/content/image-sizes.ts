@@ -18,6 +18,7 @@ export const imageSizes: Record<string, { width: number; height: number }> = {
   "/jaimebien/376663363_2355696617963731_3551836148937839170_n.JPG": { width: 1080, height: 1350 },
   "/jaimebien/IMG_7104.jpg": { width: 4032, height: 3024 },
   "/jaimebien/IMG_7128.jpg": { width: 1500, height: 2000 },
+  "/jaimebien/IMG_7128-nb.jpg": { width: 1500, height: 2000 },
   "/jaimebien/IMG_7160.jpg": { width: 1500, height: 2000 },
   "/jaimebien/IMG_7164.jpg": { width: 1500, height: 2000 },
   "/jaimebien/IMG_7181.jpg": { width: 3088, height: 2316 },

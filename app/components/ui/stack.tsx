@@ -12,6 +12,8 @@ interface StackProps {
   wrap?: boolean;
   as?: ElementType;
   className?: string;
+  /** Ses enfants apparaissent un a un (cf. reveal.tsx). */
+  "data-reveal-group"?: boolean;
   children: ReactNode;
 }
 
@@ -23,11 +25,13 @@ export function Stack({
   wrap = false,
   as: Tag = "div",
   className,
+  "data-reveal-group": revealGroup,
   children,
 }: StackProps) {
   return (
     <Tag
       className={clsx(s.root, s[direction], s[`align-${align}`], wrap && s.wrap, className)}
+      data-reveal-group={revealGroup ? "" : undefined}
       style={{ gap: `var(--sp-${gap})` }}
     >
       {children}

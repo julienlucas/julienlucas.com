@@ -289,9 +289,6 @@
 .deckItem:nth-child(5) { top: 52%; right: 14%; transform: rotate(-5deg); z-index: 5; }
 .deckItem:hover { z-index: 6; transform: rotate(0deg) translateY(-6px); }
 .listSection { padding-top: 0; scroll-margin-top: 80px; }
-/* Page liste : apparition en fondu seul, sans montee de 20px (hero et liste). */
-.cover [data-reveal],
-.listSection [data-reveal] { transform: none; }
 @media (max-width: 1024px) {
   .coverGrid { padding: 56px var(--gutter) 52px; }
   .stage { grid-template-columns: 1fr; }
@@ -345,7 +342,7 @@
 }
 .thumbTitle { color: var(--c-white); font-size: 22px; }
 /* Titre de carte en serif, comme les titres des cartes de l'accueil (Newsreader 500). */
-.indexTitle { font-family: var(--ff-serif); font-size: 26px; font-weight: 500; line-height: 1.18; letter-spacing: -.02em; }
+.indexTitle { font-family: var(--ff-serif); font-size: clamp(27px, 2.3vw, 29px); font-weight: 500; line-height: 1.14; letter-spacing: -.02em; }
 .indexCta { margin-top: auto; }
 .featured { grid-column: span 3; }
 /* Mission client : seule sur sa rangee, vignette a gauche, texte a droite. */
@@ -368,7 +365,7 @@
     margin: calc(-1 * var(--pad)) 0 calc(-1 * var(--pad)) calc(-1 * var(--pad));
   }
   /* L'image remplit la vignette sans imposer sa hauteur naturelle a la carte. */
-  .client .thumb img { position: absolute; inset: 0; }
+  .client .thumb > img { position: absolute; inset: 0; }
   .client .indexCard > :not(.thumb) { grid-column: 2; }
   .client .indexCta { margin-top: 0; }
 }

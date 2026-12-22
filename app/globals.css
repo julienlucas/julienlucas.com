@@ -99,16 +99,38 @@
     .section-watermark { font-size: 46vw; opacity: .035; }
   }
 
-  /* ─── Apparition au defilement (cf. components/ui/reveal.tsx) ─── */
-  .reveal-ready [data-reveal] {
-    opacity: 0;
-    transform: translate3d(0, 20px, 0);
-    transition: opacity .7s var(--ease-reveal), transform .7s var(--ease-reveal);
-  }
-  .reveal-ready [data-reveal].in { opacity: 1; transform: none; }
-
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .reveal-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
   }
+}
+
+/* ─── Apparition au defilement (cf. components/ui/reveal.tsx) ───
+   Hors calque : l'etat cache l'emporte sur les composants. Une animation (et la
+   propriete `translate`) plutot qu'une transition sur `transform` : les effets
+   de survol et les rotations des composants restent intacts, et il ne reste
+   rien sur l'element une fois l'animation finie. */
+@keyframes reveal-in {
+  from { opacity: 0; translate: 0 var(--reveal-y, 20px); }
+}
+@keyframes reveal-failsafe {
+  to { opacity: 1; }
+}
+/* Conteneur pas encore decoupe en blocs (avant l'hydratation). Si le JS
+   n'arrive jamais, il s'affiche tout seul au bout de 4 s. */
+.reveal-ready [data-reveal]:not([data-reveal-split]) {
+  opacity: 0;
+  animation: reveal-failsafe .4s 4s forwards;
+}
+.reveal-ready [data-reveal-item]:not([data-reveal-in]) { opacity: 0; }
+.reveal-ready [data-reveal-in] {
+  animation: reveal-in .7s var(--ease-reveal) var(--reveal-delay, 0s) backwards;
+}
+[data-reveal-item="1"] { --reveal-delay: .06s; }
+[data-reveal-item="2"] { --reveal-delay: .14s; }
+[data-reveal-item="3"] { --reveal-delay: .22s; }
+.reveal-ready [data-reveal-curtain][data-reveal-in] { --reveal-y: 24px; animation-duration: .8s; }
+[data-reveal-curtain][data-reveal-item="1"] { --reveal-delay: .18s; }
+[data-reveal-curtain][data-reveal-item="2"] { --reveal-delay: .26s; }
+@media print {
+  .reveal-ready [data-reveal], .reveal-ready [data-reveal-item] { opacity: 1 !important; animation: none !important; }
 }

@@ -70,7 +70,7 @@
   }
   .body { margin: 0; font-family: var(--ff-sans); font-size: var(--body-size); font-weight: 400; line-height: var(--body-lh); letter-spacing: var(--tr-body); color: var(--fg-2); }
   /* Colle au titre : annule presque tout l'ecart de la colonne (12px -> 2px). */
-  .subtitle { margin: -10px 0 0; font-family: var(--ff-sans); font-size: 20px; font-weight: var(--fw-medium); line-height: 1.45; color: var(--link); }
+  .subtitle { margin: -10px 0 0; font-family: var(--ff-sans); font-size: 20px; font-weight: var(--fw-bold); line-height: 1.45; letter-spacing: -.06em; color: var(--link); }
   .extra { margin-top: var(--sp-2); }
   /* Le resultat se cale en bas : les colonnes s'alignent quelle que soit
      la longueur du texte au-dessus. */
@@ -83,7 +83,58 @@
   }
   .result strong { color: var(--fg); }
 
-  @media (max-width: 880px) {
+  /* ─── Boucle : demi-ovale en pointilles, du rond d'une etape a celui d'une etape anterieure ─── */
+  .hasLoop { padding-top: 84px; }
+  .loop {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 22px;
+    width: calc(var(--span) * (100% + clamp(24px, 3vw, 48px)));
+    height: 72px;
+    border: 1.5px dashed var(--link);
+    border-bottom: 0;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+  .loopLabel {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 0 14px;
+    /* Le fond coupe l'arc derriere le libelle (section « soft »). */
+    background: var(--c-paper-2);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-semibold);
+    line-height: 1.4;
+    white-space: nowrap;
+    color: var(--link);
+  }
+  .loopArrow {
+    position: absolute;
+    bottom: 0;
+    left: -5.5px;
+    width: 10px;
+    height: 10px;
+    border-right: 1.5px solid var(--link);
+    border-bottom: 1.5px solid var(--link);
+    transform: rotate(45deg);
+  }
+  .loopBack { display: none; }
+
+  @media (max-width: 1080px) {
+    .hasLoop { padding-top: 0; }
+    .loop { display: none; }
+    .loopBack {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+      margin: var(--sp-2) 0 0;
+      font-size: var(--fs-small);
+      font-weight: var(--fw-semibold);
+      line-height: 1.4;
+      color: var(--link);
+    }
+    .loopBack svg { flex: none; }
     .steps { grid-template-columns: 1fr; gap: 0; }
     .step { padding: 0 0 var(--sp-6) 64px; }
     .marker { position: absolute; left: 0; top: 0; margin: 0; }

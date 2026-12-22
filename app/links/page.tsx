@@ -36,7 +36,7 @@ const socials = [
 export default function LinksPage() {
   return (
     <section className={s["lk-page"]}>
-      <div className={s["lk-col"]}>
+      <div className={s["lk-col"]} data-reveal>
         {/* ─────────────  HEADER  ───────────── */}
         <header className={s["lk-hero"]}>
           <div className={s["lk-avatar"]}>

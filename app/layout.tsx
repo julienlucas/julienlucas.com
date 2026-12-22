@@ -8,7 +8,7 @@ import SideNav from "./components/ui/side-nav";
 import SiteFooter from "./components/ui/site-footer";
 import SmoothScroll from "./components/smooth-scroll";
 import Reveal from "./components/ui/reveal";
-import Script from "next/script";
+import CookieBanner from "./components/ui/cookie-banner";
 
 // Typo : deux familles pour le site. Newsreader (serif) pour les titres et les italiques,
 // DM Sans (comme youaredoingokay.com) pour tout le reste.
@@ -131,7 +131,9 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}",
+              "try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}" +
+              // Animations d'apparition (reveal.tsx) : blocs caches des le premier affichage.
+              "if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reveal-ready')",
           }}
         />
       </head>
@@ -140,25 +142,6 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <Script
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=G-LZL71FQRRE`}
-          strategy="lazyOnload"
-        />
-        <Script
-          id="gtag-init"
-          dangerouslySetInnerHTML={{
-            __html: `
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-LZL71FQRRE', {
-            page_path: window.location.pathname,
-          });
-        `,
-          }}
-          strategy="lazyOnload"
-        />
         <SmoothScroll>
           <Navigation />
           <SideNav />
@@ -166,6 +149,7 @@ export default function RootLayout({
           <SiteFooter />
           <Reveal />
         </SmoothScroll>
+        <CookieBanner />
       </body>
     </html>
   );

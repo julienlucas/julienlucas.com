@@ -53,7 +53,7 @@ export default function SiteFooter() {
 
   return (
     <footer className={s.footer} id="contact">
-      <div className={s.inner}>
+      <div className={s.inner} data-reveal>
         <div className={s.head}>
           <div className={s.identity}>
             <span className={s.company}>
@@ -63,7 +63,7 @@ export default function SiteFooter() {
             </span>
             <Heading level={2} size="h3">
               {/* Pages d'une etude de cas : accroche liee au projet qu'on vient de lire. */}
-              {pathname?.startsWith("/etudes-de-cas/") ? "Un besoin similaire" : "Un problème à résoudre"}&nbsp;?{" "}
+              {pathname?.startsWith("/etudes-de-cas/") ? "Un besoin similaire" : "Un problème IA à résoudre"}&nbsp;?{" "}
               <Muted>Parlons-en.</Muted>
             </Heading>
             <div className={s.projectCards}>
@@ -85,7 +85,7 @@ export default function SiteFooter() {
               <div className={`${s.projectCard} ${s.methodCard}`}>
                 <div className={s.projectTop}>
                   <span className={s.projectLogo}>Ma méthode et mon offre</span>
-                  <p className={s.projectTitle}>Cadrer, architecturer, mesurer</p>
+                  <p className={s.projectTitle}>Cadrer, architecturer, mesurer, déployer</p>
                 </div>
                 <Link href="/methode" className={s.projectLink}>
                   Découvrir la méthode

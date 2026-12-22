@@ -12,6 +12,8 @@ interface FigureProps {
   caption?: ReactNode;
   /** Rapport largeur / hauteur ; "fill" : remplit son conteneur. */
   ratio?: "4/5" | "3/4" | "16/11" | "16/9" | "fill";
+  /** Fichier deja en noir et blanc : pas de filtre CSS a recalculer au defilement. */
+  monochrome?: boolean;
   /** Repasse en couleur au survol. */
   colorOnHover?: boolean;
   /** Legende posee sur l'image (bas) plutot que dessous. */
@@ -30,6 +32,7 @@ export function Figure({
   alt,
   caption,
   ratio = "4/5",
+  monochrome = false,
   colorOnHover = false,
   captionInside = false,
   captionAt = "bottom-left",
@@ -38,7 +41,11 @@ export function Figure({
   className,
 }: FigureProps) {
   return (
-    <figure className={clsx(s.figure, ratio === "fill" && s.fill, colorOnHover && s.hoverColor, className)}>
+    <figure
+      className={clsx(s.figure, ratio === "fill" && s.fill, colorOnHover && s.hoverColor, monochrome && s.monochrome, className)}
+      // Photo a fond perdu : jamais animee, sinon le fond de la section apparait dessous.
+      data-reveal-skip={ratio === "fill" ? "" : undefined}
+    >
       <SmartImage src={src} alt={alt} sizes={sizes} priority={priority} style={ratio === "fill" ? undefined : { aspectRatio: ratio }} />
       {caption && (
         <figcaption className={captionInside ? clsx(s.captionInside, captionAt === "bottom-right" && s.captionRight) : s.caption}>

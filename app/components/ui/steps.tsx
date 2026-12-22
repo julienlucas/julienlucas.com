@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import type { ReactNode } from "react";
+import { RotateCcw } from "lucide-react";
 import s from "./steps.module.css";
 
 /* Frise d'etapes numerotees : « 01/03 », titre, texte.
@@ -18,13 +19,29 @@ export interface Step {
   extra?: ReactNode;
 }
 
-export function Steps({ items, className }: { items: Step[]; className?: string }) {
+/** Boucle de retour d'une etape vers une etape anterieure : arc en pointilles au-dessus
+    de la frise (grand ecran), ligne de renvoi sous l'etape (mobile). */
+interface StepsLoop {
+  /** Numero de l'etape d'ou part le retour (1 = la premiere). */
+  from: number;
+  /** Numero de l'etape ou la fleche revient. */
+  to: number;
+  label: string;
+}
+
+export function Steps({ items, loop, className }: { items: Step[]; loop?: StepsLoop; className?: string }) {
   const total = String(items.length).padStart(2, "0");
   return (
-    <ol className={clsx(s.steps, className)} style={{ ["--n" as string]: items.length }}>
+    <ol className={clsx(s.steps, loop && s.hasLoop, className)} style={{ ["--n" as string]: items.length }}>
       {items.map((it, i) => (
         <li key={i} className={s.step}>
           <span className={s.marker}>
+            {loop && i === loop.to - 1 && (
+              <span className={s.loop} style={{ ["--span" as string]: loop.from - loop.to }}>
+                <span className={s.loopLabel}>{loop.label}</span>
+                <span className={s.loopArrow} aria-hidden="true" />
+              </span>
+            )}
             {it.icon ? (
               <span className={s.icon} aria-hidden="true">
                 {it.icon}
@@ -43,6 +60,14 @@ export function Steps({ items, className }: { items: Step[]; className?: string 
           {it.result && (
             <p className={s.result}>
               <strong>Résultat :</strong> {it.result}
+            </p>
+          )}
+          {loop && i === loop.from - 1 && (
+            <p className={s.loopBack}>
+              <RotateCcw size={16} strokeWidth={2} aria-hidden="true" />
+              <span>
+                {loop.label} : retour à l&apos;étape {String(loop.to).padStart(2, "0")}
+              </span>
             </p>
           )}
         </li>

@@ -18,6 +18,7 @@
   .fill { position: relative; height: 100%; }
   .fill img { height: 100%; }
   .hoverColor:hover img { filter: none; }
+  .monochrome img { filter: none; transition: none; }
   .caption {
     margin-top: var(--sp-3);
     font-family: var(--ff-mono); font-weight: var(--fw-medium);

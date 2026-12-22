@@ -88,7 +88,7 @@ export default function Home() {
 
       {/* ─────────────────  I. MES PRODUITS IA  ───────────────── */}
       <Section tone="soft" spacing="none" id="aujourdhui" className={s.offers}>
-        <ul className={s.offerGrid}>
+        <ul className={s.offerGrid} data-reveal-group>
           {offerCards.map((c) => (
             <li key={c.key}>
               <OfferCard card={c} />
@@ -111,8 +111,8 @@ export default function Home() {
         </Stack>
 
         {products.map((p, i) => (
-          <article key={p.id} id={p.id} className={i % 2 ? `${s.product} ${s.productReversed}` : s.product}>
-            <Stack gap={5} className={s.productMeta}>
+          <article key={p.id} id={p.id} data-reveal-group className={i % 2 ? `${s.product} ${s.productReversed}` : s.product}>
+            <Stack gap={5} className={s.productMeta} data-reveal-group>
               <Stack direction="row" align="center" gap={3} className={s.productTag}>
                 <Num value={i + 1} />
                 <Label>{p.tag}</Label>
@@ -179,10 +179,11 @@ export default function Home() {
       </Section>
 
       {/* ─────────────────  III. PARCOURS  ───────────────── */}
-      <Section tone="black" spacing="none" width="full" watermark="02" id="parcours" className={s.bleedSection}>
+      <Section tone="black" spacing="none" width="full" watermark="02" id="parcours">
         <div className={s.bleed}>
           <Figure
-            src="/jaimebien/IMG_7128.jpg"
+            src="/jaimebien/IMG_7128-nb.jpg"
+            monochrome
             alt="Julien, hiver"
             ratio="fill"
             caption="2025 · entre deux sessions de Claude"
@@ -219,7 +220,7 @@ export default function Home() {
               Certifications <Accent>IA</Accent>
             </Heading>
             <Text tone="secondary">
-              J&apos;ai eu envie d&apos;aller plus loin que l&apos;ingénierie
+              En 2025, j&apos;ai eu envie d&apos;aller plus loin que l&apos;ingénierie
               logicielle. Parce qu&apos;on ne construit pas en confiance en IA ce
               qu&apos;on ne comprend pas.
             </Text>

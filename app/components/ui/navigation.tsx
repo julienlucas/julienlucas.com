@@ -79,17 +79,29 @@ export default function Navigation() {
     <nav className={s.nav}>
       <div className={s.inner}>
         <Link href="/" className={s.logo} onClick={close}>
-          <Image
-            draggable={false}
-            src="/julienlucas.jpeg"
-            alt="Julien Lucas"
-            className={s.avatar}
-            width={28}
-            height={28}
-            sizes="28px"
-            quality={80}
-            loading="eager"
-          />
+          <span className={s.avatar}>
+            <Image
+              draggable={false}
+              src="/julienlucas.jpeg"
+              alt="Julien Lucas"
+              width={28}
+              height={28}
+              sizes="28px"
+              quality={80}
+              loading="eager"
+            />
+            {/* Photo au survol : deja a la bonne taille (84px, soit 28px en 3x), servie telle quelle. */}
+            <Image
+              draggable={false}
+              src="/julienlucas-hover.jpg"
+              alt=""
+              className={s.avatarHover}
+              width={28}
+              height={28}
+              unoptimized
+              loading="eager"
+            />
+          </span>
           <span>
             julienlucas<span className={s.dot}>.</span>com
           </span>

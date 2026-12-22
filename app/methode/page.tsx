@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowRight, CalendarCheck, Check, Focus, Gauge, Layers } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CalendarCheck, Check, Focus, Gauge, Layers, Rocket } from "lucide-react";
 import {
   Accent,
   CertLine,
@@ -24,21 +25,27 @@ import {
   Text,
   TodoText,
 } from "@/app/components/ui/kit";
+import { SmartImage } from "@/app/components/ui/smart-image";
+import { getCaseStudy } from "@/app/etudes-de-cas/cases";
 import { techLogos } from "@/app/content/logos";
 import { commitments, faq, layers, offer, outcomes, steps } from "@/app/content/methode";
 import s from "./page.module.css";
 
-/* Une icone par temps : cadrer (viser), architecturer (couches), mesurer (jauge). */
+/* Une icone par temps : cadrer (viser), architecturer (couches), mesurer (jauge), deployer (fusee). */
 const stepIcons = [
   <Focus key="cadrer" strokeWidth={1.6} />,
   <Layers key="architecturer" strokeWidth={1.6} />,
   <Gauge key="mesurer" strokeWidth={1.6} />,
+  <Rocket key="deployer" strokeWidth={1.6} />,
 ];
+
+/* Etude de cas citee sous le socle : la mission client CVC. */
+const cvc = getCaseStudy("cvc-assistant");
 
 export const metadata: Metadata = {
   title: "Méthode & mon offre - De l'idée IA au service en production | Julien Lucas",
   description:
-    "Cadrer, architecturer, mesurer : une méthode en trois temps et un socle technique (agents, RAG, évaluation, intégration fullstack) pour faire passer un cas d'usage IA du prototype à la production.",
+    "Cadrer, architecturer, mesurer, déployer : une méthode en quatre temps et un socle technique (agents, RAG, évaluation, intégration fullstack) pour faire passer un cas d'usage IA du prototype à la production.",
 };
 
 export default function MethodePage() {
@@ -51,8 +58,8 @@ export default function MethodePage() {
             <Stack gap={6} className={s.stageText}>
               <Eyebrow items={["Ma méthode en IA"]} className={s.heroEyebrow} />
               <Heading level={1} size="h2" className={s.heroTitle}>
-                D&apos;une idée IA à un service dont vos utilisateurs se servent{" "}
-                <Accent>vraiment.</Accent>
+                D&apos;une idée IA à un service dont vos utilisateurs{" "}
+                <Accent>se servent vraiment.</Accent>
               </Heading>
               <Text size="lead" tone="secondary" className={s.heroLead}>
                 La plupart des projets IA meurent entre la démo et l&apos;usage
@@ -60,7 +67,7 @@ export default function MethodePage() {
                 l&apos;autre.
               </Text>
               <ButtonGroup>
-                <Button href="#contact">Prendre un rendez-vous</Button>
+                <Button href="#contact">Prendre un rendez-vous conseil</Button>
                 <Button href="#offre" variant="link">
                   Voir mon offre
                 </Button>
@@ -101,15 +108,15 @@ export default function MethodePage() {
 
       {/* ─────────────────────  01. LA METHODE  ───────────────────── */}
       <Section tone="soft" watermark="01" watermarkAt="top" id="methode">
-        <Eyebrow items={["Ma méthode", "Trois temps"]} />
+        <Eyebrow items={["Ma méthode", "Quatre temps"]} />
         <div className={s.withMedia}>
           <div className={s.split}>
             <Heading level={2} size="h3" dot>
-              Cadrer, architecturer, <Accent>mesurer</Accent>
+              Cadrer, architecturer, mesurer, <Accent>déployer</Accent>
             </Heading>
             <Text tone="secondary">
               Choisir le bon problème, construire la solution la plus simple qui
-              le résout, puis prouver qu&apos;elle marche.
+              le résout, prouver qu&apos;elle marche, puis la déployer en continu.
             </Text>
           </div>
           <Figure
@@ -122,6 +129,7 @@ export default function MethodePage() {
         </div>
         <Steps
           className={s.steps}
+          loop={{ from: 4, to: 2, label: "Amélioration continue" }}
           items={steps.map((st, i) => ({ ...st, icon: stepIcons[i] }))}
         />
       </Section>
@@ -169,11 +177,27 @@ export default function MethodePage() {
             </Stack>
           </Panel>
         </div>
+
+        {cvc && (
+          <Link href={`/etudes-de-cas/${cvc.slug}`} className={s.caseLink}>
+            <span className={s.caseThumb}>
+              <SmartImage src="/cvc.jpg" alt="" sizes="(max-width: 760px) 96px, 180px" />
+            </span>
+            <span className={s.caseHead}>
+              <span className={s.caseLabel}>Exemple mission client</span>
+              <span className={s.caseTitle}>{cvc.client}</span>
+            </span>
+            <span className={s.caseSummary}>{cvc.summary}</span>
+            <span className={s.caseArrow} aria-hidden="true">
+              <ArrowRight size="1em" strokeWidth={2} className="icon-arrow" />
+            </span>
+          </Link>
+        )}
       </Section>
 
       {/* ─────────────────────  CITATION  ───────────────────── */}
       <Section tone="deep">
-        <figure className={s.quote}>
+        <figure className={s.quote} data-reveal-group="curtain">
           <Figure src="/julienlucas-c.jpg" alt="Julien Lucas" ratio="4/5" className={s.quotePhoto} />
           <Stack gap={6}>
             <Text as="blockquote" size="lead" className={s.quoteText}>
@@ -215,10 +239,10 @@ export default function MethodePage() {
       <Section tone="paper" watermark="04" id="ce-que-ca-change">
         <Eyebrow items={["Ce que ça change", "Pour vous"]} />
         <Heading level={2} size="h3" dot className={s.soloTitle}>
-          Une IA sous contrôle, utile, <Accent>durable</Accent>
+          Une IA sous contrôle, utile, et <Accent>durable</Accent>
         </Heading>
         <div className={s.withMedia}>
-          <List items={outcomes} marker="check" />
+          <List items={outcomes} marker="check" className={s.outcomes} />
           <Figure
             src="/jaimebien/IMG_7164.jpg"
             alt="Lever de soleil sur une vallée dans la brume"
@@ -231,7 +255,7 @@ export default function MethodePage() {
 
       {/* ─────────────────────  05. MON OFFRE  ───────────────────── */}
       <Section tone="soft" watermark="05" id="offre">
-        <Eyebrow items={["Mon offre", "Une seule mission"]} />
+        <Eyebrow items={["Mon offre"]} />
         <div className={s.split}>
           <Heading level={2} size="h3" dot>
             De la stratégie à la plateforme en <Accent>production</Accent>
@@ -242,7 +266,7 @@ export default function MethodePage() {
           </Text>
         </div>
         <OfferStack offers={[offer]} numbered={false} className={s.offer} />
-        <Text size="small" tone="muted" className={s.offerNote}>
+        <Text size="small" tone="secondary" className={s.offerNote}>
           Prix indicatif. Le prix ferme figure dans chaque proposition.
         </Text>
       </Section>

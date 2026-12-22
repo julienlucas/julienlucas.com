@@ -8,30 +8,50 @@ import s from "./side-nav.module.css";
 interface Item {
   id: string;
   label: string;
-  tone: "light" | "dark";
 }
 
-const items: Item[] = [
-  { id: "cover",          label: "Couverture",         tone: "light" },
-  { id: "mes-produits",   label: "I. Mes produits",    tone: "light" },
-  { id: "parcours",       label: "II. Parcours & CV",  tone: "dark" },
-  { id: "certifications", label: "III. Certifications", tone: "light" },
-  { id: "pocs",           label: "IV. POC",            tone: "light" },
-  { id: "youtube",        label: "V. YouTube",         tone: "light" },
-  { id: "contact",        label: "VI. Contact",        tone: "light" },
-];
+/* Une entree par page qui affiche la frise.
+   showFrom : la frise apparait quand cette section (la premiere sous le hero) arrive. */
+const pages: Record<string, { showFrom: string; items: Item[] }> = {
+  "/": {
+    showFrom: "aujourdhui",
+    items: [
+      { id: "cover", label: "Couverture" },
+      { id: "mes-produits", label: "I. Mes produits" },
+      { id: "parcours", label: "II. Parcours & CV" },
+      { id: "certifications", label: "III. Certifications" },
+      { id: "pocs", label: "IV. POC" },
+      { id: "youtube", label: "V. YouTube" },
+      { id: "contact", label: "VI. Contact" },
+    ],
+  },
+  "/methode": {
+    showFrom: "methode",
+    items: [
+      { id: "methode", label: "I. Ma méthode" },
+      { id: "socle", label: "II. Le socle" },
+      { id: "engagements", label: "III. Mes engagements" },
+      { id: "ce-que-ca-change", label: "IV. Ce que ça change" },
+      { id: "offre", label: "V. Mon offre" },
+      { id: "faq", label: "VI. Questions fréquentes" },
+      { id: "contact", label: "VII. Contact" },
+    ],
+  },
+};
 
 /* Fonds sombres du kit (attribut data-tone pose par <Section> et <Panel>). */
 const DARK_TONES = new Set(["deep", "black", "accent"]);
 export default function SideNav() {
-  const pathname = usePathname();
-  const [activeId, setActiveId] = useState<string>(items[0].id);
+  const page = pages[usePathname() ?? ""];
+  const [activeId, setActiveId] = useState<string>("cover");
   const [tone, setTone] = useState<"light" | "dark">("light");
   const [hidden, setHidden] = useState<boolean>(false);
   const ticking = useRef(false);
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (!page) return;
+    const { items, showFrom } = page;
     const compute = () => {
       ticking.current = false;
       const probe = window.innerHeight * 0.4;
@@ -47,13 +67,13 @@ export default function SideNav() {
       setActiveId(current);
 
       // Determine the visual tone of what sits behind the sidenav specifically.
-      // The sidenav lives at the right edge (right: 28px) — so we probe a few
-      // pixels to the LEFT of it (~ right edge - 100px) and walk up the DOM to
-      // find a tone hint. This catches:
+      // The sidenav lives at the right edge (right: 28px, bars 24px wide) — so we
+      // probe under the bars themselves (right edge - 40px) and walk up the DOM
+      // to find a tone hint. This catches:
       //   - black curtains / dark bleeds (whole section is dark)
       //   - half-dark bleeds where the image sits on the right under the nav
       //   - dark deep tones (Stack & Lieux)
-      const probeX = Math.max(0, window.innerWidth - 100);
+      const probeX = Math.max(0, window.innerWidth - 40);
       const probeY = window.innerHeight / 2;
       // elementsFromPoint : on ignore la sidenav elle-meme (ses libelles
       // couvrent le point de sonde) pour lire la section qui est dessous.
@@ -69,9 +89,10 @@ export default function SideNav() {
       // bottom (HTML footer). The sidenav stays visible across all editorial
       // sections — including the LinkedIn billboard, where the dark tone
       // detection above flips it to white.
-      const trigger = document.getElementById("aujourdhui");
+      const trigger = document.getElementById(showFrom);
       const stillInCover = trigger
-        ? trigger.getBoundingClientRect().top > window.innerHeight * 0.85
+        ? // Sans repere « Couverture », la frise attend que la premiere section soit active.
+          trigger.getBoundingClientRect().top > (items[0].id === showFrom ? probe : window.innerHeight * 0.85)
         : window.scrollY < 80;
       const docHeight = document.documentElement.scrollHeight;
       const viewBottom = window.scrollY + window.innerHeight;
@@ -93,10 +114,9 @@ export default function SideNav() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", compute);
     };
-  }, []);
+  }, [page]);
 
-  // The sidenav tracks the homepage's narrative sections only.
-  if (pathname !== "/") return null;
+  if (!page) return null;
 
   return (
     <nav
@@ -104,7 +124,7 @@ export default function SideNav() {
       className={clsx(s.root, hidden && s.hidden, tone === "dark" && s.dark)}
       aria-label="Sections"
     >
-      {items.map((it) => (
+      {page.items.map((it) => (
         <a
           key={it.id}
           href={`#${it.id}`}

@@ -53,24 +53,32 @@ interface LogoMarqueeProps {
   rows: MarqueeItem[][];
   /** sm : logos 28px (technos) · lg : logos 56px (references clients). */
   size?: "sm" | "lg";
-  /** Duree d'une boucle, en secondes. */
+  /** Temps de defilement de 10 logos, en secondes. */
   duration?: number;
   id?: string;
 }
 
+const MIN_ITEMS = 32;
+
 export function LogoMarquee({ title, rows, size = "sm", duration = 40, id }: LogoMarqueeProps) {
   return (
-    <section className={clsx(s.marquee, s[size])} aria-label={title} id={id}>
+    <section className={clsx(s.marquee, s[size])} aria-label={title} id={id} data-reveal>
       <p className={s.title}>{title}</p>
       {rows.map((row, r) => {
-        // Assez de copies pour qu'une moitie de piste couvre un ecran large.
-        const repeat = Math.max(1, Math.ceil(10 / row.length));
+        // La boucle recule d'une moitie de piste : cette moitie doit etre plus
+        // large que l'ecran, sinon un trou apparait avant le raccord. Au moins
+        // MIN_ITEMS logos par moitie (~3 300 px au plus serre), de quoi couvrir
+        // un ecran 4K.
+        const repeat = Math.max(1, Math.ceil(MIN_ITEMS / row.length));
         const half = Array.from({ length: repeat }, () => row).flat();
+        // Vitesse constante quel que soit le nombre de logos : `duration` vaut
+        // pour 10 logos.
+        const seconds = (duration * half.length) / 10;
         return (
           <div className={s.strip} key={r}>
             <ul
               className={clsx(s.track, r % 2 === 1 && s.reverse)}
-              style={{ animationDuration: `${duration}s` }}
+              style={{ animationDuration: `${seconds}s` }}
             >
               {[...half, ...half].map((it, i) => (
                 <li key={`${it.src}-${i}`} className={s.item} aria-hidden={i >= row.length ? true : undefined}>
