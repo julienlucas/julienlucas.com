@@ -77,7 +77,7 @@
     .otherCase { grid-template-columns: minmax(0, 1fr) auto; }
     .otherSummary { grid-column: 1 / -1; grid-row: 2; }
   }
-  .company img { width: 32px; height: 32px; border-radius: var(--r-tile); object-fit: cover; }
+  .company img { width: 32px; height: 32px; object-fit: cover; }
   /* Carte projet : 322px, fond noir, coins 16px, contenu en colonne. */
   .projectCard {
     display: flex;
@@ -105,7 +105,7 @@
     font-weight: var(--fw-bold);
     letter-spacing: -.02em;
   }
-  .projectLogo img { width: 22px; height: 22px; border-radius: 5px; }
+  .projectLogo img { width: 22px; height: 22px; }
   .projectTitle {
     margin: 0;
     font-family: var(--ff-serif);

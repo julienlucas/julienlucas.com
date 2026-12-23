@@ -45,7 +45,7 @@
     letter-spacing: -.03em;
     color: var(--b-ink);
   }
-  .brand img { width: 36px; height: 36px; border-radius: var(--r-ui); object-fit: cover; }
+  .brand img { width: 36px; height: 36px; object-fit: cover; }
   .sub {
     font-family: var(--ff-mono); font-weight: var(--fw-medium);
     font-size: var(--fs-label);

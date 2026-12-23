@@ -191,7 +191,7 @@
 .author > img { width: 64px; height: 64px; border-radius: var(--r-full); object-fit: cover; flex: none; }
 /* DeepAgenticAI en petit, sous le nom. */
 .studio { display: inline-flex; align-items: center; gap: 6px; margin-top: -5px; font-family: var(--ff-sans); font-size: 14px; font-weight: var(--fw-semibold); color: var(--fg); }
-.studio img { width: 16px; height: 16px; border-radius: 4px; flex: none; }
+.studio img { width: 16px; height: 16px; flex: none; }
 
 /* ─── Detail : autres projets ─── */
 .relatedLabel { margin-bottom: 20px; font-weight: var(--fw-bold); }

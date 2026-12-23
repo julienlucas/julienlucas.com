@@ -27,6 +27,20 @@
   padding-bottom: var(--sp-3);
 }
 .stageText { min-width: 0; }
+/* Logo DeepAgenticAI au-dessus du surtitre (meme style que .company sur l'accueil). */
+.company {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin-bottom: calc(-1 * var(--sp-3));
+  font-family: var(--ff-display);
+  font-size: 18px;
+  font-weight: var(--fw-bold);
+  letter-spacing: -.03em;
+  color: var(--fg);
+}
+.company img { width: 32px; height: 32px; object-fit: cover; }
 /* Surtitre du hero : colle au titre (annule la marge basse et une partie de l'espace du Stack). */
 .heroEyebrow { margin: 0 0 calc(-1 * var(--sp-3)); }
 .heroTitle { max-width: 18ch; font-size: clamp(34px, 4.6vw, 68px); }

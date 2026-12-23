@@ -56,6 +56,11 @@ export default function MethodePage() {
         <div className={s.coverGrid}>
           <div className={s.stage}>
             <Stack gap={6} className={s.stageText}>
+              <span className={s.company}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img draggable={false} src="/logos/deepagentic.jpg" alt="" width={32} height={32} />
+                DeepAgenticAI
+              </span>
               <Eyebrow items={["Ma méthode en IA"]} className={s.heroEyebrow} />
               <Heading level={1} size="h2" className={s.heroTitle}>
                 D&apos;une idée IA à un service dont vos utilisateurs{" "}

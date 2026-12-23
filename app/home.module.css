@@ -47,7 +47,7 @@
   letter-spacing: -.03em;
   color: var(--fg);
 }
-.company img { width: 32px; height: 32px; border-radius: var(--r-tile); object-fit: cover; }
+.company img { width: 32px; height: 32px; object-fit: cover; }
 /* Meme taille que le chapeau du hero de /methode (.heroLead). */
 .tagline { max-width: 560px; font-size: clamp(17px, 1.6vw, 20px); }
 /* Le cadre epouse la photo : la legende reste dans l'image. */
