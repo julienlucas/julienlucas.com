@@ -20,6 +20,7 @@ import { offerCards } from "@/app/content/home";
 import { caseStudies } from "./cases";
 import s from "./case.module.css";
 import { SmartImage } from "@/app/components/ui/smart-image";
+import { PhoneThumb } from "@/app/components/ui/phone-thumb";
 import BrandLogo from "@/app/components/brand-logo";
 
 export const metadata: Metadata = {
@@ -93,7 +94,7 @@ export default function CaseStudiesPage() {
               {(() => {
                 const v = visualOf(c.slug);
                 return (
-                  <div className={s.thumb} style={v?.panel ? { background: v.panel } : undefined}>
+                  <div className={v?.chat ? `${s.thumb} ${s.thumbPhone}` : s.thumb} style={v?.panel ? { background: v.panel } : undefined}>
                     {v?.cover && (
                       <SmartImage
                         src={v.cover.src}
@@ -103,6 +104,7 @@ export default function CaseStudiesPage() {
                         style={v.cover.position ? { objectPosition: v.cover.position } : undefined}
                       />
                     )}
+                    {v?.chat && <PhoneThumb />}
                     <span className={s.thumbKind}>
                       <Pill>{c.status}</Pill>
                     </span>

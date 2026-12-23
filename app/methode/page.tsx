@@ -206,9 +206,9 @@ export default function MethodePage() {
           <Figure src="/julienlucas-c.jpg" alt="Julien Lucas" ratio="4/5" className={s.quotePhoto} />
           <Stack gap={6}>
             <Text as="blockquote" size="lead" className={s.quoteText}>
-              « Une IA ne crée de la valeur que le jour où elle tourne vraiment,
+              « Une IA ne crée de la valeur que le jour où elle tourne vraiment en production,
               avec un harnais développé autour de vos outils, vos
-              données, vos règles métier et vos garde-fous. Elle devient
+              données, vos règles métier, et avec vos garde-fous. Elle devient
               votre IA, taillée pour vous. Mon rôle :
               combler l&apos;écart entre le prototype et la production, et en
               assumer la responsabilité de bout en bout. »

@@ -25,8 +25,8 @@ export interface Product {
     | { kind: "shot"; src: string; alt: string; width: number; height: number; ratio?: string }
     | { kind: "showcase" }
     | { kind: "panel"; year: string }
-    /** Panneau de couleur au nom du produit en Instrument Serif italique (comme sa carte). */
-    | { kind: "brand"; bg: string };
+    /** Telephone avec la conversation WhatsApp de l'etude de cas Closechat. */
+    | { kind: "chat" };
   card: {
     sub: string;
     desc: string;
@@ -37,8 +37,8 @@ export interface Product {
     cover?: { src: string; alt: string; position?: string };
     /** Couleur de ce panneau (noir par defaut). */
     panel?: string;
-    /** Nom du panneau en Instrument Serif italique (comme le logo Prospable). */
-    panelBrand?: boolean;
+    /** Vignette : haut du telephone avec la conversation WhatsApp (Closechat). */
+    chat?: boolean;
   };
 }
 
@@ -106,7 +106,7 @@ export const products: Product[] = [
     caseStudy: "/etudes-de-cas/agentic-search",
     visual: { kind: "shot", src: "/agentic-search.jpg", alt: "Chat Agentic Search avec réponse sourcée", width: 2039, height: 1238, ratio: "5/4" },
     card: { sub: "SaaS · MCP et API REST", desc: "RAG agentique", status: "beta",
-      teaser: "Un agent qui navigue dans vos documents et répond en citant la page exacte. 88,1 % sur FinanceBench.",
+      teaser: "Un agent qui navigue dans vos documents et répond en citant la page exacte. 88,1 % de précision sur FinanceBench.",
       cover: { src: "/agentic-search.png", alt: "Agentic Search : une réponse sourcée à la page du rapport annuel AMD" },
     },
   },
@@ -146,11 +146,11 @@ export const products: Product[] = [
     stats: [{ value: "Scoring BANT", label: "Scoring et gates avant toute prise de RDV" }],
     site: { label: "Voir l'application", href: "https://closechat.co" },
     caseStudy: "/etudes-de-cas/closechat",
-    visual: { kind: "brand", bg: "#0d7a3e" },
+    visual: { kind: "chat" },
     card: { sub: "SaaS · En pause", desc: "Agent commercial", status: "paused",
       teaser: "Un agent WhatsApp qui qualifie les leads dormants et pose le RDV quand l'intérêt est établi.",
       panel: "#0d7a3e",
-      panelBrand: true,
+      chat: true,
     },
   },
 ];
@@ -168,8 +168,8 @@ export interface OfferCard {
   cover?: { src: string; alt: string; position?: string };
   /** Couleur du panneau du haut quand il n'y a pas d'image (noir par defaut). */
   panel?: string;
-  /** Nom du panneau en Instrument Serif italique, comme le logo Prospable. */
-  panelBrand?: boolean;
+  /** Vignette : haut du telephone avec la conversation WhatsApp (Closechat). */
+  chat?: boolean;
   link: { label: string; href: string; external?: boolean };
   /** Etude de cas du projet (cartes du hero de /etudes-de-cas). */
   caseHref: string;
@@ -184,7 +184,7 @@ export const offerCards: OfferCard[] = [
     href: `#${p.id}`,
     cover: p.card.cover,
     panel: p.card.panel,
-    panelBrand: p.card.panelBrand,
+    chat: p.card.chat,
     // Sans application publique (mission client), la carte renvoie a l'etude de cas.
     link: p.site
       ? { label: p.site.label, href: p.site.href, external: true }

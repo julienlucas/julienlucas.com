@@ -319,7 +319,7 @@
 /* Avec une image, pas de fond sombre dessous : il depassait en liseré noir
    dans l'anticrenelage du coin arrondi (surtout pendant le zoom au survol). */
 .thumb:has(img) { background: none; }
-.featured .thumb { height: 260px; }
+.featured .thumb { height: 260px; --phone-zoom: .85; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .5s var(--ease); }
 .indexCard:hover .thumb img { transform: scale(1.03); }
 .thumb::after {
@@ -329,6 +329,8 @@
   background: linear-gradient(180deg, rgba(10, 10, 10, 0) 35%, rgba(10, 10, 10, .72) 100%);
   pointer-events: none;
 }
+/* Telephone Closechat : pas de voile sombre, le logo a deja son fond. */
+.thumbPhone::after { display: none; }
 .thumbKind { position: absolute; top: 16px; left: 18px; z-index: 1; }
 .thumbName {
   position: absolute;

@@ -27,15 +27,7 @@
     letter-spacing: -.02em;
     color: var(--c-white);
   }
-  /* Nom en Instrument Serif italique, la police du logo Prospable. */
-  .fallbackBrand {
-    font-family: var(--font-instrument), "Instrument Serif", serif;
-    font-size: 34px;
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -.4px;
-  }
-  .compact .fallbackBrand { font-size: 28px; }
+  .compact .media { --phone-zoom: .5; --phone-top: 16px; }
   .body {
     display: flex;
     flex: 1;

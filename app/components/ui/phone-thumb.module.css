@@ -1,0 +1,20 @@
+.thumb {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: 100%;
+  padding-top: var(--phone-top, 24px);
+  overflow: clip;
+  background: linear-gradient(180deg, #F1F3F8, #D9E0EE);
+}
+.phone {
+  display: block;
+  flex: none;
+  zoom: var(--phone-zoom, .66);
+  width: 320px;
+  padding: 10px;
+  border-radius: 48px;
+  background: #0a0a0a;
+  box-shadow: 0 16px 48px rgba(10, 10, 10, .28);
+  text-align: left;
+}

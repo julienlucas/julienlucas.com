@@ -1,0 +1,27 @@
+/* Meme cadre que le telephone du hero des etudes de cas (.phoneFrame). */
+.phone {
+  /* Reduit d'un bloc (cadre, bulles, textes) : 250px de large a l'ecran. */
+  zoom: .78;
+  width: 320px;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 10px;
+  border-radius: 48px;
+  background: #0a0a0a;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, .06) inset,
+    0 40px 80px -20px rgba(10, 10, 10, .35),
+    0 12px 28px rgba(10, 10, 10, .12);
+  transform: rotate(2deg);
+}
+
+/* Apparition : comme les autres visuels (fondu + montee), plus ample et
+   declenchee quand un quart du telephone est a l'ecran. Les messages suivent
+   (premier a 1,1 s, cf. ChatMock). */
+@media screen {
+  .phone[data-chat="armed"] { opacity: 0; }
+}
+.phone[data-chat="play"] { animation: phone-in .9s var(--ease-reveal) backwards; }
+@keyframes phone-in {
+  from { opacity: 0; translate: 0 80px; }
+}

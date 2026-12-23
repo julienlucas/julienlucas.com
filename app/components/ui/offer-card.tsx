@@ -2,6 +2,7 @@ import Link from "next/link";
 import clsx from "clsx";
 import type { OfferCard as OfferCardData } from "@/app/content/home";
 import { Pill } from "./badge";
+import { PhoneThumb } from "./phone-thumb";
 import s from "./offer-card.module.css";
 import { SmartImage } from "@/app/components/ui/smart-image";
 
@@ -26,11 +27,10 @@ export function OfferCard({
       quality={85}
       style={card.cover.position ? { objectPosition: card.cover.position } : undefined}
     />
+  ) : card.chat ? (
+    <PhoneThumb />
   ) : (
-    <span
-      className={clsx(s.fallback, card.panelBrand && s.fallbackBrand)}
-      style={card.panel ? { background: card.panel } : undefined}
-    >
+    <span className={s.fallback} style={card.panel ? { background: card.panel } : undefined}>
       {card.name}
     </span>
   );

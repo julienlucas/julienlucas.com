@@ -89,3 +89,42 @@
   font-size: 12px;
   color: #8696A0;
 }
+
+/* Lecture animee (accueil) : l'etat data-chat est pose par PhoneChat.
+   La place de chaque message est reservee, rien ne bouge autour. */
+.in, .out { position: relative; }
+.typing { display: none; }
+:global([data-chat="armed"]) .in,
+:global([data-chat="armed"]) .out { visibility: hidden; }
+:global([data-chat="play"]) .in p,
+:global([data-chat="play"]) .out p {
+  animation: bubble .38s cubic-bezier(.2, 1.3, .4, 1) var(--at, 0s) both;
+}
+.in p { transform-origin: 0 0; }
+.out p { transform-origin: 100% 0; }
+/* « Marc ecrit… » : trois points juste avant chacun de ses messages. */
+:global([data-chat="play"]) .typing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  gap: 4px;
+  padding: 10px 11px;
+  border-radius: 2px 9px 9px 9px;
+  background: #fff;
+  box-shadow: 0 1px .5px rgba(11, 20, 26, .13);
+  opacity: 0;
+  animation: typing 1.1s linear calc(var(--at, 0s) - 1.1s);
+}
+.typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8696A0;
+  animation: dot .9s ease-in-out infinite;
+}
+.typing i:nth-child(2) { animation-delay: .15s; }
+.typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes bubble { from { opacity: 0; transform: translateY(8px) scale(.9); } }
+@keyframes typing { 0% { opacity: 0; } 12%, 99% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes dot { 0%, 60%, 100% { transform: none; opacity: .45; } 30% { transform: translateY(-3px); opacity: 1; } }

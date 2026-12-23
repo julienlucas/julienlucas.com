@@ -25,12 +25,16 @@ import {
 } from "@/app/components/ui/kit";
 import BrandLogo from "@/app/components/brand-logo";
 import ShootingproShowcase from "@/app/components/ui/shootingpro-showcase";
+import PhoneChat from "@/app/components/ui/phone-chat";
 import YoutubeFeed from "@/app/components/ui/youtube-feed";
 import { careerTimeline, certifications, offerCards, pocs, products } from "@/app/content/home";
+import { getCaseStudy } from "@/app/etudes-de-cas/cases";
 import s from "./home.module.css";
 import { ArrowUpRight } from "lucide-react";
 
 const statusLabel = { live: "En prod", beta: "Bêta", paused: "En pause" } as const;
+/* Conversation WhatsApp partagee avec le hero de l'etude de cas. */
+const closechat = getCaseStudy("closechat");
 
 export default function Home() {
   return (
@@ -117,7 +121,7 @@ export default function Home() {
                 <Num value={i + 1} />
                 <Label>{p.tag}</Label>
               </Stack>
-              {p.brand && <BrandLogo brand={p.brand} />}
+              {p.brand && <span className={s.productLogo}><BrandLogo brand={p.brand} /></span>}
               <Heading level={3} size="h3" className={s.productTitle}>
                 {accentize(p.title, p.titleAccent)}
               </Heading>
@@ -146,7 +150,7 @@ export default function Home() {
               </ButtonGroup>
             </Stack>
 
-            <div className={s.productVisual}>
+            <div className={s.productVisual} data-reveal-skip={p.visual.kind === "chat" ? "" : undefined}>
               {p.visual.kind === "shot" && (
                 <Shot
                   src={p.visual.src}
@@ -157,11 +161,8 @@ export default function Home() {
                 />
               )}
               {p.visual.kind === "showcase" && <ShootingproShowcase />}
-              {p.visual.kind === "brand" && (
-                <div className={s.productBrand} style={{ background: p.visual.bg }}>
-                  {p.name}
-                </div>
-              )}
+              {/* Le telephone gere sa propre apparition (PhoneChat). */}
+              {p.visual.kind === "chat" && closechat?.chat && <PhoneChat chat={closechat.chat} />}
               {p.visual.kind === "panel" && (
                 <Panel tone="accent" className={s.productPanel}>
                   <Label>
@@ -289,7 +290,7 @@ export default function Home() {
 
       {/* ─────────────────  VI. YOUTUBE  ───────────────── */}
       <Section tone="paper" watermark="05" id="youtube">
-        <Eyebrow items={["Partie V", "Sur YouTube"]} />
+        <Eyebrow items={["Partie V", "Sur YouTube (en pause)"]} />
         <Stack gap={7}>
           <Heading level={2} className={`kit-measure-title ${s.parcoursTitle}`}>
             J&apos;ai vulgarisé sur YouTube, <Muted>12 000 abonnés</Muted>
@@ -297,7 +298,7 @@ export default function Home() {
           <YoutubeFeed />
           <ButtonGroup>
             <Button href="https://www.youtube.com/@JulienLucas" external variant="link">
-              S&apos;abonner à la chaîne
+              Voir la chaîne
             </Button>
           </ButtonGroup>
         </Stack>

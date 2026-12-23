@@ -81,6 +81,8 @@
 /* Numero et label des blocs produit : etiquettes, meme graisse que les surtitres (700).
    « Pour qui est-ce » suit la regle du kit (700), les legendes des chiffres restent en 500. */
 .productTag > * { font-weight: var(--fw-bold); }
+/* Logos produit : 20 % plus petits que sur les etudes de cas. */
+.productLogo { display: flex; zoom: .8; }
 /* Titres produit : un cran sous h3 (54px max). */
 .productTitle { font-size: clamp(26px, 3.4vw, 48px); }
 .productsHead { margin-bottom: clamp(48px, 6vw, 88px); }
@@ -104,22 +106,6 @@
   justify-content: space-between;
   gap: var(--sp-6);
   aspect-ratio: 4 / 3;
-}
-
-/* Panneau de marque (Closechat) : meme rendu que sa carte sous le hero,
-   au format 5/4 des captures recadrees. */
-.productBrand {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 5 / 4;
-  border-radius: var(--r-card);
-  box-shadow: var(--shadow-2);
-  font-family: var(--font-instrument), "Instrument Serif", serif;
-  font-size: clamp(32px, 3.4vw, 48px);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -.01em;
-  color: var(--c-white);
 }
 
 /* ─── III. Parcours ─── */
